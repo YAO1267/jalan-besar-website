@@ -1,0 +1,2059 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Besar Trails · Jalan Besar</title><style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #faf9f2;
+  color: #163e34;
+  font:
+    16px/1.5 "Segoe UI",
+    sans-serif;
+  --red: #c84923;
+  --green: #133f34;
+  --line: #dedfd4;
+}
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.18s;
+}
+button:hover {
+  color: var(--red);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+svg {
+  display: block;
+  flex: none;
+}
+header,
+nav,
+.row,
+.actions,
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  justify-content: space-between;
+  padding: 0 4%;
+  height: 78px;
+  border-bottom: 1px solid var(--line);
+  background: #fffef9;
+}
+nav {
+  height: 100%;
+  gap: 32px;
+}
+nav button {
+  height: 100%;
+  font-size: 15px;
+  border-bottom: 3px solid transparent;
+}
+nav .active {
+  border-color: var(--red);
+  color: var(--red);
+}
+.logo {
+  font: bold 28px Georgia;
+  letter-spacing: -1.3px;
+}
+.round,
+.square {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fffef9;
+  border: 1px solid var(--line);
+  flex: none;
+}
+.square {
+  border-radius: 12px;
+  box-shadow: 0 2px 7px #18342616;
+}
+.pill,
+.primary,
+.chip {
+  padding: 11px 19px;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  background: #fffef9;
+}
+.primary,
+.chosen {
+  background: var(--green);
+  color: white;
+  border-color: transparent;
+}
+.primary:hover,
+.chosen:hover {
+  background: #25624d;
+  color: white;
+}
+.chip {
+  font-size: 13px;
+  padding: 7px 14px;
+  white-space: nowrap;
+}
+.row {
+  justify-content: space-between;
+}
+.actions {
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: Sign, sans-serif;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: clamp(39px, 3.6vw, 58px);
+}
+h2 {
+  font-size: 34px;
+  margin: 10px 0 18px;
+}
+h3 {
+  font-size: 18px;
+  line-height: 1.25;
+}
+small,
+p {
+  color: #55675f;
+}
+small {
+  font-size: 13px;
+}
+p {
+  margin: 10px 0 16px;
+}
+.eyebrow {
+  font:
+    bold 11px/1.4 "Segoe UI",
+    sans-serif;
+  letter-spacing: 2px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.explore {
+  display: grid;
+  grid-template-columns: clamp(380px, 33vw, 500px) 1fr;
+  height: calc(100dvh - 78px);
+}
+aside {
+  overflow: auto;
+  padding: clamp(24px, 3vw, 48px) 8% 20px;
+  background: #fffef9;
+  scrollbar-width: thin;
+}
+.chips {
+  gap: 7px;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 4px 0 16px;
+}
+.place {
+  display: flex;
+  text-align: left;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  padding: 15px 0;
+  gap: 14px;
+  justify-content: start;
+}
+.place small {
+  display: block;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.place span {
+  flex: 1;
+  line-height: 1.25;
+}
+.place .thumb {
+  width: 76px;
+  height: 68px;
+  border-radius: 12px;
+}
+.place:hover .thumb {
+  transform: translateY(-2px);
+}
+.map {
+  position: relative;
+  overflow: hidden;
+  background: #e7eddc;
+  isolation: isolate;
+}
+.scene {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.scene:active {
+  cursor: grabbing;
+}
+.tools,
+.plan,
+.legend,
+.reset {
+  position: absolute;
+}
+.tools {
+  right: 20px;
+  bottom: 25px;
+  display: grid;
+  gap: 6px;
+}
+.plan {
+  top: 22px;
+  left: 22px;
+  box-shadow: 0 4px 15px #163e3430;
+}
+.legend {
+  bottom: 22px;
+  left: 22px;
+  font-size: 12px;
+  background: #fffef9ed;
+  padding: 7px 12px;
+  border-radius: 9px;
+}
+.reset {
+  right: 20px;
+  top: 22px;
+}
+.pin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  filter: drop-shadow(0 4px 3px #39271442);
+  color: white;
+}
+.pin:hover,
+.pin:focus {
+  z-index: 2;
+  scale: 1.09;
+  color: white;
+  transform-origin: center bottom;
+}
+.page {
+  max-width: 1210px;
+  margin: auto;
+  padding: 48px 5%;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+  gap: 24px;
+  margin: 26px 0;
+}
+.card,
+article {
+  background: #fffef9;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 22px;
+  overflow: hidden;
+}
+.art {
+  display: block;
+  width: 100%;
+  height: 195px;
+  object-fit: cover;
+  border-radius: 13px;
+  margin-bottom: 18px;
+}
+.card .art {
+  margin: -22px -22px 20px;
+  width: calc(100% + 44px);
+  border-radius: 0;
+}
+.card h3 {
+  font: bold 24px Georgia;
+  margin: 6px 0;
+}
+.book {
+  background: var(--green);
+  color: #fff9df;
+  border-radius: 24px;
+  padding: clamp(18px, 4vw, 50px);
+  margin: 22px 0;
+}
+.book small {
+  color: #eee6cc;
+}
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 28px 0;
+}
+.stamp {
+  flex: 1;
+  min-width: 100px;
+  flex-direction: column;
+  color: inherit;
+  font-size: 13px;
+}
+.stamp svg {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px dashed #efdcab;
+  padding: 6px;
+  opacity: 0.38;
+}
+.earned svg {
+  opacity: 1;
+  border-style: double;
+  border-width: 6px;
+  transform: rotate(-8deg);
+}
+.book .primary {
+  background: #ffda88;
+  color: #163e34;
+}
+dialog {
+  border: none;
+  border-radius: 23px;
+  background: #fffef9;
+  color: inherit;
+  width: min(500px, 94vw);
+  max-height: 90dvh;
+  padding: 26px;
+}
+dialog::backdrop {
+  background: #102f29a1;
+  backdrop-filter: blur(3px);
+}
+dialog .round {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+dialog h2 {
+  padding-right: 28px;
+}
+label {
+  display: block;
+  margin: 14px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #bfc9bd;
+  background: white;
+  border-radius: 10px;
+  padding: 11px;
+  margin-top: 5px;
+  font-weight: 400;
+}
+textarea {
+  resize: vertical;
+}
+button.answer {
+  display: flex;
+  width: 100%;
+  margin: 8px 0;
+}
+[role="status"]:not(:empty) {
+  position: fixed;
+  bottom: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #113f34;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: 10;
+}
+.quiet {
+  color: var(--red);
+  font-size: 14px;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+}
+footer {
+  font-size: 12px;
+  color: #495665;
+  margin-top: 18px;
+}
+.entry {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.progress {
+  height: 7px;
+  background: #ffffff38;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.progress div {
+  height: 100%;
+  background: #ffda88;
+}
+@media (max-width: 850px) {
+  nav {
+    gap: 15px;
+  }
+  header {
+    padding: 0 16px;
+  }
+  .logo {
+    font-size: 23px;
+  }
+  .explore {
+    grid-template-columns: 345px 1fr;
+  }
+}
+@media (max-width: 740px) {
+  header {
+    height: 60px;
+  }
+  nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    z-index: 5;
+    background: #fffef9;
+    border-top: 1px solid var(--line);
+    justify-content: space-around;
+    gap: 0;
+  }
+  nav button {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 2px;
+  }
+  main {
+    padding-bottom: 64px;
+  }
+  .explore {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .map {
+    order: -1;
+    height: 44dvh;
+    min-height: 310px;
+  }
+  .tools {
+    bottom: 12px;
+    right: 10px;
+    gap: 3px;
+  }
+  .square {
+    width: 35px;
+    height: 35px;
+  }
+  .reset {
+    top: 12px;
+    right: 10px;
+  }
+  .plan {
+    top: 12px;
+    left: 12px;
+    padding: 8px 14px;
+  }
+  .legend {
+    left: 10px;
+    bottom: 10px;
+    font-size: 10px;
+  }
+  .pin svg {
+    width: 35px;
+  }
+  aside {
+    padding: 23px 6%;
+  }
+  .page {
+    padding: 26px 5%;
+  }
+  .page h1 {
+    font-size: 38px;
+  }
+  .place {
+    padding: 12px 0;
+  }
+  .book .row {
+    flex-wrap: wrap;
+  }
+  .stamps {
+    gap: 10px;
+  }
+  .stamp svg {
+    width: 78px;
+    height: 78px;
+  }
+  .chips {
+    flex-wrap: wrap;
+  }
+}
+@media print {
+  header,
+  main,
+  dialog button,
+  [role="status"] {
+    display: none;
+  }
+  dialog {
+    position: static;
+    max-height: none;
+    width: 100%;
+  }
+  dialog::backdrop {
+    background: white;
+  }
+}
+.pin {
+  transition: filter 0.15s;
+}
+.pin:focus-visible {
+  outline: 3px solid #173f34;
+}
+@font-face {
+  font-family: Sign;
+  src: url(assets/barlow-condensed-800.woff2);
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(assets/dm-sans-400.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url(assets/dm-sans-700.woff2);
+  font-weight: 700;
+  font-display: swap;
+}
+body {
+  --blue: #123880;
+  --green: var(--blue);
+  --red: #c83b24;
+  --paper: #fff9e9;
+  --line: #18284338;
+  --gold: #ffce47;
+  background: var(--paper);
+  color: #182843;
+  font-family: DM, sans-serif;
+}
+header,
+aside,
+nav,
+dialog {
+  background: var(--paper);
+}
+header {
+  color: var(--blue);
+  padding: 0 5%;
+  border-color: var(--blue);
+}
+.logo,
+h1,
+h2,
+.card h3,
+.listing strong,
+.grid h3 {
+  font:
+    800 32px/1 Sign,
+    sans-serif;
+  letter-spacing: -0.015em;
+  color: var(--blue);
+}
+.logo {
+  text-transform: uppercase;
+  gap: 10px;
+}
+.logo svg {
+  color: var(--red);
+}
+.profile,
+.pill,
+.chip,
+.primary,
+.square,
+dialog,
+.art,
+.place .thumb {
+  border-radius: 3px;
+}
+.profile,
+.pill {
+  border: 1.5px solid var(--blue);
+  background: transparent;
+  color: var(--blue);
+  padding: 10px 15px;
+}
+.primary:hover,
+.profile:hover,
+.pill:hover,
+.chosen:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+h1,
+.page h1 {
+  font-size: clamp(48px, 6vw, 94px);
+  text-transform: uppercase;
+  line-height: 0.96;
+}
+aside h1,
+h2 {
+  font-size: clamp(36px, 4vw, 62px);
+}
+dialog h2,
+.book h2 {
+  font-size: 38px;
+}
+p,
+small {
+  color: #344360;
+}
+.eyebrow,
+.edition {
+  font: 700 14px DM;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--red);
+}
+.spread {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  border-bottom: 2px solid var(--blue);
+}
+.intro {
+  padding: 4vw 5vw;
+  align-self: center;
+}
+.edition {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.edition:before {
+  content: "";
+  width: 36px;
+  height: 10px;
+  background: repeating-linear-gradient(
+    120deg,
+    currentColor 0 3px,
+    transparent 3px 6px
+  );
+}
+.intro h1 {
+  font-size: min(15.2vw, 255px);
+  line-height: 0.8;
+  letter-spacing: -0.023em;
+  margin: 1.5vw 0 2vw -0.035em;
+}
+.intro p {
+  font-size: clamp(17px, 1.4vw, 22px);
+  max-width: 36ch;
+}
+.intro .actions {
+  margin-top: 26px;
+}
+.intro button {
+  font-size: 16px;
+  padding: 14px 22px;
+}
+figure {
+  margin: 0;
+  position: relative;
+  background: var(--blue);
+}
+#street {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 37% center;
+}
+figcaption {
+  position: absolute;
+  bottom: 5%;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+figcaption button {
+  background: var(--paper);
+  color: var(--blue);
+  height: 46px;
+  width: 46px;
+  border-radius: 50%;
+}
+.prev svg {
+  transform: rotate(180deg);
+}
+.credit {
+  width: auto;
+  border-radius: 1px;
+  margin-right: auto;
+  font-size: 14px;
+  padding: 0 16px;
+  height: 40px;
+}
+.post {
+  position: absolute;
+  top: 13%;
+  left: 0;
+  transform: translateX(-50%) rotate(14deg);
+  width: clamp(100px, 11vw, 195px);
+  color: var(--red);
+  background: var(--paper);
+  border-radius: 50%;
+  padding: 3px;
+  pointer-events: none;
+}
+.post svg:first-child {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.post svg:last-child {
+  position: absolute;
+  width: 46%;
+  top: 30%;
+  left: 27%;
+}
+.post text {
+  font: 700 13px DM;
+  fill: currentColor;
+  stroke: none;
+}
+.index {
+  padding: 3vw 5%;
+}
+.directory {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5vw;
+  margin: 18px 0;
+}
+.listing {
+  display: block;
+  text-align: left;
+  align-self: start;
+}
+.listing small {
+  display: block;
+  margin-top: 8px;
+}
+.listing strong {
+  font-size: 26px;
+}
+.listing:hover strong {
+  text-decoration: underline;
+}
+.listing svg {
+  height: auto;
+}
+.number {
+  color: var(--red);
+}
+.place .thumb {
+  width: 54px;
+  height: 54px;
+}
+.pin:after {
+  content: attr(data-shop);
+  position: absolute;
+  bottom: 96%;
+  background: var(--blue);
+  color: white;
+  padding: 3px 7px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.chips {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.chip {
+  padding: 10px 12px;
+}
+.page {
+  max-width: 1320px;
+}
+.card,
+article {
+  background: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow-wrap: anywhere;
+}
+.card .art {
+  width: 100%;
+  height: auto;
+  margin: 0 0 18px;
+}
+.card img.art {
+  aspect-ratio: 20/13;
+  object-fit: contain;
+  background: white;
+}
+[data-page="1"] .grid,
+[data-page="4"] .grid {
+  display: block;
+}
+[data-page="1"] article,
+[data-page="4"] article {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  align-items: center;
+  gap: 5%;
+  border-top: 1px dashed var(--blue);
+  padding: 25px 0;
+}
+[data-page="1"] .art {
+  margin: 0;
+}
+[data-page="1"] h3 {
+  font-size: clamp(34px, 4vw, 58px);
+}
+[data-page="4"] article {
+  grid-template-columns: 30% 1fr auto;
+  gap: 15px;
+}
+[data-page="3"] .page > h1 {
+  background: var(--gold);
+  padding: 16px 3%;
+  transform: rotate(-1deg);
+  margin: 24px 0;
+  color: #9d271b;
+  text-align: center;
+  font-size: clamp(48px, 9vw, 122px);
+}
+[data-page="3"] .chip {
+  border-color: var(--blue);
+}
+[data-page="3"] .actions {
+  border-top: 1px dashed;
+  padding-top: 12px;
+}
+.book {
+  border-radius: 9px 24px 24px 9px;
+  background: var(--blue);
+  outline: 1px solid #ffe5a2;
+  outline-offset: -9px;
+}
+.book h2 {
+  color: var(--paper);
+}
+.stamps {
+  background:
+    repeating-linear-gradient(0deg, #1238800c 0 1px, transparent 1px 24px),
+    var(--paper);
+  color: var(--blue);
+  padding: 24px 8px;
+  border-radius: 4px;
+}
+.stamp svg {
+  border-color: currentColor;
+  width: clamp(82px, 10vw, 140px);
+  height: auto;
+}
+.earned {
+  color: var(--red);
+}
+.earned:nth-child(even) {
+  color: #116654;
+}
+.earned:nth-child(even) svg {
+  transform: rotate(11deg);
+}
+.book .primary {
+  color: var(--blue);
+  background: var(--gold);
+}
+dialog {
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #142141aa;
+  backdrop-filter: none;
+}
+:focus-visible {
+  outline: 3px solid #c83b24;
+  outline-offset: 3px;
+}
+main:focus {
+  outline: 0;
+}
+@media (max-width: 1050px) {
+  nav {
+    gap: 16px;
+  }
+  nav button svg {
+    display: none;
+  }
+  .intro button {
+    padding: 12px;
+    font-size: 14px;
+  }
+  .directory {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+@media (max-width: 850px) {
+  .logo {
+    font-size: 24px;
+  }
+  .profile {
+    font-size: 14px;
+  }
+  .intro {
+    padding: 36px 4vw;
+  }
+  .intro button {
+    padding: 11px 9px;
+  }
+  .credit {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+}
+@media (max-width: 740px) {
+  nav button svg {
+    display: block;
+  }
+  nav button {
+    min-width: 20%;
+  }
+  .logo svg {
+    width: 34px;
+  }
+  .profile {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  .spread {
+    display: block;
+  }
+  .intro {
+    padding: 26px 6%;
+  }
+  .intro h1 {
+    font-size: 32vw;
+    margin: 14px 0 18px;
+  }
+  .intro p {
+    font-size: 16px;
+  }
+  .intro .actions {
+    margin-top: 16px;
+  }
+  .intro button {
+    padding: 12px 15px;
+  }
+  figure {
+    height: 76vw;
+  }
+  .post {
+    top: -8vw;
+    left: 86%;
+    width: 22vw;
+    min-width: 0;
+  }
+  .index {
+    padding: 24px 5%;
+  }
+  .directory {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
+  }
+  .listing strong {
+    font-size: 22px;
+  }
+  .pin:after {
+    display: none;
+  }
+  .pin:focus-visible:after {
+    display: block;
+  }
+  [data-page="1"] article,
+  [data-page="4"] article {
+    display: block;
+  }
+  [data-page="1"] .art {
+    margin-bottom: 15px;
+  }
+  .book {
+    padding: 22px;
+  }
+  .stamp {
+    min-width: 88px;
+  }
+  .chips {
+    gap: 5px;
+  }
+  .chip {
+    padding: 10px;
+  }
+  .page .grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fresh svg {
+    animation: press 0.42s ease-out;
+  }
+  @keyframes press {
+    from {
+      scale: 1.45;
+      opacity: 0.2;
+    }
+    70% {
+      scale: 0.92;
+    }
+  }
+}
+.streetNote {
+  position: relative;
+  margin: -26px -26px 12px;
+}
+.streetNote img {
+  width: 100%;
+  height: clamp(150px, 28vh, 280px);
+  display: block;
+  object-fit: cover;
+}
+.badge {
+  width: 78px;
+  height: 78px;
+  position: absolute;
+  bottom: 14px;
+  right: 15px;
+  border-radius: 50%;
+  transform: rotate(-10deg);
+}
+dialog .round {
+  z-index: 1;
+}
+.streetNote + small {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 12px;
+}
+dialog .art {
+  height: auto;
+  max-height: 30vh;
+}
+
+@media (max-width: 365px) {
+  .intro button {
+    padding: 12px 9px;
+  }
+  .post {
+    top: -4vw;
+  }
+  .credit {
+    font-size: 11px;
+  }
+  .next,
+  .prev {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-height: 760px) {
+  .pin:after {
+    display: none;
+  }
+}
+</style><body><header></header><main></main><dialog></dialog><div role="status"></div><script>// Orthographic street model. World coordinates are illustrative.
+let angle = 0.52,
+  zoom = 1,
+  dx = 0,
+  dy = 0,
+  route = [],
+  filter = 0;
+const sites = [
+  [-104, -155],
+  [65, -56],
+  [65, -154],
+  [-114, 62],
+  [93, 136],
+];
+const colours = ["#397560", "#c36b55", "#477995", "#be553d", "#bd8230"];
+function draw() {
+  const canvas = document.querySelector("canvas");
+  if (!canvas) return;
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight,
+    d = Math.min(devicePixelRatio, 2);
+  canvas.width = w * d;
+  canvas.height = h * d;
+  const c = canvas.getContext("2d"),
+    s = Math.min(w / 418, (h - 85) / 326) * zoom;
+  c.scale(d, d);
+  const cos = Math.cos(angle),
+    sin = Math.sin(angle);
+  const depth = (x, y) => x * sin + y * cos;
+  const P = (x, y, z = 0) => [
+    w / 2 + dx + (x * cos - y * sin) * s,
+    h * 0.53 + 20 + dy + (depth(x, y) * 0.71 - z) * s,
+  ];
+  function poly(fill, points, stroke) {
+    c.beginPath();
+    points.forEach((p) => c.lineTo(...P(...p)));
+    c.closePath();
+    c.fillStyle = fill;
+    c.fill();
+    if (stroke) {
+      c.strokeStyle = stroke;
+      c.lineWidth = 0.6;
+      c.stroke();
+    }
+  }
+  function rect(x, y, a, b, col, z = 0) {
+    poly(col, [
+      [x, y, z],
+      [x + a, y, z],
+      [x + a, y + b, z],
+      [x, y + b, z],
+    ]);
+  }
+  function line(a, b, col, width, dash = []) {
+    c.beginPath();
+    c.moveTo(...P(...a));
+    c.lineTo(...P(...b));
+    c.strokeStyle = col;
+    c.lineWidth = width * s;
+    c.setLineDash(dash.map((v) => v * s));
+    c.stroke();
+    c.setLineDash([]);
+  }
+  function oval(x, y, z, r, col, ratio = 1) {
+    c.beginPath();
+    c.ellipse(...P(x, y, z), r * s, r * s * ratio, 0, 0, 7);
+    c.fillStyle = col;
+    c.fill();
+  }
+  const objects = [];
+  function add(x, y, fn) {
+    let [u, v] = P(x, y);
+    if (u > -120 * s && v > -90 * s && u < w + 120 * s && v < h + 110 * s)
+      objects.push([depth(x, y), fn]);
+  }
+  function tree(x, y, r) {
+    oval(x + 4, y + 3, 0, r * 1.15, "#53724833", 0.63);
+    add(x, y, () => {
+      line([x, y, 0], [x, y, 13], "#826447", 1.7);
+      oval(x, y, 13, r, "#559468", 1.17);
+      oval(x - 1, y, 16, r * 0.92, "#84b66e");
+      oval(x - 2, y, 19, r * 0.68, "#a9cb76");
+    });
+  }
+  function house(x, y, a, b, k, id) {
+    const z = id >= 0 ? [27, 35, 29, 24, 33][id] : 16 + (k % 4) * 4,
+      front =
+        id >= 0
+          ? colours[id]
+          : ["#edcb99", "#d6dfcb", "#f9e0be", "#ebbea2", "#b7d5ce"][k % 5];
+    const roof =
+      id >= 0 ? "#b34e32" : ["#d88562", "#dc926d", "#cd7559", "#d59877"][k % 4];
+    rect(x + 7, y + 5, a, b, "#78653d35");
+    add(x + a / 2, y + b / 2, () => {
+      function wall(X, Y, U, V, shade) {
+        const pt = (t, H) => [X + t * U, Y + t * V, H];
+        const panel = (l, r, h, H, f) =>
+          poly(f, [pt(l, h), pt(r, h), pt(r, H), pt(l, H)]);
+        panel(0, 1, 0, z, front);
+        panel(0, 1, 0, 2, "#b19979");
+        const bays = id >= 0 ? 2 + (id % 3) : 2 + (k % 2);
+        for (let i = 0; i < bays; i++) {
+          let t = (i + 0.5) / bays;
+          panel(t - 0.115, t + 0.115, 1, 11, "#fff3cf");
+          panel(t - 0.09, t + 0.09, 1, 10, "#425c54");
+          panel(t - 0.11, t + 0.11, z - 10, z - 2, "#fff5d2");
+          panel(t - 0.085, t + 0.085, z - 9, z - 3, "#4b7569");
+          panel(t - 0.009, t + 0.009, z - 9, z - 3, "#e6e1bb");
+        }
+        panel(0, 1, 11, 14, "#fff4d8");
+        for (let i = 0; i < 9; i += 2)
+          panel(i / 9, (i + 1) / 9, 11, 14, id >= 0 ? front : "#c26b48");
+        panel(0, 1, z - 1, z, "#fff3cf");
+        if (shade) panel(0, 1, 0, z, "#3c392822");
+      }
+      wall(x, y + (cos > 0 ? b : 0), a, 0, false);
+      wall(x + (sin > 0 ? a : 0), y, 0, b, true);
+      if (k % 4 === 1 || id === 0 || id === 4) {
+        rect(x, y, a, b, front, z);
+        rect(x + 2, y + 2, a - 4, b - 4, "#a0a6a4", z + 0.3);
+        rect(x + 5, y + 4, 8, 10, "#fff9e9", z + 1);
+        return;
+      }
+      const ridge = [
+        [x - 1, y + b / 2, z + 7],
+        [x + a + 1, y + b / 2, z + 7],
+      ];
+      poly(front, [
+        [x + (sin > 0 ? a : 0), y, z],
+        [x + (sin > 0 ? a : 0), y + b, z],
+        ridge[sin > 0 ? 1 : 0],
+      ]);
+      for (let side of [0, 1]) {
+        let Y = y + (side ? b + 1 : -1);
+        poly(
+          side ? roof : "#edac81",
+          [[x - 1, Y, z], [x + a + 1, Y, z], ridge[1], ridge[0]],
+          "#99583688",
+        );
+        for (let i = 1; i < a; i += 3)
+          line([x + i, Y, z], [x + i, y + b / 2, z + 7], "#74392233", 0.65);
+      }
+      line(...ridge, "#ffcf97", 1.4);
+    });
+  }
+  c.fillStyle = "#d5d2bf";
+  c.fillRect(0, 0, w, h);
+  for (let i = -5; i < 5; i++)
+    for (let j = -5; j < 5; j++) {
+      const X = i * 224,
+        Y = j * 204;
+      let [u, v] = P(X + 112, Y + 102);
+      if (u < -200 * s || u > w + 200 * s || v < -170 * s || v > h + 190 * s)
+        continue;
+      rect(X + 17, Y + 17, 190, 170, "#fff8e4");
+      rect(X + 20, Y + 20, 184, 164, "#ede8d5");
+      rect(X + 26, Y + 27, 172, 150, "#cddfae");
+      line([X + 19, Y], [X + 205, Y], "#fff9e6", 1.6, [9, 6]);
+      line([X, Y + 20], [X, Y + 184], "#fff9e6", 1.6, [9, 6]);
+      for (let n = -11; n <= 11; n += 4) {
+        rect(X + n, Y + 19, 2, 7, "#fffbea");
+        rect(X + 19, Y + n, 7, 2, "#fffbea");
+      }
+      for (let r = 0; r < 3; r++)
+        for (let q = 0; q < 5; q++) {
+          const x = X + 31 + q * 32,
+            y = Y + 31 + r * 53,
+            k = Math.abs(i * 17 + j * 13 + r * 3 + q);
+          let id = sites.findIndex(
+            ([a, b]) => Math.abs(a - x - 15) < 17 && Math.abs(b - y - 18) < 25,
+          );
+          if (id < 0 && (r === 1 || k % 7 === 0 || k % 11 === 3)) {
+            tree(x + 9, y + 13, 8);
+            tree(x + 23, y + 19, 6);
+            continue;
+          }
+          house(x, y, 31, 35, k, id);
+        }
+      for (let n = 0; n < 4; n++) {
+        tree(X + 23, Y + 36 + n * 43, 6);
+        tree(X + 198, Y + 48 + n * 41, 7);
+        tree(X + 47 + n * 43, Y + 177, 5);
+      }
+      rect(X + 7, Y + 73, 6, 14, "#f5f1df");
+      rect(X + 7, Y + 76, 6, 7, "#80a2a1");
+    }
+  function road(x, y, vertical, text) {
+    c.save();
+    c.translate(...P(x, y));
+    let a = Math.atan2((vertical ? cos : sin) * 0.71, vertical ? -sin : cos);
+    if (Math.cos(a) < 0) a += Math.PI;
+    c.rotate(a);
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.font = "bold " + Math.min(18, 8 * s) + "px Segoe UI";
+    c.lineWidth = 4;
+    c.strokeStyle = "#fffdf0";
+    c.strokeText(text, 0, 0);
+    c.fillStyle = "#595c50";
+    c.fillText(text, 0, 0);
+    c.restore();
+  }
+  objects.sort((a, b) => a[0] - b[0]).forEach((o) => o[1]());
+  road(0, -96, true, "JALAN BESAR");
+  road(-102, 0, false, "TYRWHITT RD");
+  road(0, 101, true, "JALAN BESAR");
+  road(109, 0, false, "KITCHENER RD");
+  road(-114, 204, false, "MAUDE RD");
+  for (let i = 1; i < route.length; i++)
+    line(
+      [...sites[route[i - 1]], 35],
+      [...sites[route[i]], 35],
+      "#b53c20",
+      2.6,
+      [5, 4],
+    );
+  document.querySelectorAll(".pin").forEach((el) => {
+    let i = +el.dataset.id,
+      [x, y] = P(...sites[i], 33);
+    el.dataset.shop = shops[i][7];
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    el.hidden = false;
+    el.style.display = visible(i) ? "flex" : "none";
+  });
+}
+function mapEvents() {
+  let c = document.querySelector("canvas"),
+    last;
+  c.onpointerdown = (e) => {
+    c.setPointerCapture(e.pointerId);
+    last = e;
+  };
+  c.onpointermove = (e) => {
+    if (!last) return;
+    dx += e.clientX - last.clientX;
+    dy += e.clientY - last.clientY;
+    last = e;
+    draw();
+  };
+  c.onlostpointercapture = () => (last = null);
+  c.onwheel = (e) => {
+    e.preventDefault();
+    scaleMap(e.deltaY > 0 ? 0.9 : 1.1);
+  };
+  draw();
+}
+function scaleMap(f) {
+  zoom = Math.max(0.66, Math.min(2.5, zoom * f));
+  draw();
+}
+function homeMap() {
+  angle = 0.52;
+  zoom = 1;
+  dx = dy = 0;
+  draw();
+}
+window.addEventListener("resize", draw);
+
+const views = [
+  [
+    14,
+    "Jalan Besar, Singapore",
+    "Shop_Houses_Along_Jalan_Besar_Road_-_0825.jpg",
+    "33Loading",
+    "4.0",
+    "Buses passing shophouses beneath high-rise blocks",
+  ],
+  [
+    4,
+    "Shutters along Jalan Besar",
+    "Detail_of_a_pink_facade,_along_Jalan_Besar_(13762055685).jpg",
+    "Nicolas Lannuzel",
+    "2.0",
+    "Turquoise shutters on a pink facade",
+  ],
+  [
+    123,
+    "123 Jalan Besar",
+    "Shophouse,_123_Jalan_Besar_(73239).jpg",
+    "Kbseah",
+    "4.0",
+    "Decorated three-storey shophouse",
+  ],
+  [
+    0,
+    "Jalan Besar, Jan 2006",
+    "Jalan_Besar,_Jan_06.JPG",
+    "Sengkang",
+    null,
+    "Traffic along Jalan Besar in January 2006",
+  ],
+];
+let frame = 0;
+function credits(stop) {
+  modal(
+    "<h2>Street photography</h2>" +
+      views
+        .map(
+          ([, label, file, author, v]) =>
+            `<p><a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank" rel="noopener">${label}</a> by ${author}<br>${v ? `<a href="https://creativecommons.org/licenses/by-sa/${v}/">CC BY-SA ${v}</a>` : "Free use for any purpose"}</p>`,
+        )
+        .join("") +
+      "<small>From Wikimedia Commons. Resized, converted to WebP and cropped for display under the respective licences.</small>" +
+      (stop === undefined
+        ? ""
+        : btn("Back to shop", "detail(" + stop + ")", "pill")),
+  );
+}
+function changeFrame(step) {
+  frame = (frame + step + views.length) % views.length;
+  const [id, label, , , , alt] = views[frame];
+  $("#street").src = "assets/" + id + ".webp";
+  $("#street").alt = alt;
+  $("#caption").textContent = "0" + (frame + 1) + " / 04　" + label;
+}
+const facade = `<svg viewBox="0 0 64 54" aria-hidden="true" width="46" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 52V14h52v38M2 52h60M3 13h58M9 10h46M14 10V6h10V3h16v3h10v4M6 32h52M7 28h50M15 52V39h11v13m10 0V39h13v13"/><path stroke-width="6" d="M16 18v8m10-8v8m12-8v8m10-8v8"/></svg>`;
+function cover() {
+  return `<section class="spread"><div class="intro">
+ <div class="edition">Singapore &nbsp; / &nbsp; Jan – Mar 2027</div>
+ <h1>Jalan<br>Besar</h1>
+ <p>Meet the makers, try a local craft and collect stamps on a five-stop heritage trail.</p>
+ <div class="actions">${btn(icon(0) + "Explore map", "go(0)") + btn("Plan a trail", "plan()", "pill")}</div>
+ </div>
+ <figure><img id="street" fetchpriority="high" alt=""><figcaption>${btn('<span aria-live="polite" id="caption"></span>', "credits()", "credit", "Photo credits")}${btn(icon(5), "changeFrame(-1)", "prev", "Previous photograph") + btn(icon(5), "changeFrame(1)", "next", "Next photograph")}</figcaption>
+ <div class="post" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="arc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="57"/><circle cx="60" cy="60" r="37"/><text><textPath href="#arc" textLength="275">BESAR TRAILS ★ SINGAPORE ★ </textPath></text></svg>${facade}</div></figure></section>
+ <section class="index"><div class="row"><h2>Along the trail</h2>${btn("All stops" + icon(5), "filter=0;route=[];go(0)", "quiet")}</div><div class="directory">${shops.map((a, i) => btn(art(i) + "<strong>" + a[0] + "</strong><small>" + a[1] + "</small>", "detail(" + i + ")", "listing")).join("")}</div>
+ <footer>Student concept · Proposed stops and sample activities · Saved on this browser only &nbsp; ${btn("Photo credits", "credits()", "quiet")}</footer></section>`;
+}
+const motifs = [
+  '<path d="M-38-15h63v29q0 19-31 19t-32-19zM25-10q35-4 0 27M-45 39h80M-21-25q-9-9 0-18M4-25q-9-9 0-18"/>',
+  '<path d="M-37-36h74v56L0 42l-37-22zM-37-18h74"/><path stroke-dasharray="4 6" stroke-width="2" d="M-30-32v48L0 34l30-18v-48M-33-24h66"/><path d="M-16 1h32M-12 9h24M-7 17H7"/>',
+  '<rect x="-49" y="-32" width="98" height="64" rx="6"/><rect x="-39" y="-23" width="78" height="36" rx="5"/><circle cx="-22" cy="-5" r="8"/><circle cx="22" cy="-5" r="8"/><path d="M-28 32l5-11h46l5 11M-8-5H8"/>',
+  '<path d="M-45-5h90Q35 32 0 32T-45-5M-19 38h38M-10-7l41-36M3-7l42-29M-28-13q-12-9 0-22M-14-13q-12-9 0-22"/>',
+  '<path d="M-34-19h68l6 58h-80zM-17-19q0-46 34 0"/><path d="M-15 24l17-17a10 10 0 0 1 10-11L8 3l6 5 7-5q0 12-12 11L-8 30z" stroke-width="3"/>',
+];
+function art(i, cls = "art") {
+  const seal = cls === "seal",
+    bg = ["#ffcf54", "#ffa797", "#91cbd7", "#ffc2a9", "#b3ce95"][i];
+  return `<svg class="${cls}" viewBox="${seal ? "-58 -58 116 116" : "-100 -65 200 130"}" style="background:${seal ? "transparent" : bg}" aria-hidden="true"><g transform="rotate(${[5, -9, 10, -6, 8][i]})" stroke="${seal ? "currentColor" : "#123880"}" stroke-width="5" stroke-linejoin="round" fill="${seal ? "none" : "#fff9e9"}">${motifs[i]}</g></svg>`;
+}
+function streetNote(i) {
+  const [id, label, , , , alt] = views[[0, 1, 2, 1, 0][i]];
+  return `<div class="streetNote"><img src="assets/${id}.webp" alt="${alt}">${art(i, "badge")}</div><small>Neighbourhood view · ${label} ${btn("Credits", "credits(" + i + ")", "quiet")}</small>`;
+}
+function exhibit(i) {
+  const pattern =
+    i === 1
+      ? '<path d="M-29-12v24L0 31l29-19v-24z" fill="#35649d"/><path stroke="#ffca54" d="M-22-5v12L0 21 22 7V-5" stroke-dasharray="3 3"/>'
+      : i === 2
+        ? Array.from(
+            { length: 9 },
+            (_, j) =>
+              `<path stroke="#c83b24" d="M${j * 3 - 12} 2v-${[6, 12, 17, 8, 4, 14, 10, 7, 12][j]}"/>`,
+          ).join("")
+        : Array.from(
+            { length: 8 },
+            (_, j) =>
+              `<path transform="translate(0 10) rotate(${j * 45})" stroke="#c83b24" d="M0 0V18m-4 4q0-8 8 0"/>`,
+          ).join("");
+  return art(i).replace("</g>", `<g stroke-width="2">${pattern}</g></g>`);
+}
+
+const shops = [
+  [
+    "Chye Seng Huat Hardware",
+    "150 Tyrwhitt Road",
+    "Coffee",
+    "Look past the coffee counter. The hardware name carries a trace of the building’s industrial past into its life as a roastery.",
+    "Which trade does the name recall?",
+    "Hardware",
+    "Tailoring",
+    "CSHH",
+  ],
+  [
+    "The Fashion Pulpit",
+    "298 Jalan Besar",
+    "Fashion",
+    "Clothing swaps give older garments a second life. Look for a seam or pocket that could become the starting point for a new design.",
+    "Which choice keeps fabric in use?",
+    "Restyling a shirt",
+    "Discarding a shirt",
+    "PULPIT",
+  ],
+  [
+    "The Cassette Club",
+    "320 Jalan Besar",
+    "Music",
+    "Before streaming, a mixtape meant choosing a sequence of songs to fit on two sides of a cassette. Here, that ritual becomes a personalised gift.",
+    "What gave a mixtape its two sides?",
+    "A cassette",
+    "A playlist",
+    "CASSETTE",
+  ],
+  [
+    "Ming Chung Restaurant",
+    "67 Maude Road",
+    "Food",
+    "Founded in 1933, this restaurant connects the neighbourhood to Henghua migration through food and family recipes.",
+    "Which food tradition is celebrated here?",
+    "Henghua",
+    "Peranakan",
+    "MING CHUNG",
+  ],
+  [
+    "Sing Huat Hardware & Machinery",
+    "327 Jalan Besar",
+    "Tools",
+    "Hardware suppliers helped keep workshops running. Look at the shapes of hand tools and imagine turning their outlines into a wearable pattern.",
+    "Which tool tightens a nut?",
+    "A spanner",
+    "A paintbrush",
+    "SING HUAT",
+  ],
+];
+const sessions = [
+  [
+    1,
+    "Second-life stitching",
+    "Turn a denim offcut into a pocket inspired by the shutters of Jalan Besar.",
+    60,
+  ],
+  [
+    2,
+    "Make a mixtape",
+    "Record a neighbourhood sound story and illustrate a cassette sleeve.",
+    45,
+  ],
+  [
+    4,
+    "Tools in print",
+    "Use silhouettes of workshop tools to print your own tote bag.",
+    45,
+  ],
+];
+const keys = ["Map", "Workshops", "Passport", "Showdown", "My journey"];
+const paths = [
+  "M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3z M9 2v17M15 5v17",
+  "M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4M4 4l5 5M15 15l5 5",
+  "M5 3h14v18H5z M9 17h6 M16 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0",
+  "M6 3h12v5a6 6 0 1 1-12 0zM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 14v6M7 21h10",
+  "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0",
+  "M9 6l6 6-6 6",
+  "M5 12h14M12 5v14",
+  "M5 12h14",
+  "M5 5l14 14M19 5L5 19",
+  "M4 11a8 8 0 1 1 2 7M4 4v7h7",
+  "M3 8l9-5 9 5-9 5zM3 13l9 5 9-5M3 17l9 5 9-5",
+  "M4 12l5 5L20 6",
+];
+const icon = (i) =>
+  `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[i]}"/></svg>`;
+const $ = (s) => document.querySelector(s),
+  dlg = $("dialog"),
+  esc = (s) =>
+    String(s)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+let state = {
+    stamps: [],
+    books: [],
+    votes: [],
+    entry: null,
+    used: false,
+    joined: false,
+  },
+  tab = 0,
+  phase = 0;
+try {
+  Object.assign(state, JSON.parse(localStorage.getItem("besar1")));
+} catch {}
+function save() {
+  try {
+    localStorage.setItem("besar1", JSON.stringify(state));
+  } catch {
+    alert(
+      "Storage is full or unavailable. Changes will last only for this visit.",
+    );
+  }
+}
+const btn = (label, fn, cls = "primary", title = "") =>
+  `<button type="button" class="${cls}" onclick="${fn}" ${title ? 'aria-label="' + title + '" title="' + title + '"' : ""}>${label}</button>`;
+function modal(content) {
+  dlg.innerHTML = btn(icon(8), "dlg.close()", "round", "Close") + content;
+  if (!dlg.open) dlg.showModal();
+  else dlg.querySelector("button").focus();
+  dlg.scrollTop = 0;
+}
+function go(n = tab) {
+  dlg.close();
+  tab = n;
+  $("header").innerHTML =
+    btn(facade + "Besar Trails", "go(5)", "logo") +
+    "<nav>" +
+    keys
+      .slice(0, 4)
+      .map((k, i) => btn(icon(i) + k, "go(" + i + ")", i === n ? "active" : ""))
+      .join("") +
+    "</nav>" +
+    btn(icon(4) + "My journey", "go(4)", "profile", "My journey");
+  $("main").innerHTML =
+    n === 5
+      ? cover()
+      : n === 0
+        ? explore()
+        : `<section class="page"><div class="eyebrow">Jalan Besar &nbsp; / &nbsp; Jan – Mar 2027</div>${[null, workshops, passport, showdown, journey][n]()}<footer>Student concept · Sample activities and rewards · Saved on this browser only</footer></section>`;
+  document.body.dataset.page = n;
+  if (n === 5) changeFrame(0);
+  if (!n) mapEvents();
+  $("main").tabIndex = -1;
+  $("main").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+function visible(i) {
+  return (
+    filter === 0 ||
+    (filter === 1 && sessions.some((a) => a[0] === i)) ||
+    (filter === 2 && !state.stamps.includes(i)) ||
+    (filter === 3 && route.includes(i))
+  );
+}
+function place(i) {
+  let a = shops[i];
+  return btn(
+    "<b class=number>" +
+      (filter === 3 ? route.indexOf(i) + 1 : i + 1) +
+      "</b>" +
+      art(i, "thumb") +
+      "<span>" +
+      a[0] +
+      "<small>" +
+      a[2] +
+      " · " +
+      a[1] +
+      "</small></span>" +
+      icon(state.stamps.includes(i) ? 11 : 5),
+    "detail(" + i + ")",
+    "place",
+  );
+}
+function explore() {
+  let ids = (filter === 3 ? route : [0, 1, 2, 3, 4]).filter(visible);
+  return `<div class="explore"><aside><div class="eyebrow">Singapore &nbsp; / &nbsp; Heritage trail</div><h1>Jalan Besar<span style="color:var(--red)">.</span></h1><p>Five stops, five stories. Collect three stamps to unlock a neighbourhood reward.</p><div class="chips">${["All stops", "Workshops", "Unvisited"].map((a, i) => btn(a, "filter=" + i + ";route=[];go(0)", "chip " + (filter === i ? "chosen" : ""))).join("")}</div>${filter === 3 ? '<div class="row"><h3>Your trail</h3>' + btn("Clear", "route=[];filter=0;go(0)", "quiet") + "</div>" : ""}${ids.map(place).join("") || "<p>All five collected!</p>" + btn("View passport", "go(2)")}<footer>Student concept · Proposed stops · Jan – Mar 2027</footer></aside><section class="map" aria-label="Illustrated trail"><canvas class="scene"></canvas>${shops.map((a, i) => `<button class="pin" data-id="${i}" aria-label="${a[0]}" title="${a[0]}" onclick="detail(${i})"><svg width="43" height="52" viewBox="0 0 44 53"><path fill="${state.stamps.includes(i) ? "#164638" : "#ce4c25"}" stroke="#fffdf3" stroke-width="3" d="M22 51Q2 32 2 22a20 20 0 1 1 40 0Q42 32 22 51Z"/><text x="22" y="28" fill="white" font-size="19" text-anchor="middle" font-weight="bold">${state.stamps.includes(i) ? "✓" : filter === 3 ? route.indexOf(i) + 1 : i + 1}</text></svg></button>`).join("")}${btn(icon(0) + "Plan a trail", "plan()", "primary plan")}${btn(icon(9), "homeMap()", "square reset", "Reset view")}<div class="tools">${btn(icon(10), "angle+=Math.PI/4;draw()", "square", "Rotate map") + btn(icon(6), "scaleMap(1.2)", "square", "Zoom in") + btn(icon(7), "scaleMap(.83)", "square", "Zoom out")}</div><div class="legend">Illustrated map · Not to scale</div></section></div>`;
+}
+function plan() {
+  modal(
+    '<h2>Plan a trail</h2><label>Time available<select id="time"><option value="2">30 minutes</option><option value="3" selected>1 hour</option><option value="5">2 hours</option></select></label><label>Start with<select id="interest">' +
+      shops
+        .map((a, i) => '<option value="' + i + '">' + a[2] + "</option>")
+        .join("") +
+      "</select></label><p>Sample itinerary. Check walking times before you go.</p>" +
+      btn("Show my trail", "makeTrail()"),
+  );
+}
+function makeTrail() {
+  let i = +$("#interest").value;
+  route = [i];
+  while (route.length < +$("#time").value) {
+    let dist = (j) =>
+      Math.hypot(sites[i][0] - sites[j][0], sites[i][1] - sites[j][1]);
+    i = [0, 1, 2, 3, 4]
+      .filter((j) => !route.includes(j))
+      .sort((a, b) => dist(a) - dist(b))[0];
+    route.push(i);
+  }
+  filter = 3;
+  homeMap();
+  go(0);
+}
+function detail(i) {
+  let a = shops[i],
+    j = sessions.findIndex((x) => x[0] === i);
+  modal(
+    streetNote(i) +
+      '<div class="eyebrow">Stop 0' +
+      (i + 1) +
+      " · " +
+      a[2] +
+      "</div><h2>" +
+      a[0] +
+      '</h2><a style="color:inherit" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent(a[1] + ", Singapore") +
+      '">' +
+      a[1] +
+      " ↗</a><p>" +
+      a[3] +
+      '</p><div class="actions">' +
+      (state.stamps.includes(i)
+        ? btn("✓ In passport", "go(2)")
+        : btn("Stamp challenge", "challenge(" + i + ")")) +
+      (j >= 0 ? btn("View workshop", "book(" + j + ")", "pill") : "") +
+      "</div>",
+  );
+}
+function challenge(i) {
+  let a = shops[i];
+  modal(
+    '<div class="eyebrow">Stamp challenge</div><h2>' +
+      a[4] +
+      "</h2>" +
+      (i % 2 ? [6, 5] : [5, 6])
+        .map((j) =>
+          btn(
+            a[j],
+            j === 5
+              ? "scan(" + i + ")"
+              : "this.textContent='Try again';this.disabled=true",
+            "pill answer",
+          ),
+        )
+        .join(""),
+  );
+}
+function scan(i) {
+  modal(
+    '<div class="eyebrow">Correct!</div><h2>Collect your stamp</h2>' +
+      art(i) +
+      "<p>At the shop, scan the merchant’s QR code.</p>" +
+      btn("Simulate QR scan", "collect(" + i + ")"),
+  );
+}
+function collect(i) {
+  if (!state.stamps.includes(i)) state.stamps.push(i);
+  save();
+  go(2);
+  document.querySelectorAll(".stamp")[i].classList.add("fresh");
+}
+function passport() {
+  let n = state.stamps.length;
+  return (
+    '<h1>Heritage passport</h1><div class="book"><div class="row"><h2>' +
+    n +
+    ' of 5 collected</h2><small>JALAN BESAR &nbsp; 01 / 27</small></div><div class="progress"><div style="width:' +
+    20 * n +
+    '%"></div></div><div class="stamps">' +
+    shops
+      .map((a, i) =>
+        btn(
+          art(i, "seal") + a[7],
+          "detail(" + i + ")",
+          "stamp " + (state.stamps.includes(i) ? "earned" : ""),
+        ),
+      )
+      .join("") +
+    '</div><div class="row"><span>' +
+    (n < 3
+      ? 3 - n + " more to unlock your sticker pack"
+      : state.used
+        ? "Sticker pack redeemed"
+        : "Sticker pack unlocked!") +
+    "</span>" +
+    (n < 3
+      ? btn("Find a stop", "filter=2;go(0)")
+      : state.used
+        ? ""
+        : btn("Redeem", "redeem()")) +
+    "</div></div><p>Visit any three stops by 31 March. No purchase needed. You can also collect stamps on a paper card.</p>"
+  );
+}
+function redeem() {
+  modal(
+    "<h2>Heritage sticker pack</h2><p>Show your passport at a participating stop. This is a sample reward.</p>" +
+      btn("Confirm collection", "state.used=true;save();go(2)"),
+  );
+}
+function workshops() {
+  return (
+    '<h1>Make it yours</h1><p>Small workshops hosted by neighbourhood makers.</p><div class="grid">' +
+    sessions
+      .map(
+        ([i, name, desc, min], j) =>
+          '<article class="card">' +
+          art(i) +
+          "<div><small>" +
+          shops[i][0] +
+          " · " +
+          min +
+          " min</small><h3>" +
+          name +
+          "</h3><p>" +
+          desc +
+          "</p>" +
+          btn(
+            state.books[j] ? "View booking" : "See sessions",
+            "book(" + j + ")",
+          ) +
+          "</div></article>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function book(j) {
+  let [i, name, desc, min] = sessions[j];
+  modal(
+    art(i) +
+      "<h2>" +
+      name +
+      "</h2><small>" +
+      shops[i][0] +
+      " · " +
+      min +
+      " min</small><p>" +
+      desc +
+      "</p>" +
+      (state.books[j]
+        ? "<h3>Demo booking confirmed</h3><p>" +
+          state.books[j] +
+          "</p>" +
+          btn("Enter Showdown", "phase=0;go(3)") +
+          " " +
+          btn(
+            "Cancel booking",
+            "state.books[" + j + "]=null;save();go(tab)",
+            "quiet",
+          )
+        : '<label>Sample sessions<select id="slot"><option>23 Jan 2027 · 10 am</option><option>13 Feb 2027 · 2 pm</option></select></label>' +
+          btn("Book demo session", "reserve(" + j + ")")),
+  );
+}
+function reserve(j) {
+  state.books[j] = $("#slot").value;
+  save();
+  go(tab);
+  book(j);
+}
+function journey() {
+  return (
+    "<h1>My journey</h1><p>" +
+    (state.used
+      ? "Sticker pack redeemed"
+      : state.stamps.length >= 3
+        ? "Sticker pack ready to collect"
+        : 3 - state.stamps.length + " more stamps for a sticker pack") +
+    '</p><div class="grid"><article><h3>Passport</h3><p>' +
+    state.stamps.length +
+    " stamps collected</p>" +
+    btn("View passport", "go(2)") +
+    "</article><article><h3>My workshops</h3><div>" +
+    sessions
+      .map((a, j) =>
+        state.books[j]
+          ? "<p>" +
+            btn(a[1], "book(" + j + ")", "quiet") +
+            "<br>" +
+            state.books[j] +
+            "</p>"
+          : "",
+      )
+      .join("") +
+    "</div><p>" +
+    btn("Browse workshops", "go(1)", "pill") +
+    "</p></article><article><h3>Heritage Showdown</h3><p>" +
+    (state.entry
+      ? esc(state.entry.title)
+      : state.joined
+        ? "Registered"
+        : "Open to all") +
+    " · " +
+    state.votes.length +
+    " votes cast</p>" +
+    btn("View Showdown", "phase=0;go(3)") +
+    "</article></div>" +
+    btn("Reset demo", "resetDemo()", "quiet")
+  );
+}
+function resetDemo() {
+  if (confirm("Clear this browser’s stamps, bookings, submission and votes?")) {
+    localStorage.removeItem("besar1");
+    location.reload();
+  }
+}
+
+const samples = [
+  {
+    title: "Five-foot way",
+    id: 1,
+    story: "A salvaged denim pocket folds out like a shophouse awning.",
+    name: "Mei",
+  },
+  {
+    title: "Side A, Jalan Besar",
+    id: 2,
+    story:
+      "A cassette sleeve turns the rhythm of workshop shutters into a sound wave.",
+    name: "Kai",
+  },
+  {
+    title: "Open end",
+    id: 4,
+    story: "Repeating spanner outlines form a floral print on a reusable tote.",
+    name: "Ari",
+  },
+];
+function entries() {
+  return state.entry ? [...samples, state.entry] : samples;
+}
+function showdown() {
+  const tabs = ["Enter", "Gallery & voting", "Results"]
+    .map((v, i) =>
+      btn(v, "phase=" + i + ";go(3)", "chip " + (phase === i ? "chosen" : "")),
+    )
+    .join("");
+  let html =
+    '<h1>Heritage Showdown</h1><p>Quarterly design competition. Reimagine a local trade with a neighbourhood maker.</p><div class="chips">' +
+    tabs +
+    "</div>";
+  if (!phase)
+    return (
+      html +
+      `<div class="grid"><article class="card">${art(4)}<div class="eyebrow">January · Explore</div><h3>Choose a maker</h3><p>Find a shop and show your entry pass to the maker.</p>${btn(state.joined ? "Show entry pass" : "Register for free", "join()")}</article><article class="card">${art(1)}<div class="eyebrow">By 20 February · Create</div><h3>Make something together</h3><p>Combine a local craft with your own idea. Arrange a shop display with the maker.</p>${state.entry ? btn("View my creation", "entryDetail(3)") : btn("Submit a creation", "formEntry()")}</article><article class="card">${art(2)}<div class="eyebrow">1 – 25 March · Vote</div><h3>Pick your favourites</h3><p>Three votes per visitor. Winners receive shop vouchers on 31 March.</p>${btn("Browse creations", "phase=1;go(3)")}</article></div>`
+    );
+  if (phase === 2)
+    return (
+      html +
+      '<div class="grid"><article class="card">' +
+      exhibit(2) +
+      '<div class="eyebrow">Sample winner · People’s choice</div><h2>' +
+      samples[1].title +
+      "</h2><p>Kai × The Cassette Club</p>" +
+      btn("Read the story", "entryDetail(1)") +
+      "</article><article><h2>31 March 2027</h2><p>Preview of the winner announcement. Demo votes do not affect this example.</p>" +
+      btn("Back to gallery", "phase=1;go(3)", "pill") +
+      "</article></div>"
+    );
+  return (
+    html +
+    "<p>" +
+    (3 - state.votes.length) +
+    ' votes left · One per creation</p><div class="grid">' +
+    entries()
+      .map(
+        (e, i) =>
+          '<article class="card">' +
+          photo(e) +
+          "<small>" +
+          esc(e.name) +
+          " × " +
+          shops[e.id][0] +
+          "</small><h3>" +
+          esc(e.title) +
+          "</h3><p>" +
+          esc(e.story) +
+          '</p><div class="actions">' +
+          btn(
+            state.votes.includes(i) ? "✓ Voted" : "Vote",
+            "vote(" + i + ")",
+            state.votes.includes(i) ? "primary" : "pill",
+          ) +
+          btn("View", "entryDetail(" + i + ")", "quiet") +
+          "</div></article>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function photo(e) {
+  return e.img
+    ? '<img class="art" alt="Submitted creation" src="' + e.img + '">'
+    : exhibit(e.id);
+}
+function join() {
+  state.joined = true;
+  save();
+  go(3);
+  modal(
+    '<div class="eyebrow">Heritage Showdown · Entry pass</div><h2>You’re registered</h2><p>Show this pass to the maker before you start. Demo registration only.</p>' +
+      btn("Browse workshops", "go(1)"),
+  );
+}
+function vote(i) {
+  if (state.votes.includes(i)) state.votes = state.votes.filter((v) => v !== i);
+  else if (state.votes.length < 3) state.votes.push(i);
+  else
+    return modal(
+      "<h2>All votes used</h2><p>Select a voted entry to withdraw its vote first.</p>",
+    );
+  save();
+  let y = scrollY;
+  go(3);
+  scrollTo(0, y);
+}
+function entryDetail(i) {
+  let e = entries()[i];
+  modal(
+    photo(e) +
+      '<div class="eyebrow">Heritage Showdown · Jalan Besar</div><h2>' +
+      esc(e.title) +
+      "</h2><h3>" +
+      esc(e.name) +
+      " × " +
+      shops[e.id][0] +
+      "</h3><p>" +
+      esc(e.story) +
+      '</p><div class="actions">' +
+      btn("Print display sign", "window.print()") +
+      btn("Visit shop", "detail(" + e.id + ")", "pill") +
+      "</div>",
+  );
+}
+function formEntry() {
+  if (!state.joined)
+    return modal(
+      "<h2>Get your entry pass</h2><p>Register before submitting a creation.</p>" +
+        btn("Register & continue", "state.joined=true;save();formEntry()"),
+    );
+  modal(
+    `<h2>Your creation</h2><form><label>Product name<input name="title" required maxlength="45"></label><label>Display name<input name="maker" required maxlength="24"></label><label>Collaborator<select name="shop">${shops.map((a, i) => '<option value="' + i + '">' + a[0] + "</option>").join("")}</select></label><label>Heritage inspiration and modern twist<textarea name="story" required maxlength="360"></textarea></label><label>Product photo<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label><p>Only visible in this browser.</p><button class="primary">Add to gallery</button><small role="alert"></small></form>`,
+  );
+  dlg.querySelector("form").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const form = ev.target,
+      data = new FormData(form);
+    try {
+      const file = data.get("photo");
+      if (file.size > 10000000) throw Error();
+      const img = await createImageBitmap(file),
+        c = document.createElement("canvas"),
+        ratio = Math.min(1, 850 / Math.max(img.width, img.height));
+      c.width = img.width * ratio;
+      c.height = img.height * ratio;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      img.close();
+      if (!dlg.open || !form.isConnected) return;
+      state.entry = {
+        title: data.get("title"),
+        name: data.get("maker"),
+        story: data.get("story"),
+        id: +data.get("shop"),
+        img: c.toDataURL("image/jpeg", 0.8),
+      };
+      save();
+      phase = 1;
+      go(3);
+    } catch {
+      form.querySelector("small").textContent =
+        "Choose a readable photo under 10 MB.";
+    }
+  };
+}
+go(5);
+</script></body></html>

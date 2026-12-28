@@ -1,0 +1,8 @@
+const fs = require("node:fs");
+const read = (name) => fs.readFileSync(name, "utf8");
+fs.mkdirSync("dist", { recursive: true });
+fs.cpSync("assets", "dist/assets", { recursive: true });
+fs.writeFileSync(
+  "dist/index.html",
+  `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Besar Trails · Jalan Besar</title><style>${read("style.css")}</style><body><header></header><main></main><dialog></dialog><div role="status"></div><script>${read("map.js")}\n${read("guide.js")}\n${read("app.js") + "\n" + read("showdown.js")}</script></body></html>`,
+);

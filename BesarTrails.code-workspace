@@ -1,0 +1,1 @@
+{"folders":[{"path":"."}],"tasks":{"version":"2.0.0","tasks":[{"label":"Build Besar Trails","type":"process","command":"node","args":["build.cjs"],"group":{"kind":"build","isDefault":true},"problemMatcher":[]}]}}
