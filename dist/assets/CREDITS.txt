@@ -1,0 +1,7 @@
+﻿# Season 01 credits
+
+- assets/roads.js contains a rounded, selected extract of named streets from OpenStreetMap via Overpass, © OpenStreetMap contributors, available under ODbL 1.0. https://www.openstreetmap.org/copyright and https://opendatacommons.org/licenses/odbl/1-0/
+- Building points contain information from Singapore Land Authority OneMap via https://github.com/xkjyeah/singapore-postal-codes/blob/master/buildings.json made available under the Singapore Open Data Licence https://data.gov.sg/open-data-licence . Address matches 207563 (150), 208959 (Allenby House), 208978, 208348 (67), 208981 (327). No merchant endorsement or entrance accuracy implied.
+- Address checks: https://mapcarta.com/N3376091793 , https://www.thefashionpulpit.com/ , https://thecassetteclub.co/ , https://www.mingchung.com.sg/contact-us/ , https://opengovsg.com/corporate/197100122W . Coordinates are building-level. A registered address need not be a visitor facility.
+- Neighbourhood photographs are attributed in Photo credits with links to Wikimedia Commons originals. AI-generated arcade and craft sheet are fictional campaign artwork. The workshop images, sample entries and sample winner do not document real events.
+- Leaflet 1.9.4 (map, attribution, zoom, marker, divIcon, polyline, layerGroup) and Fontsource fonts are bundled locally with licences. Map and list access tested in Chrome. No application secrets or analytics.

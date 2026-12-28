@@ -1,76 +1,4 @@
-const shops = [
-  [
-    "Chye Seng Huat Hardware",
-    "150 Tyrwhitt Road",
-    "Coffee",
-    "Look past the coffee counter. The hardware name carries a trace of the building’s industrial past into its life as a roastery.",
-    "Which trade does the name recall?",
-    "Hardware",
-    "Tailoring",
-    "CSHH",
-  ],
-  [
-    "The Fashion Pulpit",
-    "298 Jalan Besar",
-    "Fashion",
-    "Clothing swaps give older garments a second life. Look for a seam or pocket that could become the starting point for a new design.",
-    "Which choice keeps fabric in use?",
-    "Restyling a shirt",
-    "Discarding a shirt",
-    "PULPIT",
-  ],
-  [
-    "The Cassette Club",
-    "320 Jalan Besar",
-    "Music",
-    "Before streaming, a mixtape meant choosing a sequence of songs to fit on two sides of a cassette. Here, that ritual becomes a personalised gift.",
-    "What gave a mixtape its two sides?",
-    "A cassette",
-    "A playlist",
-    "CASSETTE",
-  ],
-  [
-    "Ming Chung Restaurant",
-    "67 Maude Road",
-    "Food",
-    "Founded in 1933, this restaurant connects the neighbourhood to Henghua migration through food and family recipes.",
-    "Which food tradition is celebrated here?",
-    "Henghua",
-    "Peranakan",
-    "MING CHUNG",
-  ],
-  [
-    "Sing Huat Hardware & Machinery",
-    "327 Jalan Besar",
-    "Tools",
-    "Hardware suppliers helped keep workshops running. Look at the shapes of hand tools and imagine turning their outlines into a wearable pattern.",
-    "Which tool tightens a nut?",
-    "A spanner",
-    "A paintbrush",
-    "SING HUAT",
-  ],
-];
-const sessions = [
-  [
-    1,
-    "Second-life stitching",
-    "Turn a denim offcut into a pocket inspired by the shutters of Jalan Besar.",
-    60,
-  ],
-  [
-    2,
-    "Make a mixtape",
-    "Record a neighbourhood sound story and illustrate a cassette sleeve.",
-    45,
-  ],
-  [
-    4,
-    "Tools in print",
-    "Use silhouettes of workshop tools to print your own tote bag.",
-    45,
-  ],
-];
-const keys = ["Map", "Workshops", "Passport", "Showdown", "My journey"];
+const keys = ["Explore", "Workshops", "Passport", "Showdown", "My journey"];
 const paths = [
   "M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3z M9 2v17M15 5v17",
   "M4 20l5-1L21 7l-4-4L5 15z M14 6l4 4M4 4l5 5M15 15l5 5",
@@ -106,11 +34,15 @@ let state = {
   tab = 0,
   phase = 0;
 try {
-  Object.assign(state, JSON.parse(localStorage.getItem("besar1")));
+  const current = localStorage.getItem(storageKey);
+  const legacy =
+    season.id === "01" && !current ? localStorage.getItem("besar1") : null;
+  Object.assign(state, JSON.parse(current ?? legacy));
+  if (legacy) localStorage.setItem(storageKey, legacy);
 } catch {}
 function save() {
   try {
-    localStorage.setItem("besar1", JSON.stringify(state));
+    localStorage.setItem(storageKey, JSON.stringify(state));
   } catch {
     alert(
       "Storage is full or unavailable. Changes will last only for this visit.",
@@ -123,113 +55,11 @@ function modal(content) {
   dlg.innerHTML = btn(icon(8), "dlg.close()", "round", "Close") + content;
   if (!dlg.open) dlg.showModal();
   else dlg.querySelector("button").focus();
+  dlg.setAttribute(
+    "aria-label",
+    dlg.querySelector("h2")?.textContent || "Street photographs",
+  );
   dlg.scrollTop = 0;
-}
-function go(n = tab) {
-  dlg.close();
-  tab = n;
-  $("header").innerHTML =
-    btn(facade + "Besar Trails", "go(5)", "logo") +
-    "<nav>" +
-    keys
-      .slice(0, 4)
-      .map((k, i) => btn(icon(i) + k, "go(" + i + ")", i === n ? "active" : ""))
-      .join("") +
-    "</nav>" +
-    btn(icon(4) + "My journey", "go(4)", "profile", "My journey");
-  $("main").innerHTML =
-    n === 5
-      ? cover()
-      : n === 0
-        ? explore()
-        : `<section class="page"><div class="eyebrow">Jalan Besar &nbsp; / &nbsp; Jan – Mar 2027</div>${[null, workshops, passport, showdown, journey][n]()}<footer>Student concept · Sample activities and rewards · Saved on this browser only</footer></section>`;
-  document.body.dataset.page = n;
-  if (n === 5) changeFrame(0);
-  if (!n) mapEvents();
-  $("main").tabIndex = -1;
-  $("main").focus({ preventScroll: true });
-  window.scrollTo(0, 0);
-}
-function visible(i) {
-  return (
-    filter === 0 ||
-    (filter === 1 && sessions.some((a) => a[0] === i)) ||
-    (filter === 2 && !state.stamps.includes(i)) ||
-    (filter === 3 && route.includes(i))
-  );
-}
-function place(i) {
-  let a = shops[i];
-  return btn(
-    "<b class=number>" +
-      (filter === 3 ? route.indexOf(i) + 1 : i + 1) +
-      "</b>" +
-      art(i, "thumb") +
-      "<span>" +
-      a[0] +
-      "<small>" +
-      a[2] +
-      " · " +
-      a[1] +
-      "</small></span>" +
-      icon(state.stamps.includes(i) ? 11 : 5),
-    "detail(" + i + ")",
-    "place",
-  );
-}
-function explore() {
-  let ids = (filter === 3 ? route : [0, 1, 2, 3, 4]).filter(visible);
-  return `<div class="explore"><aside><div class="eyebrow">Singapore &nbsp; / &nbsp; Heritage trail</div><h1>Jalan Besar<span style="color:var(--red)">.</span></h1><p>Five stops, five stories. Collect three stamps to unlock a neighbourhood reward.</p><div class="chips">${["All stops", "Workshops", "Unvisited"].map((a, i) => btn(a, "filter=" + i + ";route=[];go(0)", "chip " + (filter === i ? "chosen" : ""))).join("")}</div>${filter === 3 ? '<div class="row"><h3>Your trail</h3>' + btn("Clear", "route=[];filter=0;go(0)", "quiet") + "</div>" : ""}${ids.map(place).join("") || "<p>All five collected!</p>" + btn("View passport", "go(2)")}<footer>Student concept · Proposed stops · Jan – Mar 2027</footer></aside><section class="map" aria-label="Illustrated trail"><canvas class="scene"></canvas>${shops.map((a, i) => `<button class="pin" data-id="${i}" aria-label="${a[0]}" title="${a[0]}" onclick="detail(${i})"><svg width="43" height="52" viewBox="0 0 44 53"><path fill="${state.stamps.includes(i) ? "#164638" : "#ce4c25"}" stroke="#fffdf3" stroke-width="3" d="M22 51Q2 32 2 22a20 20 0 1 1 40 0Q42 32 22 51Z"/><text x="22" y="28" fill="white" font-size="19" text-anchor="middle" font-weight="bold">${state.stamps.includes(i) ? "✓" : filter === 3 ? route.indexOf(i) + 1 : i + 1}</text></svg></button>`).join("")}${btn(icon(0) + "Plan a trail", "plan()", "primary plan")}${btn(icon(9), "homeMap()", "square reset", "Reset view")}<div class="tools">${btn(icon(10), "angle+=Math.PI/4;draw()", "square", "Rotate map") + btn(icon(6), "scaleMap(1.2)", "square", "Zoom in") + btn(icon(7), "scaleMap(.83)", "square", "Zoom out")}</div><div class="legend">Illustrated map · Not to scale</div></section></div>`;
-}
-function plan() {
-  modal(
-    '<h2>Plan a trail</h2><label>Time available<select id="time"><option value="2">30 minutes</option><option value="3" selected>1 hour</option><option value="5">2 hours</option></select></label><label>Start with<select id="interest">' +
-      shops
-        .map((a, i) => '<option value="' + i + '">' + a[2] + "</option>")
-        .join("") +
-      "</select></label><p>Sample itinerary. Check walking times before you go.</p>" +
-      btn("Show my trail", "makeTrail()"),
-  );
-}
-function makeTrail() {
-  let i = +$("#interest").value;
-  route = [i];
-  while (route.length < +$("#time").value) {
-    let dist = (j) =>
-      Math.hypot(sites[i][0] - sites[j][0], sites[i][1] - sites[j][1]);
-    i = [0, 1, 2, 3, 4]
-      .filter((j) => !route.includes(j))
-      .sort((a, b) => dist(a) - dist(b))[0];
-    route.push(i);
-  }
-  filter = 3;
-  homeMap();
-  go(0);
-}
-function detail(i) {
-  let a = shops[i],
-    j = sessions.findIndex((x) => x[0] === i);
-  modal(
-    streetNote(i) +
-      '<div class="eyebrow">Stop 0' +
-      (i + 1) +
-      " · " +
-      a[2] +
-      "</div><h2>" +
-      a[0] +
-      '</h2><a style="color:inherit" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
-      encodeURIComponent(a[1] + ", Singapore") +
-      '">' +
-      a[1] +
-      " ↗</a><p>" +
-      a[3] +
-      '</p><div class="actions">' +
-      (state.stamps.includes(i)
-        ? btn("✓ In passport", "go(2)")
-        : btn("Stamp challenge", "challenge(" + i + ")")) +
-      (j >= 0 ? btn("View workshop", "book(" + j + ")", "pill") : "") +
-      "</div>",
-  );
 }
 function challenge(i) {
   let a = shops[i];
@@ -253,7 +83,7 @@ function challenge(i) {
 function scan(i) {
   modal(
     '<div class="eyebrow">Correct!</div><h2>Collect your stamp</h2>' +
-      art(i) +
+      art(i, "seal") +
       "<p>At the shop, scan the merchant’s QR code.</p>" +
       btn("Simulate QR scan", "collect(" + i + ")"),
   );
@@ -269,13 +99,13 @@ function passport() {
   return (
     '<h1>Heritage passport</h1><div class="book"><div class="row"><h2>' +
     n +
-    ' of 5 collected</h2><small>JALAN BESAR &nbsp; 01 / 27</small></div><div class="progress"><div style="width:' +
+    ' of 5 collected</h2><small>Season 01 · A Journey Through Time</small></div><div class="progress"><div style="width:' +
     20 * n +
     '%"></div></div><div class="stamps">' +
     shops
       .map((a, i) =>
         btn(
-          art(i, "seal") + a[7],
+          art(i, "seal") + a[7] + (state.stamps.includes(i) ? " ✓" : ""),
           "detail(" + i + ")",
           "stamp " + (state.stamps.includes(i) ? "earned" : ""),
         ),
@@ -289,7 +119,7 @@ function passport() {
         : "Sticker pack unlocked!") +
     "</span>" +
     (n < 3
-      ? btn("Find a stop", "filter=2;go(0)")
+      ? btn("Find a stop", "filter=2;route=[];go(0)")
       : state.used
         ? ""
         : btn("Redeem", "redeem()")) +
@@ -304,12 +134,12 @@ function redeem() {
 }
 function workshops() {
   return (
-    '<h1>Make it yours</h1><p>Small workshops hosted by neighbourhood makers.</p><div class="grid">' +
+    '<h1>Workshops</h1><p>Make a piece of Jalan Besar. Proposed sessions with AI concept images.</p><div class="grid">' +
     sessions
       .map(
         ([i, name, desc, min], j) =>
           '<article class="card">' +
-          art(i) +
+          craft(j) +
           "<div><small>" +
           shops[i][0] +
           " · " +
@@ -332,7 +162,7 @@ function workshops() {
 function book(j) {
   let [i, name, desc, min] = sessions[j];
   modal(
-    art(i) +
+    craft(j) +
       "<h2>" +
       name +
       "</h2><small>" +
@@ -344,16 +174,16 @@ function book(j) {
       "</p>" +
       (state.books[j]
         ? "<h3>Demo booking confirmed</h3><p>" +
-          state.books[j] +
+          esc(state.books[j]) +
           "</p>" +
-          btn("Enter Showdown", "phase=0;go(3)") +
+          btn("Enter Showdown", "show(1)") +
           " " +
           btn(
             "Cancel booking",
             "state.books[" + j + "]=null;save();go(tab)",
             "quiet",
           )
-        : '<label>Sample sessions<select id="slot"><option>23 Jan 2027 · 10 am</option><option>13 Feb 2027 · 2 pm</option></select></label>' +
+        : '<label>Available demo sessions · Singapore time<select id="slot"><option>23 Jan 2027 · 10 am</option><option>13 Feb 2027 · 2 pm</option></select></label>' +
           btn("Book demo session", "reserve(" + j + ")")),
   );
 }
@@ -363,49 +193,10 @@ function reserve(j) {
   go(tab);
   book(j);
 }
-function journey() {
-  return (
-    "<h1>My journey</h1><p>" +
-    (state.used
-      ? "Sticker pack redeemed"
-      : state.stamps.length >= 3
-        ? "Sticker pack ready to collect"
-        : 3 - state.stamps.length + " more stamps for a sticker pack") +
-    '</p><div class="grid"><article><h3>Passport</h3><p>' +
-    state.stamps.length +
-    " stamps collected</p>" +
-    btn("View passport", "go(2)") +
-    "</article><article><h3>My workshops</h3><div>" +
-    sessions
-      .map((a, j) =>
-        state.books[j]
-          ? "<p>" +
-            btn(a[1], "book(" + j + ")", "quiet") +
-            "<br>" +
-            state.books[j] +
-            "</p>"
-          : "",
-      )
-      .join("") +
-    "</div><p>" +
-    btn("Browse workshops", "go(1)", "pill") +
-    "</p></article><article><h3>Heritage Showdown</h3><p>" +
-    (state.entry
-      ? esc(state.entry.title)
-      : state.joined
-        ? "Registered"
-        : "Open to all") +
-    " · " +
-    state.votes.length +
-    " votes cast</p>" +
-    btn("View Showdown", "phase=0;go(3)") +
-    "</article></div>" +
-    btn("Reset demo", "resetDemo()", "quiet")
-  );
-}
 function resetDemo() {
   if (confirm("Clear this browser’s stamps, bookings, submission and votes?")) {
-    localStorage.removeItem("besar1");
+    localStorage.removeItem(storageKey);
+    if (season.id === "01") localStorage.removeItem("besar1");
     location.reload();
   }
 }

@@ -1,21 +1,10 @@
-# Besar Trails
+﻿# Besar Trails / Season 01
 
-Open dist/index.html in a browser. No setup or sign-in is needed. Open BesarTrails.code-workspace in VS Code to edit the prototype. Run the default build task (Ctrl+Shift+B) or run `node build.cjs` from this directory after edits. Refresh the browser.
+Open dist/index.html directly in Chrome or Edge. Run node build.cjs after editing the sources. For localhost use python -m http.server 8000 --bind 127.0.0.1 --directory dist and open http://127.0.0.1:8000/. Publish only dist including assets. No runtime installation or API key required.
 
-- app.js contains the proposed shops, workshops, challenges, bookings and passport.
-- map.js draws the neighbourhood using an orthographic projection. Positions and timing are illustrative. Use the linked addresses for directions.
-- showdown.js contains the example gallery, submission form and voting.
-- style.css controls the responsive layout.
-
-## Demonstration
-
-Plan a trail. Select three different shops and answer each challenge using the story. Simulate each scan, then redeem the reward. Book a sample session, register for the Showdown and submit a photo you have permission to use. Visit Gallery & voting, then Results. The profile button opens My journey and the reset option.
-
-## Public preview later
-
-Publish only the contents of dist to a static HTTPS host, with index.html at its root. Keep this a labelled student demo. The host serves the same app to everyone. Bookings, submissions, votes and passport progress stay in the visitor's browser on that origin. A new device or domain starts fresh. Results are illustrative. No real reservation, QR validation or prize is issued.
-
-Before using this as a real campaign, verify partners, routes, activity details and dates. The sample schedule closes entries on 20 February. Replace local records with a shared service and add consent, moderation and access controls before accepting real entries.
-
-For PROID, declare AI assistance with prototype visualisation and code in Annex 1. Review the prototype with the team and keep verified sources in your pitch documentation.
-- guide.js contains the cover, street photography credits and original illustrations. Keep dist/assets alongside dist/index.html when deploying. The fonts include their licences.
+- season.js contains the proposed stops, challenges, sessions, sample entries, coordinates and Singapore date boundaries. Keep shop and session indexes stable within each season. Change the season ID to isolate new data. Review campaign-specific wording, timings, assets, reward rules and gallery imagery before reusing the layout.
+- campaign.js controls navigation, homepage chapters and the journal. guide.js supplies neighbourhood photographs, credits and stamps.
+- map.js renders local OSM street lines and building markers with Leaflet. The plan uses proximity, not a pedestrian routing engine. Google Maps handles walking times and nearby panoramas online. The offline map is a limited extract, not turn-by-turn guidance.
+- app.js manages browser storage, challenges, workshops and redemption. showdown.js includes the demo competition, uploads and voting.
+- All phases can be previewed regardless of date. No real registration, reservations, QR verification, voting, uploads to a server or prizes. Data stays local to one browser origin. The first season reads existing besar1 records and saves a seasonal copy. Reset clears the demo and the old record.
+- Verify partners, access, competition dates and image permissions before real-world use. Declare AI assistance with visualisation and code for the university submission.

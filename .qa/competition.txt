@@ -1,0 +1,14 @@
+﻿function showdown(){
+ const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Singapore'}).format(new Date())
+ const stage=season.dates.filter(d=>d<=now).length
+ const status=['Opens 1 January','Registration open','Submissions open','Entries closed','Voting open','Voting closed','Winners announced','Season complete'][stage]
+ const tabs=['Overview','Participate','Gallery & voting','Results'].map((label,i)=>btn(label,'show('+i+')',phase===i?'primary':'pill')).join('')
+ const head=`<div class="banner"><h1>Heritage Showdown</h1><p>${status}　 /　 Demo preview of all stages</p></div><div class="actions tabs">${tabs}</div>`
+ if(!phase){
+ const target=stage<3?1:stage<5?2:3
+ return head+`<div class="split"><div><h2>${season.title}</h2><p>Open to everyone. Pair up with a trail merchant, turn a heritage detail into a new product and submit a photograph with its story. Arrange a display with your maker.</p><p>People’s choice winners receive shop vouchers. No passport stamps required.</p>${btn(['','Explore participation','View gallery','View results'][target],'show('+target+')')}</div><ol>${['January — Choose a maker','1–20 February — Submit','1–25 March — Vote','31 March — Results'].map((label,i)=>{let t=[1,2,4,6][i];return `<li class="${stage===t?'current':''}">${label}<small>${stage<t?'Upcoming':stage===t?'Now':'Completed'}</small></li>`}).join('')}</ol></div>`
+ }
+ if(phase===1)return head+`<div class="split"><div><h2>Make an entry</h2><p>Register for free and show your entry pass to your maker.</p>${btn(state.joined?'Show entry pass':'Register for free','join()')}<h3>Co-create</h3><p>Work directly with a shop or try a workshop.</p>${btn('Browse workshops','go(1)','pill')}<h3>Submit by 20 February</h3>${state.entry?btn('Submitted · '+esc(state.entry.title),'entryDetail(3)'):btn('Submit a creation','formEntry()')}</div><div><h2>Choose a maker</h2>${all.map(place).join('')}</div></div>`
+ if(phase===3)return head+`<div class="split">${photo(samples[1])}<div><p>Sample winner · People’s choice</p><h2>${samples[1].title}</h2><p>Kai × ${shops[2][0]}</p><p>Results on 31 March 2027. This preview is independent of demo votes.</p>${btn('Read the story','entryDetail(1)')}<p>${btn('Back to gallery','show(2)','quiet')}</p><small>Season 01 has no previous winners.</small></div></div>`
+ return head+`<p role="status">${3-state.votes.length} votes left · One per creation. Sample entries use AI concept images.</p><div class="gallery">${entries().map((e,i)=>`<article>${photo(e)}<h2>${esc(e.title)}</h2><small>${esc(e.name)} × ${shops[e.id][0]}</small><p>${esc(e.story)}</p><div class="actions">${btn(state.votes.includes(i)?'✓ Voted':'Vote','vote('+i+')',state.votes.includes(i)?'primary':'pill')}${btn('View','entryDetail('+i+')','quiet')}</div></article>`).join('')}</div>`
+}
