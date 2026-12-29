@@ -1,0 +1,54 @@
+﻿const contents = ['The street','Five stops','Passport','Workshops','Showdown']
+let stopEdition
+function cover(){
+ const scenes=[
+  ['Jalan Besar','assets/14.webp',`<h3>Along Jalan Besar</h3><p>From the traffic in January 2006 to the painted shutters above the shops, browse four views of the neighbourhood.</p><p id="caption" aria-live="polite"></p>${photoButtons()}`,'<img id="street" alt="">'],
+  ['Five stops','assets/123.webp',`<h3>Meet the makers</h3><p>Five proposed stops, from the coffee counter to the hardware store.</p><div class="actions">${btn('Explore the trail','go(0)')+btn('Plan a trail','plan()','pill')}</div>`,shops.map((_,i)=>place(i)).join('')],
+  ['Passport','assets/arcade.webp',`<h3>Three stamps, one keepsake</h3><p>Answer a question at each stop and collect three stamps for a neighbourhood sticker pack.</p>${btn('Open passport','go(2)')}`,`<div class="folio">BESAR TRAILS<div>${art(0,'seal')+art(2,'seal')+art(3,'seal')}</div><small>Season ${season.id} / ${season.title}</small></div>`],
+  ['Workshops',craft(0),`<h3>Made in Jalan Besar</h3>${sessions.map((s,j)=>`<button class="place" onfocus="preview(${j})" onmouseenter="preview(${j})" onclick="book(${j})">${s[1]}${icon(5)}</button>`).join('')}<div class="actions">${btn('Browse workshops','go(1)')}</div>`,`<div id="demoPic">${craft(0)}</div>`],
+  ['Showdown',craft(1,true),`<h3>Heritage Showdown</h3><p>Reimagine a local trade with a maker. Enter a creation or vote for your favourites.</p>${btn('Discover the competition','show(0)')}`,`${craft(1,true)}<small>Side A, Jalan Besar · AI concept</small>`]
+ ]
+ return `<div class="editionCover"><section class="hero"><img class="mural" src="assets/edition.webp" fetchpriority="high" alt="">
+ <div class="coverFrame"></div>
+ <div class="heroFoot"><small>${season.city}</small>${btn('↓　Walk through time','jumpTo(0)','link')}<small>AI campaign artwork</small></div></section>
+ <h1 class="mast"><button onclick="jumpTo(-1)" aria-label="Back to season cover">${season.title.replace(' Through','<br>Through<br>')}</button></h1>
+ <div class="directory" role="navigation" aria-label="Season chapters"><div class="dates">${season.period}</div>${contents.map((name,i)=>`<button onclick="jumpTo(${i})" aria-controls="story${i}">${name}<span>0${i+1}</span></button>`).join('')}</div></div>
+ ${scenes.map(([title,picture,left,right],i)=>`<section class="story" id="story${i}" tabindex="-1"><div class="plate">${i<3?`<img src="${picture}" alt="">`:picture}<small>${i<2?btn("Image credits","credits()","link"):"AI concept artwork"}</small></div><h2>${title}</h2>
+ <div class="spreadBody"><div>${left}</div><div>${right}</div></div></section>`).join('')}
+ <section class="end"><h2>${stampCount()?stampCount()+' stamps in your journal':'Where will you begin?'}</h2><div class="actions">${btn(stampCount()?'View my journey':'Explore Jalan Besar',stampCount()?'go(4)':'go(0)')+btn('Back to top','jumpTo(-1)','quiet')}</div></section>`
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+function jumpTo(i){
+ const el=i<0?$('main'):$('#story'+i)
+ el.focus({preventScroll:true})
+ el.scrollIntoView({behavior:still.matches?'instant':'smooth'})
+}
+function startEdition(){
+ const root=$('.editionCover'),mast=$('.mast'),index=$('.directory'),hero=$('.hero'),sections=[...document.querySelectorAll('.story')]
+ const items=[...index.querySelectorAll('button')]
+ let raf=0
+ function paint(){
+  raf=0
+  const wide=innerWidth>980&&innerHeight>640
+  const y=Math.max(0,scrollY),h=hero.offsetHeight
+  const t=Math.min(1,y/(h*.38))
+  const progress=still.matches?Number(t>.5):t*t*(3-2*t)
+  const current=sections.findLastIndex(el=>el.getBoundingClientRect().top<=innerHeight*.48)
+  items.forEach((el,i)=>{if(i===current)el.setAttribute('aria-current','location');else el.removeAttribute('aria-current')})
+  root.style.setProperty('--fold',progress)
+  if(wide){
+   for(const [el,top,scale] of [[mast,88,.47],[index,h-212,.65]]){
+    const dx=innerWidth*.023-el.offsetLeft,dy=top-el.offsetTop
+    el.style.transform=`translate3d(${dx*progress}px,${dy*progress}px,0) scale(${1+(scale-1)*progress})`
+   }
+  }else{mast.style.transform=index.style.transform=''}
+  document.body.classList.toggle('reading',y>h*.45)
+  document.body.classList.toggle('atEnd',$('.end').getBoundingClientRect().top<h*.78)
+ }
+ function queue(){if(!raf)raf=requestAnimationFrame(paint)}
+ window.addEventListener('scroll',queue,{passive:true})
+ window.addEventListener('resize',queue)
+ still.addEventListener('change',queue)
+ paint()
+ return ()=>{window.removeEventListener('scroll',queue);window.removeEventListener('resize',queue);still.removeEventListener('change',queue);cancelAnimationFrame(raf);document.body.classList.remove('reading','atEnd')}
+}

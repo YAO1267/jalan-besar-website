@@ -14,17 +14,145 @@ function archive() {
 function photoButtons() {
   return `<div class="actions">${btn("←", "changeFrame(-1)", "pill", "Previous photograph") + btn("→", "changeFrame(1)", "pill", "Next photograph") + btn("Photo credits", "credits()", "quiet")}</div>`;
 }
+const contents = [
+  "The street",
+  "Five stops",
+  "Passport",
+  "Workshops",
+  "Showdown",
+];
+let stopEdition;
 function cover() {
-  return `<section class="hero">
- <img class="back" fetchpriority="high" src="assets/arcade.webp" alt="">
- <div class="title"><div>${season.city}　 /　${season.period}</div><h1>${season.title.replace(" Through", "<br>Through")}</h1><div class="actions">${btn("Explore the trail", "go(0)") + btn("Heritage Showdown ↗", "show(0)", "link")}</div></div>
- <div class="heroFoot">${btn("↓　Walk through time", "document.getElementById('timewalk').focus({preventScroll:true});document.getElementById('timewalk').scrollIntoView()", "link")}<small>AI campaign artwork</small></div></section>
- <section id="timewalk" tabindex="-1" class="chapter"><div><h2>Along Jalan Besar</h2><p>Start with the traffic in January 2006. Look up at the shutters and tiled façades in the next views. What would you recognise on foot?</p><p id="caption" aria-live="polite"></p>${photoButtons()}</div><img id="street" alt=""></section>
- <section class="chapter merchants"><img loading="lazy" src="assets/123.webp" alt="Decorated façade at 123 Jalan Besar"><div><h2>Five stops</h2><p>Meet the proposed trail partners.</p>${shops.map((_, i) => place(i)).join("")}<div class="actions">${btn("Plan a trail", "plan()")}</div></div></section>
- <section class="chapter dark"><div><h2>Three stamps,<br>one keepsake</h2><p>Answer a question at each stop and collect three stamps for a neighbourhood sticker pack.</p>${btn("Open passport", "go(2)")}</div><div class="folio">BESAR TRAILS<div>${art(0, "seal") + art(2, "seal") + art(3, "seal")}</div>Season ${season.id}　 /　${season.title}</div></section>
- <section class="chapter"><div id="demoPic">${craft(0)}</div><div><h2>Made in<br>Jalan Besar</h2><p>Workshops · AI concept previews</p>${sessions.map((s, j) => `<button class="place" onfocus="preview(${j})" onmouseenter="preview(${j})" onclick="book(${j})">${s[1]}${icon(5)}</button>`).join("")}<div class="actions">${btn("Browse workshops", "go(1)")}</div></div></section>
- <section class="chapter red"><div><h2>Heritage Showdown</h2><p>Reimagine a local trade with a maker. Enter a creation or vote for your favourites.</p>${btn("Discover the competition", "show(0)")}</div><div>${craft(1, true)}<small>Side A, Jalan Besar · AI concept</small></div></section>
- <section class="end"><h2>${stampCount() ? stampCount() + " stamps in your journal" : "Where will you begin?"}</h2>${btn(stampCount() ? "My journey" : "Explore Jalan Besar", stampCount() ? "go(4)" : "go(0)")}</section>`;
+  const scenes = [
+    [
+      "Jalan Besar",
+      "assets/14.webp",
+      `<h3>Along Jalan Besar</h3><p>From the traffic in January 2006 to the painted shutters above the shops, browse four views of the neighbourhood.</p><p id="caption" aria-live="polite"></p>${photoButtons()}`,
+      '<img id="street" alt="">',
+    ],
+    [
+      "Five stops",
+      "assets/123.webp",
+      `<h3>Meet the makers</h3><p>Five proposed stops, from the coffee counter to the hardware store.</p><div class="actions">${btn("Explore the trail", "go(0)") + btn("Plan a trail", "plan()", "pill")}</div>`,
+      shops.map((_, i) => place(i)).join(""),
+    ],
+    [
+      "Passport",
+      "assets/arcade.webp",
+      `<h3>Three stamps, one keepsake</h3><p>Answer a question at each stop and collect three stamps for a neighbourhood sticker pack.</p>${btn("Open passport", "go(2)")}`,
+      `<div class="folio">BESAR TRAILS<div>${art(0, "seal") + art(2, "seal") + art(3, "seal")}</div><small>Season ${season.id} / ${season.title}</small></div>`,
+    ],
+    [
+      "Workshops",
+      craft(0),
+      `<h3>Made in Jalan Besar</h3>${sessions.map((s, j) => `<button class="place" onfocus="preview(${j})" onmouseenter="preview(${j})" onclick="book(${j})">${s[1]}${icon(5)}</button>`).join("")}<div class="actions">${btn("Browse workshops", "go(1)")}</div>`,
+      `<div id="demoPic">${craft(0)}</div>`,
+    ],
+    [
+      "Showdown",
+      craft(1, true),
+      `<h3>Heritage Showdown</h3><p>Reimagine a local trade with a maker. Enter a creation or vote for your favourites.</p>${btn("Discover the competition", "show(0)")}`,
+      `${craft(1, true)}<small>Side A, Jalan Besar · AI concept</small>`,
+    ],
+  ];
+  return `<div class="editionCover"><section class="hero"><img class="mural" src="assets/edition.webp" fetchpriority="high" alt="">
+ <div class="coverFrame"></div>
+ <div class="heroFoot"><small>${season.city}</small>${btn("↓　Walk through time", "jumpTo(0)", "link")}<small>AI campaign artwork</small></div></section>
+ <h1 class="mast"><button onclick="jumpTo(-1)" aria-label="A Journey Through Time ? back to cover">${season.title.replace(" Through", "<br>Through<br> ")}</button></h1>
+ <div class="directory" role="navigation" aria-label="Season chapters"><div class="dates">${season.period}</div>${contents.map((name, i) => `<button onclick="jumpTo(${i})" aria-controls="story${i}">${name}<span>0${i + 1}</span></button>`).join("")}</div></div>
+ ${scenes
+   .map(
+     (
+       [title, picture, left, right],
+       i,
+     ) => `<section class="story" id="story${i}" tabindex="-1"><div class="plate">${i < 3 ? `<img src="${picture}" alt="">` : picture}<small>${i < 2 ? btn("Image credits", "credits()", "link") : "AI concept artwork"}</small></div><h2>${title}</h2>
+ <div class="spreadBody"><div>${left}</div><div>${right}</div></div></section>`,
+   )
+   .join("")}
+ <section class="end"><h2>${stampCount() ? stampCount() + " stamps in your journal" : "Where will you begin?"}</h2><div class="actions">${btn(stampCount() ? "View my journey" : "Explore Jalan Besar", stampCount() ? "go(4)" : "go(0)") + btn("Back to top", "jumpTo(-1)", "quiet")}</div></section>`;
+}
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+function jumpTo(i) {
+  const el = i < 0 ? $("main") : $("#story" + i);
+  el.focus({ preventScroll: true });
+  el.scrollIntoView({ behavior: still.matches ? "instant" : "smooth" });
+}
+function startEdition() {
+  const root = $(".editionCover"),
+    mast = $(".mast"),
+    index = $(".directory"),
+    hero = $(".hero"),
+    sections = [...document.querySelectorAll(".story")];
+  const items = [...index.querySelectorAll("button")];
+  const paper = [
+    ...document.querySelectorAll(
+      "#story0 .spreadBody,#story1 .spreadBody,#story3 .spreadBody",
+    ),
+  ];
+  const labels = [
+    mast.querySelector("button"),
+    index.firstElementChild,
+    ...items,
+  ];
+  let raf = 0;
+  function paint() {
+    raf = 0;
+    const wide = innerWidth > 980 && innerHeight > 640;
+    const y = Math.max(0, scrollY),
+      h = hero.offsetHeight;
+    const t = Math.min(1, y / (h * 0.38));
+    const progress = still.matches ? Number(t > 0.5) : t * t * (3 - 2 * t);
+    const current = sections.findLastIndex(
+      (el) => el.getBoundingClientRect().top <= innerHeight * 0.48,
+    );
+    items.forEach((el, i) => {
+      if (i === current) el.setAttribute("aria-current", "location");
+      else el.removeAttribute("aria-current");
+    });
+    root.style.setProperty("--fold", progress);
+    if (wide) {
+      for (const [el, top, scale] of [
+        [mast, 88, 0.47],
+        [index, h - 225, 0.68],
+      ]) {
+        const dx = innerWidth * 0.023 - el.offsetLeft,
+          dy = top - el.offsetTop;
+        el.style.transform = `translate3d(${dx * progress}px,${dy * progress}px,0) scale(${1 + (scale - 1) * progress})`;
+      }
+    } else {
+      mast.style.transform = index.style.transform = "";
+    }
+    const bounds = paper.map((node) => node.getBoundingClientRect());
+    const light = labels.map((node) => {
+      const { top, height } = node.getBoundingClientRect();
+      return (
+        wide &&
+        bounds.some(
+          (r) => r.top < top + height / 2 && r.bottom > top + height / 2,
+        )
+      );
+    });
+    labels.forEach((node, i) => node.classList.toggle("ink", light[i]));
+    document.body.classList.toggle("reading", y > h * 0.45);
+    document.body.classList.toggle(
+      "atEnd",
+      $(".end").getBoundingClientRect().top < h * 0.78,
+    );
+  }
+  function queue() {
+    if (!raf) raf = requestAnimationFrame(paint);
+  }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  still.addEventListener("change", queue);
+  paint();
+  return () => {
+    window.removeEventListener("scroll", queue);
+    window.removeEventListener("resize", queue);
+    still.removeEventListener("change", queue);
+    cancelAnimationFrame(raf);
+    document.body.classList.remove("reading", "atEnd");
+  };
 }
 function preview(j) {
   $("#demoPic").innerHTML = craft(j);
@@ -35,6 +163,8 @@ function journey() {
  <div><h2>Heritage Showdown</h2><p>${state.joined ? "Registered" : "Open to all"}</p>${state.entry ? btn("Submitted · " + esc(state.entry.title), "entryDetail(3)", "quiet") : ""}<p>${state.votes.length} votes cast</p>${state.votes.map((i) => btn(esc(entries()[i].title), "entryDetail(" + i + ")", "quiet")).join(" ")}<div class="actions">${btn("View Showdown", "show(0)")}</div></div></section>${btn("Reset demo", "resetDemo()", "quiet")}`;
 }
 function go(n = tab) {
+  stopEdition?.();
+  stopEdition = null;
   dlg.close();
   if (map) {
     map.remove();
@@ -74,5 +204,6 @@ function go(n = tab) {
   $("main").tabIndex = -1;
   $("main").focus({ preventScroll: true });
   scrollTo(0, 0);
+  if (n === 5) stopEdition = startEdition();
 }
 go(5);
