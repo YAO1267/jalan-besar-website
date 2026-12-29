@@ -119,7 +119,7 @@ function mapEvents() {
       }),
     })
       .addTo(map)
-      .on("click", () => detail(i));
+      .on("click", () => chooseStop(i));
     pins.push([i, m]);
     m.getElement().setAttribute("aria-label", shops[i][0]);
   });
@@ -150,6 +150,7 @@ function mapEvents() {
   map.on("zoomend", separate);
   const resetBtn = L.DomUtil.create("button", "resetMap", map.getContainer());
   resetBtn.textContent = "Reset view";
+  resetBtn.setAttribute("aria-label", "Reset view");
   resetBtn.onclick = reset;
   L.DomEvent.disableClickPropagation(resetBtn);
 }
@@ -182,6 +183,6 @@ function detail(i) {
     streetNote(i) +
       `<h2>${a[0]}</h2><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a[1] + ", Singapore")}">${a[1]} ↗</a><p>${a[3]}</p>
  <div class="actions">${walk(i)}<a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${sites[i]}">Nearby Street View ↗</a></div>
- <div class="actions">${state.stamps.includes(i) ? btn("✓ In passport", "go(2)") : btn("Stamp challenge", "challenge(" + i + ")")}${j >= 0 ? btn("View workshop", "book(" + j + ")", "pill") : ""}</div>`,
+ <div class="actions">${stampAction(i)}${j >= 0 ? btn("View workshop", "book(" + j + ")", "pill") : ""}</div>`,
   );
 }

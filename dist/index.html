@@ -980,6 +980,214 @@ aside .actions button {
     scroll-behavior: auto;
   }
 }
+
+.editionLink,
+.submitLink {
+  text-decoration: none;
+}
+.editionLink[aria-current] {
+  color: var(--jade);
+  background: #27695e12;
+}
+.submitLink {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.workBrief,
+.ballot {
+  background: #27695e10;
+  border-left: 4px solid var(--jade);
+  padding: 18px 22px;
+  margin: 22px 0;
+}
+.workBrief {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+.workBrief button {
+  flex-shrink: 0;
+}
+.exhibit {
+  gap: 5vw;
+}
+.exhibit ol {
+  margin-top: 28px;
+}
+.shopWindow {
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+}
+.shopWindow > div:last-child {
+  padding: clamp(22px, 2.5vw, 44px);
+}
+.shopWindow small {
+  color: var(--gold);
+  font-weight: bold;
+}
+.windowArt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8% 0 6%;
+  background:
+    repeating-linear-gradient(
+        90deg,
+        var(--red) 0 8.33%,
+        var(--paper) 8.33% 16.666%
+      )
+      top/100% 12% no-repeat,
+    #e4d8bc;
+}
+.windowPiece {
+  width: 31%;
+  border: 5px solid var(--paper);
+  transform: rotate(-6deg);
+  box-shadow: 0 5px 10px #06262733;
+}
+.windowPiece:nth-child(2) {
+  transform: translateY(6%);
+  z-index: 1;
+}
+.windowPiece:last-child {
+  transform: rotate(6deg);
+}
+.windowPiece:hover,
+.windowPiece:focus-visible {
+  transform: scale(1.1);
+  z-index: 2;
+}
+.page .gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3vw;
+}
+.page .gallery article {
+  margin: 0;
+}
+.banner p {
+  max-width: 65ch;
+  font-size: clamp(17px, 1.5vw, 23px);
+}
+@media (max-width: 800px) {
+  .workBrief {
+    display: block;
+  }
+  .workBrief button {
+    margin-top: 12px;
+  }
+  .page .gallery {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .page .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .page .tabs button {
+    padding: 9px 4px;
+    font-size: 14px;
+  }
+}
+
+.banner.themeBanner h1 {
+  font-size: clamp(40px, 6.3vw, 97px);
+  margin: 14px 0;
+}
+.themeBanner strong {
+  font-size: 16px;
+}
+.banner.themeBanner p {
+  font-size: clamp(19px, 2vw, 29px);
+  line-height: 1.25;
+}
+.themeStory h2 {
+  margin-top: 0;
+}
+.themeStory p {
+  max-width: 60ch;
+}
+.themeExample {
+  border-left: 4px solid var(--red);
+  padding-left: 18px;
+}
+.eventDates {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-top: 38px;
+}
+@media (max-width: 800px) {
+  .banner.themeBanner {
+    padding: 22px 16px;
+  }
+  .themeBanner strong {
+    font-size: 14px;
+  }
+  .eventDates {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.awardStrip,
+.awardMark {
+  display: flex;
+  align-items: center;
+  background: var(--gold);
+  color: var(--ink);
+  gap: 10px;
+}
+.awardStrip {
+  padding: 12px 20px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+.awardMark {
+  width: fit-content;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 8px 12px;
+}
+.awardFeature {
+  display: grid;
+  grid-template-columns: min(32%, 320px) 1fr;
+  gap: 4vw;
+  align-items: center;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.awardFeature h2,
+.awards > h2 {
+  font:
+    400 clamp(36px, 4vw, 62px)/1.1 Bodoni,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 12px 0;
+}
+.awardFeature small {
+  font-weight: bold;
+  color: var(--jade);
+}
+.awardFeature p {
+  max-width: 54ch;
+}
+@media (max-width: 600px) {
+  .awardFeature {
+    grid-template-columns: 1fr;
+  }
+  .awardStrip {
+    display: grid;
+    justify-items: start;
+  }
+  .awardStrip .awardMark {
+    padding-left: 0;
+  }
+}
 body[data-page="5"] header {
   position: fixed;
   height: 70px;
@@ -1462,6 +1670,14 @@ body[data-page="5"].reading header {
   .reading .directory {
     transition: none;
   }
+}
+@media (max-width:800px){
+ .editionCover .mural[src*="cover-"]{height:58vw;top:52px;mask-image:linear-gradient(black 77%,transparent)}
+}
+@media (min-width:801px) and (max-width:980px), (min-width:981px) and (max-aspect-ratio: 3/2){
+  .editionCover .mural[src*="cover-"]{object-position:14% 44%}
+  .editionCover .mural[src*="cover-gifts"]{object-position:86% 44%}
+  .editionCover:has(.mural[src*="cover-"]) .coverFrame{background:#071b21b8}
 }.terrain {
   position: relative;
   min-width: 0;
@@ -1583,14 +1799,6 @@ body[data-page="5"].reading header {
 .shopPin:hover {
   background: var(--red);
 }
-.terrain #focusStop {
-  bottom: 20px;
-  left: 15px;
-  width: min(415px, 80%);
-  max-height: 45%;
-  overflow: auto;
-  padding: 8px 20px 14px;
-}
 #focusStop h2 {
   font-size: 32px;
   margin: 0;
@@ -1606,7 +1814,7 @@ body[data-page="5"].reading header {
 #focusStop .row button {
   padding: 0;
 }
-#focusStop:not([hidden]) ~ #help {
+#stopNote:not([hidden]) ~ #help {
   display: none;
 }
 .explore input[type="search"] {
@@ -1650,13 +1858,6 @@ body[data-page="5"].reading header {
     padding: 0 10px;
     font-size: 13px;
   }
-  .terrain #focusStop {
-    bottom: 16px;
-    left: 6px;
-    width: calc(100% - 62px);
-    padding: 0 12px 10px;
-    max-height: 42%;
-  }
   #focusStop h2 {
     font-size: 23px;
   }
@@ -1696,10 +1897,6 @@ body[data-page="5"].reading header {
   bottom: 34px;
 }
 @media (max-width: 800px) {
-  .explore:has(#focusStop:not([hidden])) .terrain {
-    height: 43svh;
-    min-height: 300px;
-  }
   #focusStop h2 {
     font-size: 27px;
     margin: 0;
@@ -1718,6 +1915,110 @@ body[data-page="5"].reading header {
 }
 .terrain .shopPin.hot {
   background: var(--red);
+}
+
+.stampCall {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--gold);
+  padding: 14px;
+  margin: 16px 0 4px;
+}
+.stampCall .seal {
+  width: 54px;
+  height: 54px;
+}
+.stampCall small {
+  margin-top: 5px;
+  font-size: 12px;
+}
+#stopNote {
+  position: absolute;
+  bottom: 26px;
+  left: 15px;
+  width: min(425px, calc(100% - 85px));
+  background: var(--paper);
+  padding: 4px 17px 8px;
+  z-index: 550;
+  box-shadow: 0 5px 24px #06262740;
+  border-radius: 4px;
+  max-height: calc(100% - 150px);
+  overflow: auto;
+}
+#stopNote .row button {
+  padding: 0 6px;
+}
+.noteStory,
+.noteLinks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.noteStory img {
+  width: 24%;
+  height: 82px;
+  object-fit: cover;
+}
+.noteStory p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+.noteLinks {
+  justify-content: space-between;
+}
+.noteLinks a,
+#stopNote .quiet {
+  font-size: 14px;
+  padding: 0;
+}
+.mobileStamp {
+  display: none;
+}
+@media (max-width: 800px) {
+  #stopNote {
+    left: 8px;
+    bottom: 20px;
+    width: calc(100% - 64px);
+    padding: 0 10px 9px;
+    font-size: 14px;
+    max-height: calc(100% - 132px);
+  }
+  .noteStory {
+    display: none;
+  }
+  .noteLinks a,
+  #stopNote .quiet {
+    font-size: 13px;
+  }
+  .mobileStamp {
+    display: block;
+  }
+  .mobileStamp button {
+    width: 100%;
+  }
+  #focusStop .stampCall {
+    display: none;
+  }
+}
+
+.explore #stopNote:not([hidden]) ~ #map .resetMap {
+  top: 72px;
+  bottom: auto;
+  right: 12px;
+}
+@media (max-width: 800px) {
+  .explore #stopNote:not([hidden]) ~ #map .resetMap {
+    top: 60px;
+    right: 8px;
+    font-size: 0;
+    width: 44px;
+    padding: 0;
+  }
+  .explore #stopNote:not([hidden]) ~ #map .resetMap::before {
+    content: "↺";
+    font-size: 21px;
+  }
 }</style><body><script src="assets/plots.js"></script><header></header><main></main><dialog></dialog><div role="status"></div><script>const shops = [
   [
     "Chye Seng Huat Hardware",
@@ -1770,7 +2071,7 @@ body[data-page="5"].reading header {
     "SING HUAT",
   ],
 ];
-const sessions = [
+let sessions = [
   [
     1,
     "Second-life stitching",
@@ -1790,7 +2091,7 @@ const sessions = [
     45,
   ],
 ];
-const samples = [
+const originalEntries = [
   {
     title: "Five-foot way",
     id: 1,
@@ -1811,20 +2112,158 @@ const samples = [
     name: "Ari",
   },
 ];
-const season = {
-  id: "01",
-  title: "A Journey Through Time",
-  period: "Jan – Mar 2027",
-  city: "Jalan Besar, Singapore",
-  dates: [
-    "2027-01-01",
-    "2027-02-01",
-    "2027-02-21",
-    "2027-03-01",
-    "2027-03-26",
-    "2027-03-31",
-    "2027-04-01",
+const editions = [
+  [
+    "A Journey|Through|Time",
+    "Give an old trade a new use. Start with a detail that has survived a change of hands.",
+    "edition",
+    "#a7352b",
   ],
+  [
+    "Sounds|of the|Street",
+    "Listen for a shutter rattling or a tool striking metal. Turn that rhythm into a design.",
+    "cover-sounds",
+    "#27695e",
+    [
+      [
+        "A seam in time",
+        "Stitch the rhythm of a sewing machine across a denim pocket.",
+        "Backbeat",
+        "Short and long stitches echo the treadle of a sewing machine.",
+      ],
+      [
+        "Street recordings",
+        "Layer street sounds on a cassette and draw the loudest moment on its sleeve.",
+        "Morning shift",
+        "A rolling shutter opens the track. The coffee grinder answers.",
+      ],
+      [
+        "Print a rhythm",
+        "Repeat a spanner print in time with a hammer on the workbench.",
+        "Four beats",
+        "Each cluster of tools on the tote marks four beats of a hammer.",
+      ],
+    ],
+  ],
+  [
+    "Patterns|of the|Block",
+    "Look up at the shutters and down at the tiles. Find a repeating shape and make it your own.",
+    "cover-patterns",
+    "#87384d",
+    [
+      [
+        "Shutter stitches",
+        "Piece together denim strips in the pattern of louvred windows.",
+        "Slats",
+        "Overlapping folds let a glimpse of the lining through, like light through shutters.",
+      ],
+      [
+        "Loops on tape",
+        "Record a loop and draw its repeats as a row of arches on a cassette sleeve.",
+        "Under the arcade",
+        "Footsteps repeat at each pillar, one loop per arch.",
+      ],
+      [
+        "Tool mosaics",
+        "Rotate a spanner shape to print a tile pattern on cotton.",
+        "Corner tile",
+        "Four spanner heads meet like the corners of a floor tile.",
+      ],
+    ],
+  ],
+  [
+    "Gifts|from the|Street",
+    "Make a gift for someone who keeps Jalan Besar running. Tell their story through one everyday object.",
+    "cover-gifts",
+    "#754026",
+    [
+      [
+        "A pocket for a friend",
+        "Sew a pocket from a worn pair of jeans to hold a favourite tool.",
+        "Close at hand",
+        "A pocket for the tailor who always lends me her chalk.",
+      ],
+      [
+        "A dedication on tape",
+        "Make a mixtape for a shopkeeper and illustrate a dedication on its cover.",
+        "Last song",
+        "A tape for the uncle who stays until the last shutter comes down.",
+      ],
+      [
+        "A carryall for tools",
+        "Print a cotton bag with the tools of someone you admire.",
+        "For Dad",
+        "A tote covered in the spanners my father taught me to use.",
+      ],
+    ],
+  ],
+];
+const currentEdition = 2;
+const themes = [
+  [
+    "What can an old shop teach a new maker?",
+    "At Chye Seng Huat Hardware, the sign still tells you about tools even as the smell of coffee fills the room. This season explored how a place can change its purpose and still carry a memory of its past.",
+    "A maker could borrow the folding motion of a shop awning and turn it into a pocket that opens out. The connection is in how it works.",
+  ],
+  [
+    "What does Jalan Besar sound like?",
+    "Before you see a shop open, you might hear the metal shutter lift. A sewing machine starts, pauses and starts again. This season asked makers to capture a moment like that in something you could hold.",
+    "Imagine stitching a quick run of short stitches, leaving a gap, then starting again. Run a finger along the seam and you can feel the rhythm of the machine.",
+  ],
+  [
+    "Which pattern would you take home?",
+    "Walk a five-foot way and watch the shadows between the pillars. Each arch repeats, but a doorway or a stall breaks the rhythm. This season, find a pattern that tells someone where you were in Jalan Besar.",
+    "Try turning the slats of a shutter into overlapping strips of denim. Leave a flash of colour between two folds, like light through a window. In your entry, tell us where you saw the pattern and what you changed.",
+  ],
+  [
+    "Who would you make something for?",
+    "Think of the person who opens up before breakfast, sharpens tools or mends a torn sleeve. Next season, makers will design a gift around one small thing a neighbour does every day.",
+    "Picture a tailor who is always searching for chalk. A pocket sewn from leftover denim could keep it close at hand. What would you add that only this person would recognise?",
+  ],
+];
+const chosen = Number(new URLSearchParams(location.search).get("season"));
+const quarter =
+  Number.isInteger(chosen) && chosen >= 1 && chosen <= editions.length
+    ? chosen - 1
+    : currentEdition;
+const [heading, brief, coverImage, accent, projects] = editions[quarter];
+const [themeQuestion, themeStory, themeExample] = themes[quarter];
+function calendar(q) {
+  const [first, second, last, firstYear, year, day] = [
+    ["June", "July", "August", 2026, 2026, 31],
+    ["September", "October", "November", 2026, 2026, 30],
+    ["December", "January", "February", 2026, 2027, 28],
+    ["March", "April", "May", 2027, 2027, 31],
+  ][q];
+  const status =
+    q < currentEdition ? "Past" : q === currentEdition ? "Ongoing" : "Upcoming";
+  return {
+    first,
+    second,
+    last,
+    firstYear,
+    year,
+    status,
+    period:
+      first.slice(0, 3) +
+      (firstYear === year ? "" : " " + firstYear) +
+      " – " +
+      last.slice(0, 3) +
+      " " +
+      year,
+    end: day + " " + last,
+  };
+}
+const ongoing = quarter === currentEdition,
+  past = quarter < currentEdition;
+const participationNote = past
+  ? "This season has ended."
+  : "This season opens on 1 March 2027.";
+const season = {
+  id: String(quarter + 1).padStart(2, "0"),
+  title: heading.replaceAll("|", " "),
+  ...calendar(quarter),
+  city: "Jalan Besar, Singapore",
   sites: [
     [1.31159, 103.860366],
     [1.310808, 103.85917],
@@ -1834,6 +2273,36 @@ const season = {
   ],
 };
 const storageKey = "besar:season:" + season.id;
+
+document.documentElement.style.setProperty("--red", accent);
+if (projects) {
+  sessions = projects.map(([name, desc], j) => [
+    sessions[j][0],
+    name,
+    desc,
+    sessions[j][3],
+  ]);
+}
+// Prototype selections by shop ID. Leave unpublished results empty.
+const winningShops = [1, 2, null, null];
+function entriesFor(q) {
+  const work = editions[q][4];
+  return work
+    ? work.map(([, , title, story], j) => ({
+        ...originalEntries[j],
+        title,
+        story,
+      }))
+    : originalEntries;
+}
+const seasonEntries = editions.map((_, q) => entriesFor(q));
+const samples = seasonEntries[quarter];
+const winners = editions.map((_, q) =>
+  q < currentEdition
+    ? seasonEntries[q].find((e) => e.id === winningShops[q])
+    : undefined,
+);
+const winner = winners[quarter];
 
 let filter = 0,
   route = [],
@@ -1956,7 +2425,7 @@ function mapEvents() {
       }),
     })
       .addTo(map)
-      .on("click", () => detail(i));
+      .on("click", () => chooseStop(i));
     pins.push([i, m]);
     m.getElement().setAttribute("aria-label", shops[i][0]);
   });
@@ -1987,6 +2456,7 @@ function mapEvents() {
   map.on("zoomend", separate);
   const resetBtn = L.DomUtil.create("button", "resetMap", map.getContainer());
   resetBtn.textContent = "Reset view";
+  resetBtn.setAttribute("aria-label", "Reset view");
   resetBtn.onclick = reset;
   L.DomEvent.disableClickPropagation(resetBtn);
 }
@@ -2019,7 +2489,7 @@ function detail(i) {
     streetNote(i) +
       `<h2>${a[0]}</h2><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a[1] + ", Singapore")}">${a[1]} ↗</a><p>${a[3]}</p>
  <div class="actions">${walk(i)}<a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${sites[i]}">Nearby Street View ↗</a></div>
- <div class="actions">${state.stamps.includes(i) ? btn("✓ In passport", "go(2)") : btn("Stamp challenge", "challenge(" + i + ")")}${j >= 0 ? btn("View workshop", "book(" + j + ")", "pill") : ""}</div>`,
+ <div class="actions">${stampAction(i)}${j >= 0 ? btn("View workshop", "book(" + j + ")", "pill") : ""}</div>`,
   );
 }
 
@@ -2129,7 +2599,6 @@ let state = {
     votes: [],
     entry: null,
     used: false,
-    joined: false,
   },
   tab = 0,
   phase = 0;
@@ -2140,6 +2609,9 @@ try {
   Object.assign(state, JSON.parse(current ?? legacy));
   if (legacy) localStorage.setItem(storageKey, legacy);
 } catch {}
+state.votes = state.votes
+  .filter((i) => Number.isInteger(i) && entries()[i])
+  .slice(-1);
 function save() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(state));
@@ -2160,6 +2632,11 @@ function modal(content) {
     dlg.querySelector("h2")?.textContent || "Street photographs",
   );
   dlg.scrollTop = 0;
+}
+function stampAction(i, label = "Stamp challenge") {
+  return state.stamps.includes(i) || !ongoing
+    ? btn(state.stamps.includes(i) ? "✓ In passport" : "View passport", "go(2)")
+    : btn(label, "challenge(" + i + ")");
 }
 function challenge(i) {
   let a = shops[i];
@@ -2184,8 +2661,8 @@ function scan(i) {
   modal(
     '<div class="eyebrow">Correct!</div><h2>Collect your stamp</h2>' +
       art(i, "seal") +
-      "<p>At the shop, scan the merchant’s QR code.</p>" +
-      btn("Simulate QR scan", "collect(" + i + ")"),
+      "<p>At the shop? Add this stop to your passport.</p>" +
+      btn("Add stamp to passport", "collect(" + i + ")"),
   );
 }
 function collect(i) {
@@ -2199,7 +2676,11 @@ function passport() {
   return (
     '<h1>Heritage passport</h1><div class="book"><div class="row"><h2>' +
     n +
-    ' of 5 collected</h2><small>Season 01 · A Journey Through Time</small></div><div class="progress"><div style="width:' +
+    " of 5 collected</h2><small>Season " +
+    season.id +
+    " · " +
+    season.title +
+    '</small></div><div class="progress"><div style="width:' +
     20 * n +
     '%"></div></div><div class="stamps">' +
     shops
@@ -2212,18 +2693,27 @@ function passport() {
       )
       .join("") +
     '</div><div class="row"><span>' +
-    (n < 3
-      ? 3 - n + " more to unlock your sticker pack"
-      : state.used
-        ? "Sticker pack redeemed"
-        : "Sticker pack unlocked!") +
+    (!ongoing
+      ? participationNote
+      : n < 3
+        ? 3 - n + " more to unlock your sticker pack"
+        : state.used
+          ? "Sticker pack redeemed"
+          : "Sticker pack unlocked!") +
     "</span>" +
-    (n < 3
-      ? btn("Find a stop", "resetTour();filter=2;route=[];go(0)")
-      : state.used
-        ? ""
-        : btn("Redeem", "redeem()")) +
-    "</div></div><p>Visit any three stops by 31 March. No purchase needed. You can also collect stamps on a paper card.</p>"
+    (!ongoing
+      ? btn("Seasons", "archive()")
+      : n < 3
+        ? btn("Find a stop", "resetTour();filter=2;route=[];go(0)")
+        : state.used
+          ? ""
+          : btn("Redeem", "redeem()")) +
+    "</div></div>" +
+    (!ongoing
+      ? ""
+      : "<p>Visit any three stops by " +
+        season.end +
+        ". No purchase needed. You can also collect stamps on a paper card.</p>")
   );
 }
 function redeem() {
@@ -2234,7 +2724,17 @@ function redeem() {
 }
 function workshops() {
   return (
-    '<h1>Workshops</h1><p>Make a piece of Jalan Besar.</p><div class="grid">' +
+    "<h1>Workshops</h1><p>" +
+    (!ongoing
+      ? participationNote + " Browse the workshop programme below."
+      : "Join a local maker for a hands-on session. Take your piece home or enter it in Heritage Showdown for a chance to exhibit it in the shop.") +
+    '</p><div class="workBrief"><div><strong>' +
+    season.title +
+    "</strong><br>" +
+    brief +
+    "</div>" +
+    btn("How Showdown works", "show(0)", "pill") +
+    '</div><div class="grid">' +
     sessions
       .map(
         ([i, name, desc, min], j) =>
@@ -2250,7 +2750,11 @@ function workshops() {
           desc +
           "</p>" +
           btn(
-            state.books[j] ? "View session" : "See sessions",
+            !ongoing
+              ? "Workshop details"
+              : state.books[j]
+                ? "View session"
+                : "See sessions",
             "book(" + j + ")",
           ) +
           "</div></article>",
@@ -2261,6 +2765,12 @@ function workshops() {
 }
 function book(j) {
   let [i, name, desc, min] = sessions[j];
+  if (!ongoing)
+    return modal(
+      craft(j) +
+        `<h2>${name}</h2><small>${shops[i][0]} · ${min} min</small><p>${desc}</p><p>${participationNote}</p>` +
+        btn("Explore the theme", "show(0)"),
+    );
   modal(
     craft(j) +
       "<h2>" +
@@ -2272,6 +2782,9 @@ function book(j) {
       " min</small><p>" +
       desc +
       "</p>" +
+      "<p>Want to exhibit your piece? Photograph it and enter Heritage Showdown by 20 " +
+      season.second +
+      ".</p>" +
       (state.books[j]
         ? "<h3>Session saved to My journey</h3><p>" +
           esc(state.books[j]) +
@@ -2283,7 +2796,15 @@ function book(j) {
             "state.books[" + j + "]=null;save();go(tab)",
             "quiet",
           )
-        : '<label>Available sessions · Singapore time<select id="slot"><option>23 Jan 2027 · 10 am</option><option>13 Feb 2027 · 2 pm</option></select></label>' +
+        : '<label>Available sessions · Singapore time<select id="slot"><option>6 ' +
+          season.second +
+          " " +
+          season.year +
+          " · 10 am</option><option>13 " +
+          season.second +
+          " " +
+          season.year +
+          " · 2 pm</option></select></label>" +
           btn("Save session", "reserve(" + j + ")")),
   );
 }
@@ -2294,7 +2815,11 @@ function reserve(j) {
   book(j);
 }
 function resetDemo() {
-  if (confirm("Clear this browser’s stamps, bookings, submission and votes?")) {
+  if (
+    confirm(
+      "Clear this season’s progress in this browser? This won’t affect Google Forms submissions.",
+    )
+  ) {
     localStorage.removeItem(storageKey);
     if (season.id === "01") localStorage.removeItem("besar1");
     location.reload();
@@ -2312,36 +2837,62 @@ function photo(e) {
         true,
       );
 }
-function join() {
-  state.joined = true;
-  save();
-  go(3);
-  modal(
-    '<div class="eyebrow">Heritage Showdown · Entry pass</div><h2>Your entry pass</h2><p>Your pass is saved in this browser.</p>' +
-      btn("Browse workshops", "go(1)"),
-  );
-}
 function vote(i) {
-  if (state.votes.includes(i)) state.votes = state.votes.filter((v) => v !== i);
-  else if (state.votes.length < 3) state.votes.push(i);
-  else
-    return modal(
-      "<h2>All votes used</h2><p>Select a voted entry to withdraw its vote first.</p>",
-    );
+  const old = state.votes[0],
+    remove = old === i;
+  const action = remove
+    ? "Withdraw vote"
+    : old === undefined
+      ? "Confirm vote"
+      : "Change vote";
+  modal(`<small>People’s choice · Season ${season.id}</small><h2>${esc(entries()[i].title)}</h2>
+  <p>${remove ? "Withdraw your vote for this creation?" : old === undefined ? "Choose this creation for People’s choice?" : "This will replace your vote for “" + esc(entries()[old].title) + "”."}</p>
+  <p>One vote per season, saved in this browser.</p><div class="actions">${btn(action, "recordVote(" + (remove ? -1 : i) + ")") + btn("Cancel", "dlg.close()", "pill")}</div>`);
+}
+function recordVote(i) {
+  state.votes = i < 0 ? [] : [i];
   save();
-  let y = scrollY;
-  go(3);
+  const y = scrollY;
+  show(2);
   scrollTo(0, y);
   document
     .querySelectorAll(".gallery .actions button:first-child")
-    [i]?.focus({ preventScroll: true });
+    [Math.max(0, i)]?.focus({ preventScroll: true });
+}
+function awardMark() {
+  return `<span class="awardMark">${icon(3)} People’s Choice winner</span>`;
+}
+function results() {
+  const order = [
+    quarter,
+    ...editions.map((_, q) => q).filter((q) => q !== quarter),
+  ];
+  return `<section class="awards"><h2>People’s Choice</h2>
+ ${winner ? "" : `<p>Season ${season.id} results will be announced on ${season.end} ${season.year}.</p><h3>Past winners</h3>`}
+ ${order
+   .map((q) => {
+     const e = winners[q];
+     if (!e) return "";
+     const j = sessions.findIndex((s) => s[0] === e.id);
+     const action =
+       q === quarter
+         ? btn(
+             "View creation",
+             "entryDetail(" + samples.indexOf(e) + ")",
+             "pill",
+           )
+         : `<a class="quiet" href="?season=0${q + 1}#exhibition">Visit Season 0${q + 1} archive</a>`;
+     return `<article class="awardFeature"><div class="craft" role="img" aria-label="${esc(e.title)}" style="background-position:${j * 50}% 100%"></div><div><small>Season 0${q + 1} · ${editions[q][0].replaceAll("|", " ")}</small><h2>${esc(e.title)}</h2><strong>${esc(e.name)} × ${shops[e.id][0]}</strong><p>${esc(e.story)}</p>${action}</div></article>`;
+   })
+   .join("")}</section>`;
 }
 function entryDetail(i) {
   let e = entries()[i];
   modal(
     photo(e) +
+      (e === winner ? awardMark() : "") +
       '<div class="eyebrow">Heritage Showdown · ' +
-      (e.img ? "Your submission" : "Season 01 creation") +
+      (e.img ? "Your submission" : "Season " + season.id + " creation") +
       "</div><h2>" +
       esc(e.title) +
       "</h2><h3>" +
@@ -2351,108 +2902,63 @@ function entryDetail(i) {
       "</h3><p>" +
       esc(e.story) +
       '</p><div class="actions">' +
-      btn("Print display sign", "window.print()") +
       btn("Visit shop", "detail(" + e.id + ")", "pill") +
       "</div>",
   );
 }
-function formEntry() {
-  if (!state.joined)
-    return modal(
-      "<h2>Get your entry pass</h2><p>Register before submitting a creation.</p>" +
-        btn("Register & continue", "state.joined=true;save();formEntry()"),
-    );
-  modal(
-    `<h2>Your creation</h2><form><label>Product name<input name="title" required maxlength="45"></label><label>Display name<input name="maker" required maxlength="24"></label><label>Collaborator<select name="shop">${shops.map((a, i) => '<option value="' + i + '">' + a[0] + "</option>").join("")}</select></label><label>Heritage inspiration and modern twist<textarea name="story" required maxlength="360"></textarea></label><label>Product photo<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label><p>Only visible in this browser.</p><button class="primary">Add to gallery</button><small role="alert"></small></form>`,
-  );
-  dlg.querySelector("form").onsubmit = async (ev) => {
-    ev.preventDefault();
-    const form = ev.target,
-      data = new FormData(form);
-    try {
-      const file = data.get("photo");
-      if (file.size > 10000000) throw Error();
-      const img = await createImageBitmap(file),
-        c = document.createElement("canvas"),
-        ratio = Math.min(1, 850 / Math.max(img.width, img.height));
-      c.width = img.width * ratio;
-      c.height = img.height * ratio;
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      img.close();
-      if (!dlg.open || !form.isConnected) return;
-      state.entry = {
-        title: data.get("title"),
-        name: data.get("maker"),
-        story: data.get("story"),
-        id: +data.get("shop"),
-        img: c.toDataURL("image/jpeg", 0.8),
-      };
-      save();
-      phase = 2;
-      go(3);
-    } catch {
-      form.querySelector("small").textContent =
-        "Choose a readable photo under 10 MB.";
-    }
-  };
-}
 
+const submissionLink =
+  '<a class="primary submitLink" href="https://forms.gle/zVvwshYxtg119udq9" target="_blank" rel="noopener noreferrer">Submit a creation ↗</a>';
 function showdown() {
-  const now = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Asia/Singapore",
-  }).format(new Date());
-  const stage = season.dates.filter((d) => d <= now).length;
-  const status = [
-    "Opens 1 January",
-    "Registration open",
-    "Submissions open",
-    "Entries closed",
-    "Voting open",
-    "Voting closed",
-    "Winners announced",
-    "Season complete",
-  ][stage];
-  const tabs = ["Overview", "Participate", "Gallery & voting", "Results"]
+  const { first, second, last, end, title } = season;
+  const tabs = (
+    ongoing
+      ? ["Overview", "Participate", "Gallery & voting", "Results"]
+      : past
+        ? ["Overview", null, "Exhibition archive", "Results"]
+        : ["Overview", null, "Design ideas", "Results"]
+  )
     .map((label, i) =>
-      btn(label, "show(" + i + ")", phase === i ? "primary" : "pill"),
+      label
+        ? btn(label, "show(" + i + ")", phase === i ? "primary" : "pill")
+        : "",
     )
     .join("");
-  const head = `<div class="banner"><h1>Heritage Showdown</h1><p>${status}</p></div><div class="actions tabs">${tabs}</div>`;
-  if (!phase) {
-    const target = stage < 3 ? 1 : stage < 5 ? 2 : 3;
+  const head = `<div class="banner themeBanner"><strong>Heritage Showdown · Season ${season.id}</strong><h1>${title}</h1><p>${themeQuestion}</p></div><div class="actions tabs">${tabs}</div>`;
+  if (phase === 3) return head + results();
+  if (phase === 0 || (!ongoing && phase !== 2))
     return (
       head +
-      `<div class="split"><div><h2>${season.title}</h2><p>Open to everyone. Pair up with a trail merchant, turn a heritage detail into a new product and submit a photograph with its story. Arrange a display with your maker.</p><p>People’s choice winners receive shop vouchers. No passport stamps required.</p>${btn(["", "Explore participation", "View gallery", "View results"][target], "show(" + target + ")")}</div><ol>${[
-        "January — Choose a maker",
-        "1–20 February — Submit",
-        "1–25 March — Vote",
-        "31 March — Results",
-      ]
-        .map((label, i) => {
-          let t = [1, 2, 4, 6][i];
-          return `<li class="${stage === t ? "current" : ""}">${label}<small>${stage < t ? "Upcoming" : stage === t ? "Now" : "Completed"}</small></li>`;
-        })
-        .join("")}</ol></div>`
+      `
+ ${winner ? `<div class="awardStrip">${awardMark()}<strong>${winner.title} · ${winner.name} × ${shops[winner.id][0]}</strong>${btn("View winner", "show(3)", "quiet")}</div>` : ""}
+ <div class="split exhibit"><div class="themeStory"><h2>The theme</h2><p>${themeStory}</p>
+ <p class="themeExample">${themeExample}</p>
+ <p>${ongoing ? "Heritage Showdown is a design competition. Make a piece at a workshop or with a trail shop, then enter it for a chance to exhibit. No passport stamps required." : participationNote}</p>
+ <div class="actions">${btn(ongoing ? "Find a workshop" : "Browse workshops", "go(1)") + (ongoing ? btn("How to enter", "show(1)", "pill") : btn("View seasons", "archive()", "pill"))}</div>
+ </div>
+ <div class="shopWindow"><div class="windowArt">${samples.map((e, i) => btn(photo(e), "entryDetail(" + i + ")", "windowPiece", "View " + e.title)).join("")}</div>
+ <div><small>1–25 ${last} ${season.year}</small><h2>In the shop windows</h2><p>${past ? "The exhibition has closed. Revisit the pieces and the stories behind them in the gallery." : ongoing ? "Selected pieces go on display at the shops where they were made. Read each maker’s story and vote for your favourite." : "Selected gifts will go on display in the shops that inspired them. Explore a few ideas before the season begins."}</p>${btn(past ? "Browse the archive" : ongoing ? "Find exhibits & vote" : "Explore design ideas", "show(2)", "pill")}</div></div></div>
+ ${past ? "" : `<ol class="eventDates"><li>${first} · Meet a maker</li><li>1–20 ${second} · Submit your piece</li><li>1–25 ${last} · Visit and vote</li><li>${end} · People’s choice results</li></ol>`}`
     );
-  }
   if (phase === 1)
     return (
       head +
-      `<div class="split"><div><h2>Make an entry</h2><p>Register for free and show your entry pass to your maker.</p>${btn(state.joined ? "Show entry pass" : "Register for free", "join()")}<h3>Co-create</h3><p>Work directly with a shop or try a workshop.</p>${btn("Browse workshops", "go(1)", "pill")}<h3>Submit by 20 February</h3>${state.entry ? btn("Submitted · " + esc(state.entry.title), "entryDetail(3)") : btn("Submit a creation", "formEntry()")}</div><div><h2>Choose a maker</h2>${all.map(place).join("")}</div></div>`
-    );
-  if (phase === 3)
-    return (
-      head +
-      `<div class="split">${photo(samples[1])}<div><p>People’s choice preview</p><h2>${samples[1].title}</h2><p>Kai × ${shops[2][0]}</p><p>Results on 31 March 2027. This preview is independent of your votes.</p>${btn("Read the story", "entryDetail(1)")}<p>${btn("Back to gallery", "show(2)", "quiet")}</p><small>Season 01 has no previous winners.</small></div></div>`
+      `
+ <div class="split"><div><h2>Enter your creation</h2><p>${brief}</p><h3>Make it with a shop</h3><p>Bring a workshop piece or develop your idea directly with a maker. Agree on where the piece can be displayed from 1–25 ${last}.</p>
+ ${btn("Browse workshops", "go(1)", "pill")}
+ <h3>Submit by 20 ${second}</h3><p>Prepare a photo, your shop’s name and a short story about what inspired you.</p>${submissionLink}<small>Opens Google Forms in a new tab</small></div>
+ <div><h2>Meet the makers</h2>${all.map(place).join("")}</div></div>`
     );
   return (
     head +
-    `<p role="status">${3 - state.votes.length} votes left · One per creation.</p><div class="gallery">${entries()
-      .map(
-        (e, i) =>
-          `<article>${photo(e)}<h2>${esc(e.title)}</h2><small>${esc(e.name)} × ${shops[e.id][0]}</small><p>${esc(e.story)}</p><div class="actions">${btn(state.votes.includes(i) ? "✓ Voted" : "Vote", "vote(" + i + ")", state.votes.includes(i) ? "primary" : "pill")}${btn("View", "entryDetail(" + i + ")", "quiet")}</div></article>`,
-      )
-      .join("")}</div>`
+    `<h2>${past ? "Exhibition archive" : ongoing ? "Visit the exhibition" : "Design ideas"}</h2>${ongoing ? `<p>1–25 ${last} ${season.year} · Follow the addresses to see the pieces in person.</p><p role="status" class="ballot">${state.votes.length ? "Your vote goes to “" + esc(entries()[state.votes[0]].title) + "”. Choose another piece to change it." : "Choose one favourite this season. You can change your vote."} Your choice is saved in this browser.</p>` : `<p>${participationNote} ${past ? "Voting is closed." : "Entries and voting are not yet open."}</p>`}
+ <div class="gallery">${entries()
+   .map((e, i) => {
+     const voted = state.votes.includes(i);
+     return `<article>${photo(e)}${e === winner ? awardMark() : ""}<h2>${esc(e.title)}</h2><small>${esc(e.name)} × ${shops[e.id][0]}</small>${btn(shops[e.id][1] + " · Directions", "detail(" + e.id + ")", "quiet")}<p>${esc(e.story)}</p>
+ <div class="actions">${(ongoing ? btn(voted ? "✓ Voted · Withdraw" : state.votes.length ? "Switch vote" : "Vote", "vote(" + i + ")", voted ? "primary" : "pill") : "") + btn("View", "entryDetail(" + i + ")", "quiet")}</div></article>`;
+   })
+   .join("")}</div>`
   );
 }
 
@@ -2564,6 +3070,7 @@ function updateSearch(value) {
   document
     .querySelectorAll("[data-stop]")
     .forEach((el) => (el.hidden = !ids.includes(+el.dataset.stop)));
+  if (!ids.includes(selected) && !$("#focusStop").hidden) leaveStop();
   $("#emptyStops").hidden = ids.length > 0;
   if (flat) {
     map?.remove();
@@ -2583,16 +3090,32 @@ function resetTour() {
 }
 function chooseStop(i) {
   selected = i;
-  if (flat || !stage) return detail(i);
+  if (!flat && !stage) return detail(i);
   paused = false;
-  stage.visit(i);
+  stage?.visit(i);
   const j = sessions.findIndex((s) => s[0] === i),
     k = entries().findIndex((e) => e.id === i);
+  const done = state.stamps.includes(i);
+  const [pic, , , , , alt] = views[[0, 1, 2, 1, 0][i]];
   $("#focusStop").innerHTML =
-    `<div class="row"><small>${shops[i][1]} · ${shops[i][2]}</small>${btn(icon(8), "leaveStop()", "quiet", "Close details")}</div><h2>${shops[i][0]}</h2><p>${shops[i][3]}</p><div class="actions">${btn("Story & directions", "detail(" + i + ")")}${state.stamps.includes(i) ? btn("✓ In passport", "go(2)", "pill") : btn("Stamp challenge", "challenge(" + i + ")", "pill")}${j < 0 ? "" : btn("View workshop", "book(" + j + ")", "quiet")}${k < 0 ? "" : btn("View creation", "entryDetail(" + k + ")", "quiet")}</div>`;
+    `<div class="row"><small>Stop ${i + 1} · ${shops[i][2]}</small>${btn(icon(8), "leaveStop()", "quiet", "Close details")}</div>
+  <h2>${shops[i][0]}</h2>
+  <div class="stampCall">${art(i, "seal")}<div>${stampAction(i, "Start stamp challenge")}<small>${!ongoing ? participationNote : done ? "Stamp collected" : "Answer a question at this stop"}</small></div></div>
+  <div class="actions">${j < 0 ? "" : btn("View workshop", "book(" + j + ")", "quiet")}${k < 0 ? "" : btn("View creation", "entryDetail(" + k + ")", "quiet")}</div>`;
+  const note = $("#stopNote");
+  note.innerHTML = `<div class="row"><strong>${shops[i][0]}</strong>${btn(icon(8), "leaveStop()", "link", "Close stop")}</div>
+  <div class="noteStory"><img src="assets/${pic}.webp" alt="Neighbourhood view · ${alt}"><p>${shops[i][3]}</p></div>
+  <div class="noteLinks">${btn("Story & directions", "detail(" + i + ")", "quiet")}<a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${sites[i]}">Street View ↗</a></div>
+  <div class="mobileStamp">${stampAction(i, "Start stamp challenge")}</div>`;
+  note.hidden = false;
+  note.scrollTop = 0;
   $("#focusStop").hidden = false;
   $("aside").scrollTop = 0;
-  $("#focusStop button").focus({ preventScroll: true });
+  $(
+    innerWidth <= 800
+      ? "#stopNote .mobileStamp button"
+      : "#focusStop .stampCall button",
+  ).focus({ preventScroll: true });
   document
     .querySelectorAll("[data-stop]")
     .forEach((e) => e.classList.toggle("selected", +e.dataset.stop === i));
@@ -2600,6 +3123,7 @@ function chooseStop(i) {
   tourBar();
 }
 function leaveStop() {
+  $("#stopNote").hidden = true;
   $("#focusStop").hidden = true;
   $(".terrain canvas")?.focus({ preventScroll: true });
   document
@@ -2656,11 +3180,11 @@ function explore() {
  <p id="emptyStops" hidden>${ids.length ? "No matches. Try another street or trade." : btn("View passport", "go(2)")}</p>
  <p>${btn("Street photographs", "streetGallery()", "quiet")}</p>
  </aside>
- <section class="terrain">${
+ <section class="terrain"><section id="stopNote" aria-label="Shop story and directions" hidden></section>${
    flat
      ? '<div id="map" aria-label="Street map"></div>'
      : `<canvas tabindex="0" aria-label="Jalan Besar 3D. Arrows to move, Shift and arrows to turn."></canvas><div id="markers"></div>
- <div id="modes">${["Overview", "Walk", "Fly"].map((name, i) => btn(name, "stage?.mode(" + i + ")", "link")).join("")}</div>
+ <div id="modes">${["Overview", "Walk"].map((name, i) => btn(name, "stage?.mode(" + i + ")", "link")).join("")}</div>
  <div id="tools">${[
    ["↺", "Reset view"],
    ["+", "Zoom in"],
@@ -3664,9 +4188,7 @@ function createStage(host) {
       "Reset view",
       ...(mode === 1
         ? ["Forward", "Backward", "Turn left", "Turn right"]
-        : mode === 2
-          ? ["Rise", "Descend", "Rotate", "Tilt"]
-          : ["Zoom in", "Zoom out", "Rotate", "Tilt"]),
+        : ["Zoom in", "Zoom out", "Rotate", "Tilt"]),
     ];
     host.querySelectorAll("#tools button").forEach((el, i) => {
       el.textContent = keys[i];
@@ -3728,7 +4250,6 @@ function createStage(host) {
         travel(walkPose(selected));
       else travel({ ...walkPose(selected), x: r.x, z: r.z, yaw });
     }
-    if (m === 2) travel({ mode: 2, x, z, y: 49, d: 0, yaw, pitch: 0.85 });
   }
   function move(x, z) {
     if (pose.mode === 1) {
@@ -3752,7 +4273,6 @@ function createStage(host) {
   function zoom(k) {
     if (pose.mode === 0) pose.d = clamp(pose.d * (1 + k * 0.17), 25, 780);
     if (pose.mode === 1) delta(0, k * 1.35);
-    if (pose.mode === 2) pose.y = clamp(pose.y - k * 7, 42, 190);
   }
   function control(i) {
     cancel();
@@ -3823,7 +4343,6 @@ function createStage(host) {
       if (pinch) {
         if (pose.mode === 0)
           pose.d = clamp((pose.d * pinch) / Math.max(len, 1), 23, 780);
-        else if (pose.mode === 2) pose.y = clamp(pose.y + pinch - len, 42, 190);
       }
       pinch = len;
       delta(-dx * 0.06, -dy * 0.06);
@@ -3951,7 +4470,7 @@ const show = (i) => {
 };
 function archive() {
   modal(
-    `<h2>Seasons</h2><p>${season.period}</p>${btn("Season " + season.id + " — " + season.title, "go(5)")}<h3>Previous seasons</h3><p>This is the first edition. Past trails and winning work will appear here after the season ends.</p>`,
+    `<h2>Seasons</h2>${editions.map(([name], q) => `<a class="place editionLink" href="?season=0${q + 1}" ${q === quarter ? 'aria-current="page"' : ""}><span class="num">0${q + 1}</span><span>${name.replaceAll("|", " ")}<small>${calendar(q).status} · ${calendar(q).period}</small>${winners[q] ? `<small>Winner · ${winners[q].title}</small>` : ""}</span>${icon(q === quarter ? 11 : 5)}</a>`).join("")}`,
   );
 }
 function photoButtons() {
@@ -3982,27 +4501,27 @@ function cover() {
     [
       "Passport",
       "assets/arcade.webp",
-      `<h3>Three stamps, one keepsake</h3><p>Answer a question at each stop and collect three stamps for a neighbourhood sticker pack.</p>${btn("Open passport", "go(2)")}`,
+      `<h3>Three stamps, one keepsake</h3><p>${ongoing ? "Answer a question at each stop and collect three stamps for a neighbourhood sticker pack." : participationNote}</p>${btn("Open passport", "go(2)")}`,
       `<div class="folio">BESAR TRAILS<div>${art(0, "seal") + art(2, "seal") + art(3, "seal")}</div><small>Season ${season.id} / ${season.title}</small></div>`,
     ],
     [
       "Workshops",
       craft(0),
-      `<h3>Made in Jalan Besar</h3>${sessions.map((s, j) => `<button class="place" onfocus="preview(${j})" onmouseenter="preview(${j})" onclick="book(${j})">${s[1]}${icon(5)}</button>`).join("")}<div class="actions">${btn("Browse workshops", "go(1)")}</div>`,
+      `<h3>Made in Jalan Besar</h3><p>${brief}</p>${sessions.map((s, j) => `<button class="place" onfocus="preview(${j})" onmouseenter="preview(${j})" onclick="book(${j})">${s[1]}${icon(5)}</button>`).join("")}<div class="actions">${btn("Browse workshops", "go(1)")}</div>`,
       `<div id="demoPic">${craft(0)}</div>`,
     ],
     [
       "Showdown",
-      craft(1, true),
-      `<h3>Heritage Showdown</h3><p>Reimagine a local trade with a maker. Enter a creation or vote for your favourites.</p>${btn("Discover the competition", "show(0)")}`,
-      `${craft(1, true)}<small>Side A, Jalan Besar</small>`,
+      winner ? photo(winner) : craft(1, true),
+      `<h3>Heritage Showdown</h3><p>${themeQuestion} ${ongoing ? "Enter a workshop piece for a chance to exhibit in a local shop." : participationNote}</p>${winner ? btn("View winner", "show(3)") : btn("Discover the competition", "show(0)")}`,
+      `${winner ? photo(winner) : craft(1, true)}<small>${winner ? "People’s Choice · " + winner.title : samples[1].title}</small>`,
     ],
   ];
-  return `<div class="editionCover"><section class="hero"><img class="mural" src="assets/edition.webp" fetchpriority="high" alt="">
+  return `<div class="editionCover"><section class="hero"><img class="mural" src="assets/${coverImage}.webp" fetchpriority="high" alt="">
  <div class="coverFrame"></div>
- <div class="heroFoot"><small>${season.city}</small>${btn("↓　Walk through time", "jumpTo(0)", "link")}<small>${season.period}</small></div></section>
- <h1 class="mast"><button onclick="jumpTo(-1)" aria-label="A Journey Through Time ? back to cover">${season.title.replace(" Through", "<br>Through<br> ")}</button></h1>
- <div class="directory" role="navigation" aria-label="Season chapters"><div class="dates">${season.period}</div>${contents.map((name, i) => `<button onclick="jumpTo(${i})" aria-controls="story${i}">${name}<span>0${i + 1}</span></button>`).join("")}</div></div>
+ <div class="heroFoot"><small>${season.city}</small>${btn("↓　Explore the season", "jumpTo(0)", "link")}<small>${season.period}</small></div></section>
+ <h1 class="mast"><button onclick="jumpTo(-1)" aria-label="${season.title} — back to cover">${heading.split("|").join("<br> ")}</button></h1>
+ <div class="directory" role="navigation" aria-label="Season chapters"><div class="dates">${season.status} · ${season.period}</div>${contents.map((name, i) => `<button onclick="jumpTo(${i})" aria-controls="story${i}">${name}<span>0${i + 1}</span></button>`).join("")}</div></div>
  ${scenes
    .map(
      (
@@ -4101,9 +4620,9 @@ function preview(j) {
   $("#demoPic").innerHTML = craft(j);
 }
 function journey() {
-  return `<h1>My journey</h1><section class="journal"><div><h2>Passport</h2><p>${stampCount()} of 5 collected · ${state.used ? "Sticker pack redeemed" : stampCount() >= 3 ? "Sticker pack unlocked" : 3 - stampCount() + " more for a sticker pack"}</p><div class="imprints">${state.stamps.map((i) => art(i, "seal")).join("")}</div>${btn("View passport", "go(2)")}</div>
+  return `<h1>My journey</h1><section class="journal"><div><h2>Passport</h2><p>${stampCount()} of 5 collected · ${!ongoing ? season.status : state.used ? "Sticker pack redeemed" : stampCount() >= 3 ? "Sticker pack unlocked" : 3 - stampCount() + " more for a sticker pack"}</p><div class="imprints">${state.stamps.map((i) => art(i, "seal")).join("")}</div>${btn("View passport", "go(2)")}</div>
  <div><h2>My workshops</h2>${sessions.map((s, j) => (state.books[j] ? `<p class="ticket">${btn(s[1], "book(" + j + ")", "quiet")}<br>${esc(state.books[j])}</p>` : "")).join("")}${btn("Browse workshops", "go(1)", "pill")}</div>
- <div><h2>Heritage Showdown</h2><p>${state.joined ? "Registered" : "Open to all"}</p>${state.entry ? btn("Submitted · " + esc(state.entry.title), "entryDetail(3)", "quiet") : ""}<p>${state.votes.length} votes cast</p>${state.votes.map((i) => btn(esc(entries()[i].title), "entryDetail(" + i + ")", "quiet")).join(" ")}<div class="actions">${btn("View Showdown", "show(0)")}</div></div></section>${btn("Reset progress", "resetDemo()", "quiet")}`;
+ <div><h2>Heritage Showdown</h2><p>${season.title}</p>${state.entry ? btn("Saved creation · " + esc(state.entry.title), "entryDetail(3)", "quiet") : ""}<p>${state.votes.length ? "Your vote" : ongoing ? "No vote yet" : participationNote}</p>${state.votes.map((i) => btn(esc(entries()[i].title), "entryDetail(" + i + ")", "quiet")).join(" ")}<div class="actions">${btn("View Showdown", "show(0)")}</div></div></section>${btn("Reset progress", "resetDemo()", "quiet")}`;
 }
 function go(n = tab) {
   stopEdition?.();
@@ -4139,7 +4658,7 @@ function go(n = tab) {
       ? explore()
       : (n === 5
           ? cover()
-          : `<section class="page"><div class="edition">Season ${season.id}　 /　 ${season.title}　 /　 ${season.period}</div>${[null, workshops, passport, showdown, journey][n]()}</section>`) +
+          : `<section class="page"><div class="edition">Season ${season.id} · ${season.status}　 /　 ${season.period}</div>${[null, workshops, passport, showdown, journey][n]()}</section>`) +
         footer;
   if (!n) mountExplore();
   if (n === 5) {
@@ -4151,5 +4670,7 @@ function go(n = tab) {
   scrollTo(0, 0);
   if (n === 5) stopEdition = startEdition();
 }
-go(5);
+if (location.hash === "#exhibition") show(2);
+else if (location.hash === "#results") show(3);
+else go(5);
 </script></body></html>

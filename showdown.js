@@ -9,36 +9,62 @@ function photo(e) {
         true,
       );
 }
-function join() {
-  state.joined = true;
-  save();
-  go(3);
-  modal(
-    '<div class="eyebrow">Heritage Showdown · Entry pass</div><h2>Your entry pass</h2><p>Your pass is saved in this browser.</p>' +
-      btn("Browse workshops", "go(1)"),
-  );
-}
 function vote(i) {
-  if (state.votes.includes(i)) state.votes = state.votes.filter((v) => v !== i);
-  else if (state.votes.length < 3) state.votes.push(i);
-  else
-    return modal(
-      "<h2>All votes used</h2><p>Select a voted entry to withdraw its vote first.</p>",
-    );
+  const old = state.votes[0],
+    remove = old === i;
+  const action = remove
+    ? "Withdraw vote"
+    : old === undefined
+      ? "Confirm vote"
+      : "Change vote";
+  modal(`<small>People’s choice · Season ${season.id}</small><h2>${esc(entries()[i].title)}</h2>
+  <p>${remove ? "Withdraw your vote for this creation?" : old === undefined ? "Choose this creation for People’s choice?" : "This will replace your vote for “" + esc(entries()[old].title) + "”."}</p>
+  <p>One vote per season, saved in this browser.</p><div class="actions">${btn(action, "recordVote(" + (remove ? -1 : i) + ")") + btn("Cancel", "dlg.close()", "pill")}</div>`);
+}
+function recordVote(i) {
+  state.votes = i < 0 ? [] : [i];
   save();
-  let y = scrollY;
-  go(3);
+  const y = scrollY;
+  show(2);
   scrollTo(0, y);
   document
     .querySelectorAll(".gallery .actions button:first-child")
-    [i]?.focus({ preventScroll: true });
+    [Math.max(0, i)]?.focus({ preventScroll: true });
+}
+function awardMark() {
+  return `<span class="awardMark">${icon(3)} People’s Choice winner</span>`;
+}
+function results() {
+  const order = [
+    quarter,
+    ...editions.map((_, q) => q).filter((q) => q !== quarter),
+  ];
+  return `<section class="awards"><h2>People’s Choice</h2>
+ ${winner ? "" : `<p>Season ${season.id} results will be announced on ${season.end} ${season.year}.</p><h3>Past winners</h3>`}
+ ${order
+   .map((q) => {
+     const e = winners[q];
+     if (!e) return "";
+     const j = sessions.findIndex((s) => s[0] === e.id);
+     const action =
+       q === quarter
+         ? btn(
+             "View creation",
+             "entryDetail(" + samples.indexOf(e) + ")",
+             "pill",
+           )
+         : `<a class="quiet" href="?season=0${q + 1}#exhibition">Visit Season 0${q + 1} archive</a>`;
+     return `<article class="awardFeature"><div class="craft" role="img" aria-label="${esc(e.title)}" style="background-position:${j * 50}% 100%"></div><div><small>Season 0${q + 1} · ${editions[q][0].replaceAll("|", " ")}</small><h2>${esc(e.title)}</h2><strong>${esc(e.name)} × ${shops[e.id][0]}</strong><p>${esc(e.story)}</p>${action}</div></article>`;
+   })
+   .join("")}</section>`;
 }
 function entryDetail(i) {
   let e = entries()[i];
   modal(
     photo(e) +
+      (e === winner ? awardMark() : "") +
       '<div class="eyebrow">Heritage Showdown · ' +
-      (e.img ? "Your submission" : "Season 01 creation") +
+      (e.img ? "Your submission" : "Season " + season.id + " creation") +
       "</div><h2>" +
       esc(e.title) +
       "</h2><h3>" +
@@ -48,107 +74,62 @@ function entryDetail(i) {
       "</h3><p>" +
       esc(e.story) +
       '</p><div class="actions">' +
-      btn("Print display sign", "window.print()") +
       btn("Visit shop", "detail(" + e.id + ")", "pill") +
       "</div>",
   );
 }
-function formEntry() {
-  if (!state.joined)
-    return modal(
-      "<h2>Get your entry pass</h2><p>Register before submitting a creation.</p>" +
-        btn("Register & continue", "state.joined=true;save();formEntry()"),
-    );
-  modal(
-    `<h2>Your creation</h2><form><label>Product name<input name="title" required maxlength="45"></label><label>Display name<input name="maker" required maxlength="24"></label><label>Collaborator<select name="shop">${shops.map((a, i) => '<option value="' + i + '">' + a[0] + "</option>").join("")}</select></label><label>Heritage inspiration and modern twist<textarea name="story" required maxlength="360"></textarea></label><label>Product photo<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label><p>Only visible in this browser.</p><button class="primary">Add to gallery</button><small role="alert"></small></form>`,
-  );
-  dlg.querySelector("form").onsubmit = async (ev) => {
-    ev.preventDefault();
-    const form = ev.target,
-      data = new FormData(form);
-    try {
-      const file = data.get("photo");
-      if (file.size > 10000000) throw Error();
-      const img = await createImageBitmap(file),
-        c = document.createElement("canvas"),
-        ratio = Math.min(1, 850 / Math.max(img.width, img.height));
-      c.width = img.width * ratio;
-      c.height = img.height * ratio;
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      img.close();
-      if (!dlg.open || !form.isConnected) return;
-      state.entry = {
-        title: data.get("title"),
-        name: data.get("maker"),
-        story: data.get("story"),
-        id: +data.get("shop"),
-        img: c.toDataURL("image/jpeg", 0.8),
-      };
-      save();
-      phase = 2;
-      go(3);
-    } catch {
-      form.querySelector("small").textContent =
-        "Choose a readable photo under 10 MB.";
-    }
-  };
-}
 
+const submissionLink =
+  '<a class="primary submitLink" href="https://forms.gle/zVvwshYxtg119udq9" target="_blank" rel="noopener noreferrer">Submit a creation ↗</a>';
 function showdown() {
-  const now = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Asia/Singapore",
-  }).format(new Date());
-  const stage = season.dates.filter((d) => d <= now).length;
-  const status = [
-    "Opens 1 January",
-    "Registration open",
-    "Submissions open",
-    "Entries closed",
-    "Voting open",
-    "Voting closed",
-    "Winners announced",
-    "Season complete",
-  ][stage];
-  const tabs = ["Overview", "Participate", "Gallery & voting", "Results"]
+  const { first, second, last, end, title } = season;
+  const tabs = (
+    ongoing
+      ? ["Overview", "Participate", "Gallery & voting", "Results"]
+      : past
+        ? ["Overview", null, "Exhibition archive", "Results"]
+        : ["Overview", null, "Design ideas", "Results"]
+  )
     .map((label, i) =>
-      btn(label, "show(" + i + ")", phase === i ? "primary" : "pill"),
+      label
+        ? btn(label, "show(" + i + ")", phase === i ? "primary" : "pill")
+        : "",
     )
     .join("");
-  const head = `<div class="banner"><h1>Heritage Showdown</h1><p>${status}</p></div><div class="actions tabs">${tabs}</div>`;
-  if (!phase) {
-    const target = stage < 3 ? 1 : stage < 5 ? 2 : 3;
+  const head = `<div class="banner themeBanner"><strong>Heritage Showdown · Season ${season.id}</strong><h1>${title}</h1><p>${themeQuestion}</p></div><div class="actions tabs">${tabs}</div>`;
+  if (phase === 3) return head + results();
+  if (phase === 0 || (!ongoing && phase !== 2))
     return (
       head +
-      `<div class="split"><div><h2>${season.title}</h2><p>Open to everyone. Pair up with a trail merchant, turn a heritage detail into a new product and submit a photograph with its story. Arrange a display with your maker.</p><p>People’s choice winners receive shop vouchers. No passport stamps required.</p>${btn(["", "Explore participation", "View gallery", "View results"][target], "show(" + target + ")")}</div><ol>${[
-        "January — Choose a maker",
-        "1–20 February — Submit",
-        "1–25 March — Vote",
-        "31 March — Results",
-      ]
-        .map((label, i) => {
-          let t = [1, 2, 4, 6][i];
-          return `<li class="${stage === t ? "current" : ""}">${label}<small>${stage < t ? "Upcoming" : stage === t ? "Now" : "Completed"}</small></li>`;
-        })
-        .join("")}</ol></div>`
+      `
+ ${winner ? `<div class="awardStrip">${awardMark()}<strong>${winner.title} · ${winner.name} × ${shops[winner.id][0]}</strong>${btn("View winner", "show(3)", "quiet")}</div>` : ""}
+ <div class="split exhibit"><div class="themeStory"><h2>The theme</h2><p>${themeStory}</p>
+ <p class="themeExample">${themeExample}</p>
+ <p>${ongoing ? "Heritage Showdown is a design competition. Make a piece at a workshop or with a trail shop, then enter it for a chance to exhibit. No passport stamps required." : participationNote}</p>
+ <div class="actions">${btn(ongoing ? "Find a workshop" : "Browse workshops", "go(1)") + (ongoing ? btn("How to enter", "show(1)", "pill") : btn("View seasons", "archive()", "pill"))}</div>
+ </div>
+ <div class="shopWindow"><div class="windowArt">${samples.map((e, i) => btn(photo(e), "entryDetail(" + i + ")", "windowPiece", "View " + e.title)).join("")}</div>
+ <div><small>1–25 ${last} ${season.year}</small><h2>In the shop windows</h2><p>${past ? "The exhibition has closed. Revisit the pieces and the stories behind them in the gallery." : ongoing ? "Selected pieces go on display at the shops where they were made. Read each maker’s story and vote for your favourite." : "Selected gifts will go on display in the shops that inspired them. Explore a few ideas before the season begins."}</p>${btn(past ? "Browse the archive" : ongoing ? "Find exhibits & vote" : "Explore design ideas", "show(2)", "pill")}</div></div></div>
+ ${past ? "" : `<ol class="eventDates"><li>${first} · Meet a maker</li><li>1–20 ${second} · Submit your piece</li><li>1–25 ${last} · Visit and vote</li><li>${end} · People’s choice results</li></ol>`}`
     );
-  }
   if (phase === 1)
     return (
       head +
-      `<div class="split"><div><h2>Make an entry</h2><p>Register for free and show your entry pass to your maker.</p>${btn(state.joined ? "Show entry pass" : "Register for free", "join()")}<h3>Co-create</h3><p>Work directly with a shop or try a workshop.</p>${btn("Browse workshops", "go(1)", "pill")}<h3>Submit by 20 February</h3>${state.entry ? btn("Submitted · " + esc(state.entry.title), "entryDetail(3)") : btn("Submit a creation", "formEntry()")}</div><div><h2>Choose a maker</h2>${all.map(place).join("")}</div></div>`
-    );
-  if (phase === 3)
-    return (
-      head +
-      `<div class="split">${photo(samples[1])}<div><p>People’s choice preview</p><h2>${samples[1].title}</h2><p>Kai × ${shops[2][0]}</p><p>Results on 31 March 2027. This preview is independent of your votes.</p>${btn("Read the story", "entryDetail(1)")}<p>${btn("Back to gallery", "show(2)", "quiet")}</p><small>Season 01 has no previous winners.</small></div></div>`
+      `
+ <div class="split"><div><h2>Enter your creation</h2><p>${brief}</p><h3>Make it with a shop</h3><p>Bring a workshop piece or develop your idea directly with a maker. Agree on where the piece can be displayed from 1–25 ${last}.</p>
+ ${btn("Browse workshops", "go(1)", "pill")}
+ <h3>Submit by 20 ${second}</h3><p>Prepare a photo, your shop’s name and a short story about what inspired you.</p>${submissionLink}<small>Opens Google Forms in a new tab</small></div>
+ <div><h2>Meet the makers</h2>${all.map(place).join("")}</div></div>`
     );
   return (
     head +
-    `<p role="status">${3 - state.votes.length} votes left · One per creation.</p><div class="gallery">${entries()
-      .map(
-        (e, i) =>
-          `<article>${photo(e)}<h2>${esc(e.title)}</h2><small>${esc(e.name)} × ${shops[e.id][0]}</small><p>${esc(e.story)}</p><div class="actions">${btn(state.votes.includes(i) ? "✓ Voted" : "Vote", "vote(" + i + ")", state.votes.includes(i) ? "primary" : "pill")}${btn("View", "entryDetail(" + i + ")", "quiet")}</div></article>`,
-      )
-      .join("")}</div>`
+    `<h2>${past ? "Exhibition archive" : ongoing ? "Visit the exhibition" : "Design ideas"}</h2>${ongoing ? `<p>1–25 ${last} ${season.year} · Follow the addresses to see the pieces in person.</p><p role="status" class="ballot">${state.votes.length ? "Your vote goes to “" + esc(entries()[state.votes[0]].title) + "”. Choose another piece to change it." : "Choose one favourite this season. You can change your vote."} Your choice is saved in this browser.</p>` : `<p>${participationNote} ${past ? "Voting is closed." : "Entries and voting are not yet open."}</p>`}
+ <div class="gallery">${entries()
+   .map((e, i) => {
+     const voted = state.votes.includes(i);
+     return `<article>${photo(e)}${e === winner ? awardMark() : ""}<h2>${esc(e.title)}</h2><small>${esc(e.name)} × ${shops[e.id][0]}</small>${btn(shops[e.id][1] + " · Directions", "detail(" + e.id + ")", "quiet")}<p>${esc(e.story)}</p>
+ <div class="actions">${(ongoing ? btn(voted ? "✓ Voted · Withdraw" : state.votes.length ? "Switch vote" : "Vote", "vote(" + i + ")", voted ? "primary" : "pill") : "") + btn("View", "entryDetail(" + i + ")", "quiet")}</div></article>`;
+   })
+   .join("")}</div>`
   );
 }

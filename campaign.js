@@ -8,7 +8,7 @@ const show = (i) => {
 };
 function archive() {
   modal(
-    `<h2>Seasons</h2><p>${season.period}</p>${btn("Season " + season.id + " — " + season.title, "go(5)")}<h3>Previous seasons</h3><p>This is the first edition. Past trails and winning work will appear here after the season ends.</p>`,
+    `<h2>Seasons</h2>${editions.map(([name], q) => `<a class="place editionLink" href="?season=0${q + 1}" ${q === quarter ? 'aria-current="page"' : ""}><span class="num">0${q + 1}</span><span>${name.replaceAll("|", " ")}<small>${calendar(q).status} · ${calendar(q).period}</small>${winners[q] ? `<small>Winner · ${winners[q].title}</small>` : ""}</span>${icon(q === quarter ? 11 : 5)}</a>`).join("")}`,
   );
 }
 function photoButtons() {
@@ -39,27 +39,27 @@ function cover() {
     [
       "Passport",
       "assets/arcade.webp",
-      `<h3>Three stamps, one keepsake</h3><p>Answer a question at each stop and collect three stamps for a neighbourhood sticker pack.</p>${btn("Open passport", "go(2)")}`,
+      `<h3>Three stamps, one keepsake</h3><p>${ongoing ? "Answer a question at each stop and collect three stamps for a neighbourhood sticker pack." : participationNote}</p>${btn("Open passport", "go(2)")}`,
       `<div class="folio">BESAR TRAILS<div>${art(0, "seal") + art(2, "seal") + art(3, "seal")}</div><small>Season ${season.id} / ${season.title}</small></div>`,
     ],
     [
       "Workshops",
       craft(0),
-      `<h3>Made in Jalan Besar</h3>${sessions.map((s, j) => `<button class="place" onfocus="preview(${j})" onmouseenter="preview(${j})" onclick="book(${j})">${s[1]}${icon(5)}</button>`).join("")}<div class="actions">${btn("Browse workshops", "go(1)")}</div>`,
+      `<h3>Made in Jalan Besar</h3><p>${brief}</p>${sessions.map((s, j) => `<button class="place" onfocus="preview(${j})" onmouseenter="preview(${j})" onclick="book(${j})">${s[1]}${icon(5)}</button>`).join("")}<div class="actions">${btn("Browse workshops", "go(1)")}</div>`,
       `<div id="demoPic">${craft(0)}</div>`,
     ],
     [
       "Showdown",
-      craft(1, true),
-      `<h3>Heritage Showdown</h3><p>Reimagine a local trade with a maker. Enter a creation or vote for your favourites.</p>${btn("Discover the competition", "show(0)")}`,
-      `${craft(1, true)}<small>Side A, Jalan Besar</small>`,
+      winner ? photo(winner) : craft(1, true),
+      `<h3>Heritage Showdown</h3><p>${themeQuestion} ${ongoing ? "Enter a workshop piece for a chance to exhibit in a local shop." : participationNote}</p>${winner ? btn("View winner", "show(3)") : btn("Discover the competition", "show(0)")}`,
+      `${winner ? photo(winner) : craft(1, true)}<small>${winner ? "People’s Choice · " + winner.title : samples[1].title}</small>`,
     ],
   ];
-  return `<div class="editionCover"><section class="hero"><img class="mural" src="assets/edition.webp" fetchpriority="high" alt="">
+  return `<div class="editionCover"><section class="hero"><img class="mural" src="assets/${coverImage}.webp" fetchpriority="high" alt="">
  <div class="coverFrame"></div>
- <div class="heroFoot"><small>${season.city}</small>${btn("↓　Walk through time", "jumpTo(0)", "link")}<small>${season.period}</small></div></section>
- <h1 class="mast"><button onclick="jumpTo(-1)" aria-label="A Journey Through Time ? back to cover">${season.title.replace(" Through", "<br>Through<br> ")}</button></h1>
- <div class="directory" role="navigation" aria-label="Season chapters"><div class="dates">${season.period}</div>${contents.map((name, i) => `<button onclick="jumpTo(${i})" aria-controls="story${i}">${name}<span>0${i + 1}</span></button>`).join("")}</div></div>
+ <div class="heroFoot"><small>${season.city}</small>${btn("↓　Explore the season", "jumpTo(0)", "link")}<small>${season.period}</small></div></section>
+ <h1 class="mast"><button onclick="jumpTo(-1)" aria-label="${season.title} — back to cover">${heading.split("|").join("<br> ")}</button></h1>
+ <div class="directory" role="navigation" aria-label="Season chapters"><div class="dates">${season.status} · ${season.period}</div>${contents.map((name, i) => `<button onclick="jumpTo(${i})" aria-controls="story${i}">${name}<span>0${i + 1}</span></button>`).join("")}</div></div>
  ${scenes
    .map(
      (
@@ -158,9 +158,9 @@ function preview(j) {
   $("#demoPic").innerHTML = craft(j);
 }
 function journey() {
-  return `<h1>My journey</h1><section class="journal"><div><h2>Passport</h2><p>${stampCount()} of 5 collected · ${state.used ? "Sticker pack redeemed" : stampCount() >= 3 ? "Sticker pack unlocked" : 3 - stampCount() + " more for a sticker pack"}</p><div class="imprints">${state.stamps.map((i) => art(i, "seal")).join("")}</div>${btn("View passport", "go(2)")}</div>
+  return `<h1>My journey</h1><section class="journal"><div><h2>Passport</h2><p>${stampCount()} of 5 collected · ${!ongoing ? season.status : state.used ? "Sticker pack redeemed" : stampCount() >= 3 ? "Sticker pack unlocked" : 3 - stampCount() + " more for a sticker pack"}</p><div class="imprints">${state.stamps.map((i) => art(i, "seal")).join("")}</div>${btn("View passport", "go(2)")}</div>
  <div><h2>My workshops</h2>${sessions.map((s, j) => (state.books[j] ? `<p class="ticket">${btn(s[1], "book(" + j + ")", "quiet")}<br>${esc(state.books[j])}</p>` : "")).join("")}${btn("Browse workshops", "go(1)", "pill")}</div>
- <div><h2>Heritage Showdown</h2><p>${state.joined ? "Registered" : "Open to all"}</p>${state.entry ? btn("Submitted · " + esc(state.entry.title), "entryDetail(3)", "quiet") : ""}<p>${state.votes.length} votes cast</p>${state.votes.map((i) => btn(esc(entries()[i].title), "entryDetail(" + i + ")", "quiet")).join(" ")}<div class="actions">${btn("View Showdown", "show(0)")}</div></div></section>${btn("Reset progress", "resetDemo()", "quiet")}`;
+ <div><h2>Heritage Showdown</h2><p>${season.title}</p>${state.entry ? btn("Saved creation · " + esc(state.entry.title), "entryDetail(3)", "quiet") : ""}<p>${state.votes.length ? "Your vote" : ongoing ? "No vote yet" : participationNote}</p>${state.votes.map((i) => btn(esc(entries()[i].title), "entryDetail(" + i + ")", "quiet")).join(" ")}<div class="actions">${btn("View Showdown", "show(0)")}</div></div></section>${btn("Reset progress", "resetDemo()", "quiet")}`;
 }
 function go(n = tab) {
   stopEdition?.();
@@ -196,7 +196,7 @@ function go(n = tab) {
       ? explore()
       : (n === 5
           ? cover()
-          : `<section class="page"><div class="edition">Season ${season.id}　 /　 ${season.title}　 /　 ${season.period}</div>${[null, workshops, passport, showdown, journey][n]()}</section>`) +
+          : `<section class="page"><div class="edition">Season ${season.id} · ${season.status}　 /　 ${season.period}</div>${[null, workshops, passport, showdown, journey][n]()}</section>`) +
         footer;
   if (!n) mountExplore();
   if (n === 5) {
@@ -208,4 +208,6 @@ function go(n = tab) {
   scrollTo(0, 0);
   if (n === 5) stopEdition = startEdition();
 }
-go(5);
+if (location.hash === "#exhibition") show(2);
+else if (location.hash === "#results") show(3);
+else go(5);

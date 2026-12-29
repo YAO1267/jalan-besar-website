@@ -241,9 +241,7 @@ function createStage(host) {
       "Reset view",
       ...(mode === 1
         ? ["Forward", "Backward", "Turn left", "Turn right"]
-        : mode === 2
-          ? ["Rise", "Descend", "Rotate", "Tilt"]
-          : ["Zoom in", "Zoom out", "Rotate", "Tilt"]),
+        : ["Zoom in", "Zoom out", "Rotate", "Tilt"]),
     ];
     host.querySelectorAll("#tools button").forEach((el, i) => {
       el.textContent = keys[i];
@@ -305,7 +303,6 @@ function createStage(host) {
         travel(walkPose(selected));
       else travel({ ...walkPose(selected), x: r.x, z: r.z, yaw });
     }
-    if (m === 2) travel({ mode: 2, x, z, y: 49, d: 0, yaw, pitch: 0.85 });
   }
   function move(x, z) {
     if (pose.mode === 1) {
@@ -329,7 +326,6 @@ function createStage(host) {
   function zoom(k) {
     if (pose.mode === 0) pose.d = clamp(pose.d * (1 + k * 0.17), 25, 780);
     if (pose.mode === 1) delta(0, k * 1.35);
-    if (pose.mode === 2) pose.y = clamp(pose.y - k * 7, 42, 190);
   }
   function control(i) {
     cancel();
@@ -400,7 +396,6 @@ function createStage(host) {
       if (pinch) {
         if (pose.mode === 0)
           pose.d = clamp((pose.d * pinch) / Math.max(len, 1), 23, 780);
-        else if (pose.mode === 2) pose.y = clamp(pose.y + pinch - len, 42, 190);
       }
       pinch = len;
       delta(-dx * 0.06, -dy * 0.06);

@@ -481,3 +481,11 @@ body[data-page="5"].reading header {
     transition: none;
   }
 }
+@media (max-width:800px){
+ .editionCover .mural[src*="cover-"]{height:58vw;top:52px;mask-image:linear-gradient(black 77%,transparent)}
+}
+@media (min-width:801px) and (max-width:980px), (min-width:981px) and (max-aspect-ratio: 3/2){
+  .editionCover .mural[src*="cover-"]{object-position:14% 44%}
+  .editionCover .mural[src*="cover-gifts"]{object-position:86% 44%}
+  .editionCover:has(.mural[src*="cover-"]) .coverFrame{background:#071b21b8}
+}

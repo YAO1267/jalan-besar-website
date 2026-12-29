@@ -119,14 +119,6 @@
 .shopPin:hover {
   background: var(--red);
 }
-.terrain #focusStop {
-  bottom: 20px;
-  left: 15px;
-  width: min(415px, 80%);
-  max-height: 45%;
-  overflow: auto;
-  padding: 8px 20px 14px;
-}
 #focusStop h2 {
   font-size: 32px;
   margin: 0;
@@ -142,7 +134,7 @@
 #focusStop .row button {
   padding: 0;
 }
-#focusStop:not([hidden]) ~ #help {
+#stopNote:not([hidden]) ~ #help {
   display: none;
 }
 .explore input[type="search"] {
@@ -186,13 +178,6 @@
     padding: 0 10px;
     font-size: 13px;
   }
-  .terrain #focusStop {
-    bottom: 16px;
-    left: 6px;
-    width: calc(100% - 62px);
-    padding: 0 12px 10px;
-    max-height: 42%;
-  }
   #focusStop h2 {
     font-size: 23px;
   }
@@ -232,10 +217,6 @@
   bottom: 34px;
 }
 @media (max-width: 800px) {
-  .explore:has(#focusStop:not([hidden])) .terrain {
-    height: 43svh;
-    min-height: 300px;
-  }
   #focusStop h2 {
     font-size: 27px;
     margin: 0;
@@ -254,4 +235,108 @@
 }
 .terrain .shopPin.hot {
   background: var(--red);
+}
+
+.stampCall {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--gold);
+  padding: 14px;
+  margin: 16px 0 4px;
+}
+.stampCall .seal {
+  width: 54px;
+  height: 54px;
+}
+.stampCall small {
+  margin-top: 5px;
+  font-size: 12px;
+}
+#stopNote {
+  position: absolute;
+  bottom: 26px;
+  left: 15px;
+  width: min(425px, calc(100% - 85px));
+  background: var(--paper);
+  padding: 4px 17px 8px;
+  z-index: 550;
+  box-shadow: 0 5px 24px #06262740;
+  border-radius: 4px;
+  max-height: calc(100% - 150px);
+  overflow: auto;
+}
+#stopNote .row button {
+  padding: 0 6px;
+}
+.noteStory,
+.noteLinks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.noteStory img {
+  width: 24%;
+  height: 82px;
+  object-fit: cover;
+}
+.noteStory p {
+  margin: 5px 0;
+  font-size: 14px;
+}
+.noteLinks {
+  justify-content: space-between;
+}
+.noteLinks a,
+#stopNote .quiet {
+  font-size: 14px;
+  padding: 0;
+}
+.mobileStamp {
+  display: none;
+}
+@media (max-width: 800px) {
+  #stopNote {
+    left: 8px;
+    bottom: 20px;
+    width: calc(100% - 64px);
+    padding: 0 10px 9px;
+    font-size: 14px;
+    max-height: calc(100% - 132px);
+  }
+  .noteStory {
+    display: none;
+  }
+  .noteLinks a,
+  #stopNote .quiet {
+    font-size: 13px;
+  }
+  .mobileStamp {
+    display: block;
+  }
+  .mobileStamp button {
+    width: 100%;
+  }
+  #focusStop .stampCall {
+    display: none;
+  }
+}
+
+.explore #stopNote:not([hidden]) ~ #map .resetMap {
+  top: 72px;
+  bottom: auto;
+  right: 12px;
+}
+@media (max-width: 800px) {
+  .explore #stopNote:not([hidden]) ~ #map .resetMap {
+    top: 60px;
+    right: 8px;
+    font-size: 0;
+    width: 44px;
+    padding: 0;
+  }
+  .explore #stopNote:not([hidden]) ~ #map .resetMap::before {
+    content: "↺";
+    font-size: 21px;
+  }
 }

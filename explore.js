@@ -106,6 +106,7 @@ function updateSearch(value) {
   document
     .querySelectorAll("[data-stop]")
     .forEach((el) => (el.hidden = !ids.includes(+el.dataset.stop)));
+  if (!ids.includes(selected) && !$("#focusStop").hidden) leaveStop();
   $("#emptyStops").hidden = ids.length > 0;
   if (flat) {
     map?.remove();
@@ -125,16 +126,32 @@ function resetTour() {
 }
 function chooseStop(i) {
   selected = i;
-  if (flat || !stage) return detail(i);
+  if (!flat && !stage) return detail(i);
   paused = false;
-  stage.visit(i);
+  stage?.visit(i);
   const j = sessions.findIndex((s) => s[0] === i),
     k = entries().findIndex((e) => e.id === i);
+  const done = state.stamps.includes(i);
+  const [pic, , , , , alt] = views[[0, 1, 2, 1, 0][i]];
   $("#focusStop").innerHTML =
-    `<div class="row"><small>${shops[i][1]} · ${shops[i][2]}</small>${btn(icon(8), "leaveStop()", "quiet", "Close details")}</div><h2>${shops[i][0]}</h2><p>${shops[i][3]}</p><div class="actions">${btn("Story & directions", "detail(" + i + ")")}${state.stamps.includes(i) ? btn("✓ In passport", "go(2)", "pill") : btn("Stamp challenge", "challenge(" + i + ")", "pill")}${j < 0 ? "" : btn("View workshop", "book(" + j + ")", "quiet")}${k < 0 ? "" : btn("View creation", "entryDetail(" + k + ")", "quiet")}</div>`;
+    `<div class="row"><small>Stop ${i + 1} · ${shops[i][2]}</small>${btn(icon(8), "leaveStop()", "quiet", "Close details")}</div>
+  <h2>${shops[i][0]}</h2>
+  <div class="stampCall">${art(i, "seal")}<div>${stampAction(i, "Start stamp challenge")}<small>${!ongoing ? participationNote : done ? "Stamp collected" : "Answer a question at this stop"}</small></div></div>
+  <div class="actions">${j < 0 ? "" : btn("View workshop", "book(" + j + ")", "quiet")}${k < 0 ? "" : btn("View creation", "entryDetail(" + k + ")", "quiet")}</div>`;
+  const note = $("#stopNote");
+  note.innerHTML = `<div class="row"><strong>${shops[i][0]}</strong>${btn(icon(8), "leaveStop()", "link", "Close stop")}</div>
+  <div class="noteStory"><img src="assets/${pic}.webp" alt="Neighbourhood view · ${alt}"><p>${shops[i][3]}</p></div>
+  <div class="noteLinks">${btn("Story & directions", "detail(" + i + ")", "quiet")}<a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${sites[i]}">Street View ↗</a></div>
+  <div class="mobileStamp">${stampAction(i, "Start stamp challenge")}</div>`;
+  note.hidden = false;
+  note.scrollTop = 0;
   $("#focusStop").hidden = false;
   $("aside").scrollTop = 0;
-  $("#focusStop button").focus({ preventScroll: true });
+  $(
+    innerWidth <= 800
+      ? "#stopNote .mobileStamp button"
+      : "#focusStop .stampCall button",
+  ).focus({ preventScroll: true });
   document
     .querySelectorAll("[data-stop]")
     .forEach((e) => e.classList.toggle("selected", +e.dataset.stop === i));
@@ -142,6 +159,7 @@ function chooseStop(i) {
   tourBar();
 }
 function leaveStop() {
+  $("#stopNote").hidden = true;
   $("#focusStop").hidden = true;
   $(".terrain canvas")?.focus({ preventScroll: true });
   document
@@ -198,11 +216,11 @@ function explore() {
  <p id="emptyStops" hidden>${ids.length ? "No matches. Try another street or trade." : btn("View passport", "go(2)")}</p>
  <p>${btn("Street photographs", "streetGallery()", "quiet")}</p>
  </aside>
- <section class="terrain">${
+ <section class="terrain"><section id="stopNote" aria-label="Shop story and directions" hidden></section>${
    flat
      ? '<div id="map" aria-label="Street map"></div>'
      : `<canvas tabindex="0" aria-label="Jalan Besar 3D. Arrows to move, Shift and arrows to turn."></canvas><div id="markers"></div>
- <div id="modes">${["Overview", "Walk", "Fly"].map((name, i) => btn(name, "stage?.mode(" + i + ")", "link")).join("")}</div>
+ <div id="modes">${["Overview", "Walk"].map((name, i) => btn(name, "stage?.mode(" + i + ")", "link")).join("")}</div>
  <div id="tools">${[
    ["↺", "Reset view"],
    ["+", "Zoom in"],

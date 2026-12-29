@@ -29,7 +29,6 @@ let state = {
     votes: [],
     entry: null,
     used: false,
-    joined: false,
   },
   tab = 0,
   phase = 0;
@@ -40,6 +39,9 @@ try {
   Object.assign(state, JSON.parse(current ?? legacy));
   if (legacy) localStorage.setItem(storageKey, legacy);
 } catch {}
+state.votes = state.votes
+  .filter((i) => Number.isInteger(i) && entries()[i])
+  .slice(-1);
 function save() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(state));
@@ -60,6 +62,11 @@ function modal(content) {
     dlg.querySelector("h2")?.textContent || "Street photographs",
   );
   dlg.scrollTop = 0;
+}
+function stampAction(i, label = "Stamp challenge") {
+  return state.stamps.includes(i) || !ongoing
+    ? btn(state.stamps.includes(i) ? "✓ In passport" : "View passport", "go(2)")
+    : btn(label, "challenge(" + i + ")");
 }
 function challenge(i) {
   let a = shops[i];
@@ -84,8 +91,8 @@ function scan(i) {
   modal(
     '<div class="eyebrow">Correct!</div><h2>Collect your stamp</h2>' +
       art(i, "seal") +
-      "<p>At the shop, scan the merchant’s QR code.</p>" +
-      btn("Simulate QR scan", "collect(" + i + ")"),
+      "<p>At the shop? Add this stop to your passport.</p>" +
+      btn("Add stamp to passport", "collect(" + i + ")"),
   );
 }
 function collect(i) {
@@ -99,7 +106,11 @@ function passport() {
   return (
     '<h1>Heritage passport</h1><div class="book"><div class="row"><h2>' +
     n +
-    ' of 5 collected</h2><small>Season 01 · A Journey Through Time</small></div><div class="progress"><div style="width:' +
+    " of 5 collected</h2><small>Season " +
+    season.id +
+    " · " +
+    season.title +
+    '</small></div><div class="progress"><div style="width:' +
     20 * n +
     '%"></div></div><div class="stamps">' +
     shops
@@ -112,18 +123,27 @@ function passport() {
       )
       .join("") +
     '</div><div class="row"><span>' +
-    (n < 3
-      ? 3 - n + " more to unlock your sticker pack"
-      : state.used
-        ? "Sticker pack redeemed"
-        : "Sticker pack unlocked!") +
+    (!ongoing
+      ? participationNote
+      : n < 3
+        ? 3 - n + " more to unlock your sticker pack"
+        : state.used
+          ? "Sticker pack redeemed"
+          : "Sticker pack unlocked!") +
     "</span>" +
-    (n < 3
-      ? btn("Find a stop", "resetTour();filter=2;route=[];go(0)")
-      : state.used
-        ? ""
-        : btn("Redeem", "redeem()")) +
-    "</div></div><p>Visit any three stops by 31 March. No purchase needed. You can also collect stamps on a paper card.</p>"
+    (!ongoing
+      ? btn("Seasons", "archive()")
+      : n < 3
+        ? btn("Find a stop", "resetTour();filter=2;route=[];go(0)")
+        : state.used
+          ? ""
+          : btn("Redeem", "redeem()")) +
+    "</div></div>" +
+    (!ongoing
+      ? ""
+      : "<p>Visit any three stops by " +
+        season.end +
+        ". No purchase needed. You can also collect stamps on a paper card.</p>")
   );
 }
 function redeem() {
@@ -134,7 +154,17 @@ function redeem() {
 }
 function workshops() {
   return (
-    '<h1>Workshops</h1><p>Make a piece of Jalan Besar.</p><div class="grid">' +
+    "<h1>Workshops</h1><p>" +
+    (!ongoing
+      ? participationNote + " Browse the workshop programme below."
+      : "Join a local maker for a hands-on session. Take your piece home or enter it in Heritage Showdown for a chance to exhibit it in the shop.") +
+    '</p><div class="workBrief"><div><strong>' +
+    season.title +
+    "</strong><br>" +
+    brief +
+    "</div>" +
+    btn("How Showdown works", "show(0)", "pill") +
+    '</div><div class="grid">' +
     sessions
       .map(
         ([i, name, desc, min], j) =>
@@ -150,7 +180,11 @@ function workshops() {
           desc +
           "</p>" +
           btn(
-            state.books[j] ? "View session" : "See sessions",
+            !ongoing
+              ? "Workshop details"
+              : state.books[j]
+                ? "View session"
+                : "See sessions",
             "book(" + j + ")",
           ) +
           "</div></article>",
@@ -161,6 +195,12 @@ function workshops() {
 }
 function book(j) {
   let [i, name, desc, min] = sessions[j];
+  if (!ongoing)
+    return modal(
+      craft(j) +
+        `<h2>${name}</h2><small>${shops[i][0]} · ${min} min</small><p>${desc}</p><p>${participationNote}</p>` +
+        btn("Explore the theme", "show(0)"),
+    );
   modal(
     craft(j) +
       "<h2>" +
@@ -172,6 +212,9 @@ function book(j) {
       " min</small><p>" +
       desc +
       "</p>" +
+      "<p>Want to exhibit your piece? Photograph it and enter Heritage Showdown by 20 " +
+      season.second +
+      ".</p>" +
       (state.books[j]
         ? "<h3>Session saved to My journey</h3><p>" +
           esc(state.books[j]) +
@@ -183,7 +226,15 @@ function book(j) {
             "state.books[" + j + "]=null;save();go(tab)",
             "quiet",
           )
-        : '<label>Available sessions · Singapore time<select id="slot"><option>23 Jan 2027 · 10 am</option><option>13 Feb 2027 · 2 pm</option></select></label>' +
+        : '<label>Available sessions · Singapore time<select id="slot"><option>6 ' +
+          season.second +
+          " " +
+          season.year +
+          " · 10 am</option><option>13 " +
+          season.second +
+          " " +
+          season.year +
+          " · 2 pm</option></select></label>" +
           btn("Save session", "reserve(" + j + ")")),
   );
 }
@@ -194,7 +245,11 @@ function reserve(j) {
   book(j);
 }
 function resetDemo() {
-  if (confirm("Clear this browser’s stamps, bookings, submission and votes?")) {
+  if (
+    confirm(
+      "Clear this season’s progress in this browser? This won’t affect Google Forms submissions.",
+    )
+  ) {
     localStorage.removeItem(storageKey);
     if (season.id === "01") localStorage.removeItem("besar1");
     location.reload();
