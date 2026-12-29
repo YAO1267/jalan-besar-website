@@ -119,7 +119,7 @@ function passport() {
         : "Sticker pack unlocked!") +
     "</span>" +
     (n < 3
-      ? btn("Find a stop", "filter=2;route=[];go(0)")
+      ? btn("Find a stop", "resetTour();filter=2;route=[];go(0)")
       : state.used
         ? ""
         : btn("Redeem", "redeem()")) +
@@ -128,13 +128,13 @@ function passport() {
 }
 function redeem() {
   modal(
-    "<h2>Heritage sticker pack</h2><p>Show your passport at a participating stop. This is a sample reward.</p>" +
+    "<h2>Heritage sticker pack</h2><p>Mark your sticker pack as collected in this passport.</p>" +
       btn("Confirm collection", "state.used=true;save();go(2)"),
   );
 }
 function workshops() {
   return (
-    '<h1>Workshops</h1><p>Make a piece of Jalan Besar. Proposed sessions with AI concept images.</p><div class="grid">' +
+    '<h1>Workshops</h1><p>Make a piece of Jalan Besar.</p><div class="grid">' +
     sessions
       .map(
         ([i, name, desc, min], j) =>
@@ -150,7 +150,7 @@ function workshops() {
           desc +
           "</p>" +
           btn(
-            state.books[j] ? "View booking" : "See sessions",
+            state.books[j] ? "View session" : "See sessions",
             "book(" + j + ")",
           ) +
           "</div></article>",
@@ -173,18 +173,18 @@ function book(j) {
       desc +
       "</p>" +
       (state.books[j]
-        ? "<h3>Demo booking confirmed</h3><p>" +
+        ? "<h3>Session saved to My journey</h3><p>" +
           esc(state.books[j]) +
           "</p>" +
           btn("Enter Showdown", "show(1)") +
           " " +
           btn(
-            "Cancel booking",
+            "Remove session",
             "state.books[" + j + "]=null;save();go(tab)",
             "quiet",
           )
-        : '<label>Available demo sessions · Singapore time<select id="slot"><option>23 Jan 2027 · 10 am</option><option>13 Feb 2027 · 2 pm</option></select></label>' +
-          btn("Book demo session", "reserve(" + j + ")")),
+        : '<label>Available sessions · Singapore time<select id="slot"><option>23 Jan 2027 · 10 am</option><option>13 Feb 2027 · 2 pm</option></select></label>' +
+          btn("Save session", "reserve(" + j + ")")),
   );
 }
 function reserve(j) {

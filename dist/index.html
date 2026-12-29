@@ -1462,7 +1462,263 @@ body[data-page="5"].reading header {
   .reading .directory {
     transition: none;
   }
-}</style><body><header></header><main></main><dialog></dialog><div role="status"></div><script>const shops = [
+}.terrain {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #d2e1d9;
+}
+.terrain canvas,
+.terrain #map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.terrain canvas:focus-visible {
+  outline-offset: -4px;
+}
+.terrain [hidden],
+.explore [hidden] {
+  display: none !important;
+}
+.terrain :is(#modes, #tools, #tour, .mapSwitch, #help, #osm, #focusStop) {
+  position: absolute;
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow: 0 2px 9px #06262723;
+  z-index: 450;
+}
+#modes,
+#tour {
+  top: 15px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+}
+.terrain button {
+  font-size: 14px;
+  padding: 0 14px;
+}
+#modes [aria-pressed="true"],
+.terrain #tour {
+  background: var(--ink);
+  color: var(--paper);
+}
+.mapSwitch {
+  top: 15px;
+  right: 15px;
+}
+.terrain #tools {
+  right: 15px;
+  top: 75px;
+  display: grid;
+}
+#tools button {
+  font-size: 22px;
+  width: 44px;
+}
+#tools button:hover,
+.explore .lit,
+.explore .selected {
+  background: #e9ec9066;
+}
+.terrain #tour {
+  top: 68px;
+}
+#tour button:first-child,
+#tour button:nth-child(3) {
+  font-size: 25px;
+}
+#help {
+  bottom: 25px;
+  left: 15px;
+  padding: 7px 10px;
+  font-size: 13px;
+  pointer-events: none;
+}
+#osm {
+  bottom: 0;
+  right: 0;
+  padding: 2px 7px;
+}
+#osm,
+#osm a {
+  font-size: 11px;
+}
+.terrain .shopPin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--ink);
+  color: white;
+  line-height: 1.14;
+  max-width: 225px;
+  width: max-content;
+  padding: 6px 10px 6px 6px;
+  box-shadow: 0 3px 10px #0004;
+}
+.shopPin b {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  flex: none;
+}
+.shopPin small {
+  font-size: 11px;
+}
+.shopPin.compact span {
+  display: none;
+}
+.terrain .compact {
+  padding: 6px;
+  border-radius: 50%;
+}
+.shopPin.hot,
+.shopPin:hover {
+  background: var(--red);
+}
+.terrain #focusStop {
+  bottom: 20px;
+  left: 15px;
+  width: min(415px, 80%);
+  max-height: 45%;
+  overflow: auto;
+  padding: 8px 20px 14px;
+}
+#focusStop h2 {
+  font-size: 32px;
+  margin: 0;
+}
+#focusStop p {
+  font-size: 15px;
+  margin: 10px 0;
+}
+#focusStop .actions {
+  margin: 0;
+  gap: 8px;
+}
+#focusStop .row button {
+  padding: 0;
+}
+#focusStop:not([hidden]) ~ #help {
+  display: none;
+}
+.explore input[type="search"] {
+  margin-top: 10px;
+  padding: 10px 12px;
+}
+.explore aside .place {
+  padding: 12px 0;
+}
+.explore aside p {
+  margin: 9px 0;
+}
+.explore [data-stop] > a {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .explore .terrain {
+    order: -1;
+    height: 52svh;
+    min-height: 370px;
+  }
+  .terrain #modes,
+  .terrain #tour {
+    top: 9px;
+    left: 8px;
+  }
+  .terrain #tour {
+    top: 58px;
+  }
+  .terrain #tools {
+    right: 8px;
+    top: 58px;
+  }
+  .terrain .mapSwitch {
+    right: 8px;
+    top: 9px;
+  }
+  .terrain button {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .terrain #focusStop {
+    bottom: 16px;
+    left: 6px;
+    width: calc(100% - 62px);
+    padding: 0 12px 10px;
+    max-height: 42%;
+  }
+  #focusStop h2 {
+    font-size: 23px;
+  }
+  #focusStop p {
+    font-size: 14px;
+  }
+  #help {
+    font-size: 11px;
+    left: 7px;
+    bottom: 21px;
+  }
+  #tools button {
+    height: 40px;
+    min-height: 40px;
+    width: 41px;
+  }
+}
+@media (max-width: 370px) {
+  .terrain button {
+    padding: 0 7px;
+  }
+}
+
+#focusStop {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+#focusStop .row button {
+  min-width: 40px;
+}
+#focusStop .actions button {
+  font-size: 14px;
+}
+.explore #map .resetMap {
+  top: auto;
+  bottom: 34px;
+}
+@media (max-width: 800px) {
+  .explore:has(#focusStop:not([hidden])) .terrain {
+    height: 43svh;
+    min-height: 300px;
+  }
+  #focusStop h2 {
+    font-size: 27px;
+    margin: 0;
+  }
+  #focusStop .actions {
+    gap: 5px;
+  }
+  #focusStop .actions button {
+    padding: 9px;
+    font-size: 13px;
+  }
+}
+.explore .fit {
+  margin-left: 10px;
+  min-height: 24px;
+}
+.terrain .shopPin.hot {
+  background: var(--red);
+}</style><body><script src="assets/plots.js"></script><header></header><main></main><dialog></dialog><div role="status"></div><script>const shops = [
   [
     "Chye Seng Huat Hardware",
     "150 Tyrwhitt Road",
@@ -1602,17 +1858,6 @@ function place(i) {
     "place",
   );
 }
-function explore() {
-  return `<div class="explore"><aside><div class="row"><h1>${filter === 3 ? "Your trail" : "Explore"}</h1>${btn("Plan a trail", "plan()")}</div>
- <p>Jalan Besar · ${state.stamps.length} of 5 stamps</p><div class="actions">${filter === 3 ? btn("Clear", "route=[];filter=0;go(0)", "pill") : ["All stops", "Workshops", "Unvisited"].map((a, i) => btn(a, "filter=" + i + ";go(0)", filter === i ? "primary" : "pill")).join("")}</div>
- ${
-   stops()
-     .map((i, j) => place(i) + (filter === 3 ? walk(i, route[j - 1]) : ""))
-     .join("") || btn("View passport", "go(2)")
- }
- <p>${btn("Street photographs", "streetGallery()", "quiet")}</p><small>Proposed stops · Building locations only. Check entrances and opening hours before travelling.</small></aside>
- <section id="map" aria-label="Jalan Besar street map"></section></div>`;
-}
 function streetGallery() {
   modal(
     `<img id="street" alt=""><p id="caption" aria-live="polite"></p>${photoButtons()}`,
@@ -1633,7 +1878,7 @@ function mapEvents() {
     zoomAnimation: false,
     fadeAnimation: false,
   });
-  const ids = stops();
+  const ids = queryStores();
   function reset() {
     map.fitBounds(
       (ids.length ? ids : all).map((i) => sites[i]),
@@ -1641,6 +1886,11 @@ function mapEvents() {
     );
   }
   reset();
+  if (filter === 3 && ids.length > 1)
+    L.polyline(
+      ids.map((i) => sites[i]),
+      { color: "#a7352b", dashArray: "6 8", interactive: false },
+    ).addTo(map);
   map.attributionControl
     .setPrefix(false)
     .addAttribution(
@@ -1758,6 +2008,7 @@ function makeTrail() {
       .sort((a, b) => dist(a) - dist(b))[0];
     route.push(i);
   }
+  resetTour();
   filter = 3;
   go(0);
 }
@@ -1968,7 +2219,7 @@ function passport() {
         : "Sticker pack unlocked!") +
     "</span>" +
     (n < 3
-      ? btn("Find a stop", "filter=2;route=[];go(0)")
+      ? btn("Find a stop", "resetTour();filter=2;route=[];go(0)")
       : state.used
         ? ""
         : btn("Redeem", "redeem()")) +
@@ -1977,13 +2228,13 @@ function passport() {
 }
 function redeem() {
   modal(
-    "<h2>Heritage sticker pack</h2><p>Show your passport at a participating stop. This is a sample reward.</p>" +
+    "<h2>Heritage sticker pack</h2><p>Mark your sticker pack as collected in this passport.</p>" +
       btn("Confirm collection", "state.used=true;save();go(2)"),
   );
 }
 function workshops() {
   return (
-    '<h1>Workshops</h1><p>Make a piece of Jalan Besar. Proposed sessions with AI concept images.</p><div class="grid">' +
+    '<h1>Workshops</h1><p>Make a piece of Jalan Besar.</p><div class="grid">' +
     sessions
       .map(
         ([i, name, desc, min], j) =>
@@ -1999,7 +2250,7 @@ function workshops() {
           desc +
           "</p>" +
           btn(
-            state.books[j] ? "View booking" : "See sessions",
+            state.books[j] ? "View session" : "See sessions",
             "book(" + j + ")",
           ) +
           "</div></article>",
@@ -2022,18 +2273,18 @@ function book(j) {
       desc +
       "</p>" +
       (state.books[j]
-        ? "<h3>Demo booking confirmed</h3><p>" +
+        ? "<h3>Session saved to My journey</h3><p>" +
           esc(state.books[j]) +
           "</p>" +
           btn("Enter Showdown", "show(1)") +
           " " +
           btn(
-            "Cancel booking",
+            "Remove session",
             "state.books[" + j + "]=null;save();go(tab)",
             "quiet",
           )
-        : '<label>Available demo sessions · Singapore time<select id="slot"><option>23 Jan 2027 · 10 am</option><option>13 Feb 2027 · 2 pm</option></select></label>' +
-          btn("Book demo session", "reserve(" + j + ")")),
+        : '<label>Available sessions · Singapore time<select id="slot"><option>23 Jan 2027 · 10 am</option><option>13 Feb 2027 · 2 pm</option></select></label>' +
+          btn("Save session", "reserve(" + j + ")")),
   );
 }
 function reserve(j) {
@@ -2066,7 +2317,7 @@ function join() {
   save();
   go(3);
   modal(
-    '<div class="eyebrow">Heritage Showdown · Entry pass</div><h2>You’re registered</h2><p>Show this pass to the maker before you start. Demo registration only.</p>' +
+    '<div class="eyebrow">Heritage Showdown · Entry pass</div><h2>Your entry pass</h2><p>Your pass is saved in this browser.</p>' +
       btn("Browse workshops", "go(1)"),
   );
 }
@@ -2090,7 +2341,7 @@ function entryDetail(i) {
   modal(
     photo(e) +
       '<div class="eyebrow">Heritage Showdown · ' +
-      (e.img ? "Your submission" : "Sample entry · AI concept") +
+      (e.img ? "Your submission" : "Season 01 creation") +
       "</div><h2>" +
       esc(e.title) +
       "</h2><h3>" +
@@ -2166,7 +2417,7 @@ function showdown() {
       btn(label, "show(" + i + ")", phase === i ? "primary" : "pill"),
     )
     .join("");
-  const head = `<div class="banner"><h1>Heritage Showdown</h1><p>${status}　 /　 Demo preview of all stages</p></div><div class="actions tabs">${tabs}</div>`;
+  const head = `<div class="banner"><h1>Heritage Showdown</h1><p>${status}</p></div><div class="actions tabs">${tabs}</div>`;
   if (!phase) {
     const target = stage < 3 ? 1 : stage < 5 ? 2 : 3;
     return (
@@ -2192,11 +2443,11 @@ function showdown() {
   if (phase === 3)
     return (
       head +
-      `<div class="split">${photo(samples[1])}<div><p>Sample winner · People’s choice</p><h2>${samples[1].title}</h2><p>Kai × ${shops[2][0]}</p><p>Results on 31 March 2027. This preview is independent of demo votes.</p>${btn("Read the story", "entryDetail(1)")}<p>${btn("Back to gallery", "show(2)", "quiet")}</p><small>Season 01 has no previous winners.</small></div></div>`
+      `<div class="split">${photo(samples[1])}<div><p>People’s choice preview</p><h2>${samples[1].title}</h2><p>Kai × ${shops[2][0]}</p><p>Results on 31 March 2027. This preview is independent of your votes.</p>${btn("Read the story", "entryDetail(1)")}<p>${btn("Back to gallery", "show(2)", "quiet")}</p><small>Season 01 has no previous winners.</small></div></div>`
     );
   return (
     head +
-    `<p role="status">${3 - state.votes.length} votes left · One per creation. Sample entries use AI concept images.</p><div class="gallery">${entries()
+    `<p role="status">${3 - state.votes.length} votes left · One per creation.</p><div class="gallery">${entries()
       .map(
         (e, i) =>
           `<article>${photo(e)}<h2>${esc(e.title)}</h2><small>${esc(e.name)} × ${shops[e.id][0]}</small><p>${esc(e.story)}</p><div class="actions">${btn(state.votes.includes(i) ? "✓ Voted" : "Vote", "vote(" + i + ")", state.votes.includes(i) ? "primary" : "pill")}${btn("View", "entryDetail(" + i + ")", "quiet")}</div></article>`,
@@ -2205,9 +2456,1494 @@ function showdown() {
   );
 }
 
+const frontages = {
+  "150 Tyrwhitt Road": [439272342, 3, 4, "coffee", 11.5],
+  "298 Jalan Besar": [439272371, 2, 1, "fashion", 16],
+  "320 Jalan Besar": [769637283, 2, 3, "music", 9.4],
+  "67 Maude Road": [736430156, 0, 1, "food", 12.5],
+  "327 Jalan Besar": [439272332, 3, 4, "tools", 11.5],
+};
+function nearestLane(lanes, x, z, name) {
+  let best = { dist: Infinity };
+  for (const l of lanes) {
+    if (name && l.name !== name) continue;
+    const t = Math.max(
+      -l.length / 2,
+      Math.min(l.length / 2, (x - l.x) * l.c - (z - l.z) * l.s),
+    );
+    const X = l.x + t * l.c,
+      Z = l.z - t * l.s,
+      dist = Math.hypot(X - x, Z - z);
+    if (dist < best.dist) best = { x: X, z: Z, dist, l };
+  }
+  return best;
+}
+function geography() {
+  const project = ([lat, lon]) => [
+    (lon - 103.859) * 111166,
+    (1.31 - lat) * 111195,
+  ];
+  const lanes = [];
+  for (const [name, type, path] of roads) {
+    if (
+      ![
+        "primary",
+        "secondary",
+        "tertiary",
+        "residential",
+        "unclassified",
+        "living_street",
+      ].includes(type)
+    )
+      continue;
+    for (let i = 1; i < path.length; i++) {
+      const [u, v] = project(path[i - 1]),
+        [r, t] = project(path[i]),
+        x = (u + r) / 2,
+        z = (v + t) / 2;
+      if (Math.abs(x) > 330 || Math.abs(z) > 405) continue;
+      const angle = Math.atan2(v - t, r - u),
+        length = Math.hypot(u - r, v - t);
+      if (length > 0.1)
+        lanes.push({
+          name,
+          x,
+          z,
+          length,
+          angle,
+          c: Math.cos(angle),
+          s: Math.sin(angle),
+          width: name === "Jalan Besar" ? 15 : type === "primary" ? 13 : 8.6,
+        });
+    }
+  }
+  const stores = shops.map((shop, i) => {
+    const [id, b, e, kind, h] = frontages[shop[1]],
+      g = plots.find((r) => r[0] === id)[2];
+    const [u, v] = g[b],
+      [r, t] = g[e],
+      x = (u + r) / 2,
+      z = (v + t) / 2,
+      street = shop[1].replace(/^\d+ /, "");
+    const road = nearestLane(lanes, x, z, street);
+    let a = Math.atan2(v - t, r - u);
+    if ((road.x - x) * Math.sin(a) + (road.z - z) * Math.cos(a) < 0)
+      a += Math.PI;
+    return {
+      i,
+      id,
+      kind,
+      x,
+      z,
+      a,
+      street,
+      h,
+      w: Math.hypot(r - u, t - v),
+      road,
+    };
+  });
+  return { stores, lanes };
+}
+let fresh = false,
+  stage,
+  flat = false,
+  searchText = "",
+  selected = 0,
+  keepCamera = null,
+  touring = false,
+  paused = false;
+function queryStores() {
+  const q = searchText.toLowerCase().trim();
+  return stops().filter((i) =>
+    shops[i].slice(0, 3).join(" ").toLowerCase().includes(q),
+  );
+}
+function updateSearch(value) {
+  searchText = value;
+  const ids = queryStores();
+  document
+    .querySelectorAll("[data-stop]")
+    .forEach((el) => (el.hidden = !ids.includes(+el.dataset.stop)));
+  $("#emptyStops").hidden = ids.length > 0;
+  if (flat) {
+    map?.remove();
+    mapEvents();
+  } else stage?.draw();
+}
+function viewMap(toggle) {
+  flat = toggle;
+  go(0);
+}
+function resetTour() {
+  fresh = true;
+  touring = false;
+  paused = false;
+  keepCamera = null;
+  searchText = "";
+}
+function chooseStop(i) {
+  selected = i;
+  if (flat || !stage) return detail(i);
+  paused = false;
+  stage.visit(i);
+  const j = sessions.findIndex((s) => s[0] === i),
+    k = entries().findIndex((e) => e.id === i);
+  $("#focusStop").innerHTML =
+    `<div class="row"><small>${shops[i][1]} · ${shops[i][2]}</small>${btn(icon(8), "leaveStop()", "quiet", "Close details")}</div><h2>${shops[i][0]}</h2><p>${shops[i][3]}</p><div class="actions">${btn("Story & directions", "detail(" + i + ")")}${state.stamps.includes(i) ? btn("✓ In passport", "go(2)", "pill") : btn("Stamp challenge", "challenge(" + i + ")", "pill")}${j < 0 ? "" : btn("View workshop", "book(" + j + ")", "quiet")}${k < 0 ? "" : btn("View creation", "entryDetail(" + k + ")", "quiet")}</div>`;
+  $("#focusStop").hidden = false;
+  $("aside").scrollTop = 0;
+  $("#focusStop button").focus({ preventScroll: true });
+  document
+    .querySelectorAll("[data-stop]")
+    .forEach((e) => e.classList.toggle("selected", +e.dataset.stop === i));
+  if (innerWidth <= 800) window.scrollTo(0, 0);
+  tourBar();
+}
+function leaveStop() {
+  $("#focusStop").hidden = true;
+  $(".terrain canvas")?.focus({ preventScroll: true });
+  document
+    .querySelectorAll("[data-stop]")
+    .forEach((e) => e.classList.remove("selected"));
+  if (touring) endTour();
+}
+function tourBar() {
+  const bar = $("#tour");
+  if (!bar) return;
+  bar.hidden = !touring;
+  if (!touring) return;
+  const j = route.indexOf(selected);
+  bar.innerHTML =
+    btn("‹", "tourStep(-1)", "link", "Previous stop") +
+    `<span>${j + 1} / ${route.length}</span>` +
+    btn("›", "tourStep(1)", "link", "Next stop") +
+    btn(paused ? "Resume" : "Pause", "togglePause()", "link") +
+    btn("Exit", "endTour()", "link");
+  bar.firstElementChild.disabled = j === 0;
+  bar.children[2].disabled = j === route.length - 1;
+}
+function togglePause() {
+  paused = !paused;
+  if (paused) stage.cancel();
+  else stage.visit(selected);
+  tourBar();
+}
+function tourStep(n) {
+  paused = false;
+  chooseStop(route[route.indexOf(selected) + n]);
+}
+function beginTour() {
+  if (!stage) return;
+  updateSearch("");
+  $("aside input").value = "";
+  touring = true;
+  paused = false;
+  chooseStop(route[0]);
+}
+function endTour() {
+  touring = false;
+  paused = false;
+  tourBar();
+  stage?.cancel();
+}
+function explore() {
+  const ids = stops();
+  return `<div class="explore"><aside><div id="focusStop" hidden></div><div class="row"><h1>${filter === 3 ? "Your trail" : "Explore"}</h1>${btn("Plan a trail", "plan()")}</div>
+ <p>Jalan Besar · ${state.stamps.length} of ${shops.length} stamps ${flat ? "" : btn("Fit stops", "stage?.fit()", "quiet fit")}</p>
+ <input type="search" aria-label="Search stops" placeholder="Find a shop, street or trade" oninput="updateSearch(this.value)" value="${esc(searchText)}">
+ <div class="actions">${filter === 3 ? btn("Clear", "resetTour();route=[];filter=0;go(0)", "pill") + (flat ? "" : btn("Start guided tour", "beginTour()")) : ["All stops", "Workshops", "Unvisited"].map((a, i) => btn(a, "resetTour();filter=" + i + ";go(0)", filter === i ? "primary" : "pill")).join("")}</div>
+ ${ids.map((i, j) => `<div data-stop="${i}" onmouseenter="stage?.highlight(${i})" onmouseleave="stage?.highlight(-1)">${place(i).replace("detail(", "chooseStop(")}${filter === 3 ? walk(i, route[j - 1]) : ""}</div>`).join("")}
+ <p id="emptyStops" hidden>${ids.length ? "No matches. Try another street or trade." : btn("View passport", "go(2)")}</p>
+ <p>${btn("Street photographs", "streetGallery()", "quiet")}</p>
+ </aside>
+ <section class="terrain">${
+   flat
+     ? '<div id="map" aria-label="Street map"></div>'
+     : `<canvas tabindex="0" aria-label="Jalan Besar 3D. Arrows to move, Shift and arrows to turn."></canvas><div id="markers"></div>
+ <div id="modes">${["Overview", "Walk", "Fly"].map((name, i) => btn(name, "stage?.mode(" + i + ")", "link")).join("")}</div>
+ <div id="tools">${[
+   ["↺", "Reset view"],
+   ["+", "Zoom in"],
+   ["−", "Zoom out"],
+   ["↷", "Rotate"],
+   ["↕", "Tilt"],
+ ]
+   .map(([k, l], i) => btn(k, "stage?.control(" + i + ")", "link", l))
+   .join("")}</div>
+ <div id="tour" hidden></div>
+ <div id="help">Preparing the street…</div><small id="osm"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · OneMap</small>`
+ }
+ ${btn(flat ? "3D view" : "2D map", "viewMap(" + !flat + ")", "mapSwitch")}</section></div>`;
+}
+async function mountExplore() {
+  const host = $(".terrain");
+  if (flat) {
+    touring = false;
+    updateSearch(searchText);
+    return;
+  }
+  try {
+    if (!window.THREE)
+      await new Promise((resolve, reject) => {
+        const js = document.createElement("script");
+        js.onload = resolve;
+        js.onerror = reject;
+        js.src = "assets/three.min.js";
+        document.head.append(js);
+      });
+    if (!host.isConnected) return;
+    if (fresh) {
+      keepCamera = null;
+      fresh = false;
+      selected = stops()[0] ?? 0;
+    }
+    stage = createStage(host);
+    updateSearch(searchText);
+    if (touring && route.includes(selected)) chooseStop(selected);
+  } catch (err) {
+    console.warn("3D unavailable", err);
+    if (host.isConnected) viewMap(true);
+  }
+}
+
+// Coordinates in metres, +X along Tyrwhitt towards the northeast, +Z northwest.
+function buildStreet(scene, stores, lanes) {
+  const T = THREE,
+    groups = new Map(),
+    tmp = new T.Object3D(),
+    cube = new T.BoxGeometry(),
+    leaf = new T.SphereGeometry(1, 10, 8),
+    post = new T.CylinderGeometry(0.5, 0.5, 1, 12);
+  let seed = 150;
+  function rand() {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  }
+  function surface(w, h, paint, repeat = 1) {
+    const el = document.createElement("canvas");
+    el.width = w;
+    el.height = h;
+    paint(el.getContext("2d"), w, h);
+    const tex = new T.CanvasTexture(el);
+    tex.colorSpace = T.SRGBColorSpace;
+    tex.anisotropy = 4;
+    tex.wrapS = tex.wrapT = T.RepeatWrapping;
+    tex.repeat.set(repeat, repeat);
+    return tex;
+  }
+  function weather(amount, lines) {
+    return surface(512, 512, (c, w, h) => {
+      c.fillStyle = "#fcfaf5";
+      c.fillRect(0, 0, w, h);
+      for (let i = 0; i < 43000; i++) {
+        c.fillStyle = "rgba(66,48,37," + rand() * amount + ")";
+        c.fillRect(rand() * 512, rand() * 512, 1 + rand() * 3, 1 + rand() * 3);
+      }
+      if (lines)
+        for (let i = 0; i < 180; i++) {
+          c.fillStyle = "#6f46290a";
+          c.fillRect(rand() * 512, 0, rand() * 8, rand() * 150);
+        }
+    });
+  }
+  const plaster = weather(0.058, true),
+    asphalt = weather(0.19);
+  asphalt.repeat.set(2, 1);
+  const roof = surface(
+    512,
+    512,
+    (c) => {
+      for (let x = 0; x < 512; x += 16)
+        for (let y = 0; y < 512; y += 32) {
+          let grad = c.createLinearGradient(x, 0, x + 16, 0);
+          grad.addColorStop(0, "#754632");
+          grad.addColorStop(0.45, "#f6b183");
+          grad.addColorStop(1, "#ab5639");
+          c.fillStyle = grad;
+          c.fillRect(x, y, 16, 32);
+          c.fillStyle = "rgba(77,27,11," + rand() * 0.3 + ")";
+          c.fillRect(x, y, 16, 32);
+          c.fillStyle = "#773b27";
+          c.fillRect(x, y, 16, 2);
+        }
+    },
+    2,
+  );
+  const tiles = surface(
+    512,
+    512,
+    (c) => {
+      for (let i = 0; i < 16; i++)
+        for (let j = 0; j < 16; j++) {
+          c.fillStyle = (i + j) % 2 ? "#d6c8aa" : "#eee0c2";
+          c.fillRect(i * 32, j * 32, 31, 31);
+          c.save();
+          c.translate(i * 32 + 16, j * 32 + 16);
+          c.rotate(Math.PI / 4);
+          c.fillStyle = "#49716a";
+          c.fillRect(-7, -7, 14, 14);
+          c.restore();
+        }
+    },
+    2,
+  );
+  let transform = new T.Matrix4();
+  let ox = 0,
+    oz = 0,
+    s = 1;
+  function part(geo, x, y, z, w, h, d, color, tex, rx = 0, ry = 0, rz = 0) {
+    const key = geo.id + ":" + (tex?.uuid || "plain");
+    if (!groups.has(key)) groups.set(key, { geo, tex, parts: [] });
+    tmp.position.set(ox + s * x, y, oz + s * z);
+    tmp.rotation.set(rx, ry + (s < 0 ? Math.PI : 0), rz, "YXZ");
+    tmp.scale.set(w, h, d);
+    tmp.updateMatrix();
+    groups
+      .get(key)
+      .parts.push([
+        tmp.matrix.clone().premultiply(transform),
+        new T.Color(color),
+      ]);
+  }
+  const box = (...a) => part(cube, ...a),
+    rod = (x, y, z, r, h, col) => part(post, x, y, z, r, h, r, col);
+  const ivory = "#fff1cb",
+    chalk = "#fff6dc",
+    dark = "#152e2b",
+    jade = "#2f6559",
+    rust = "#a93821",
+    brass = "#ca9348",
+    glass = "#223937",
+    black = "#25302e";
+  function sign(x, y, z, w, h, words, fg, bg, font = "bold", rotation = 0) {
+    const tex = surface(
+      1024,
+      Math.max(64, Math.round((1024 * h) / w)),
+      (c, W, H) => {
+        c.fillStyle = bg;
+        c.fillRect(0, 0, W, H);
+        c.font = font + " " + H * 0.71 + 'px "Microsoft YaHei",Arial';
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillStyle = fg;
+        c.fillText(words, W / 2, H * 0.53, W * 0.94);
+      },
+    );
+    const face = new T.Mesh(
+      new T.PlaneGeometry(w, h),
+      new T.MeshBasicMaterial({ map: tex }),
+    );
+    face.position.set(ox + s * x, y, oz + s * z);
+    face.rotation.y = rotation + (s < 0 ? Math.PI : 0);
+    face.applyMatrix4(transform);
+    scene.add(face);
+  }
+  function windowBay(x, y, z, w, h, col, style) {
+    box(x, y, z, w + 0.27, h + 0.22, 0.15, ivory, plaster);
+    box(x, y, z + 0.09, w, h, 0.12, glass);
+    box(x, y - h / 2 - 0.11, z + 0.1, w + 0.42, 0.16, 0.42, col);
+    for (let k of [-1, 1]) {
+      box(x + k * w * 0.47, y, z + 0.18, 0.07, h, 0.08, col);
+      box(x + k * w * 0.24, y, z + 0.16, 0.036, h, 0.05, "#a8b6a1");
+      if (style === 0 || style === 2) {
+        let theta = style === 2 ? k * 1.12 : 0,
+          xx = x + k * (style === 2 ? w * 0.61 : w * 0.255),
+          zz = z + (style === 2 ? 0.51 : 0.2);
+        box(xx, y, zz, w * 0.46, h, 0.09, col, null, 0, theta);
+        for (let q = 0; q < 12; q++)
+          box(
+            xx,
+            y - h * 0.43 + q * h * 0.078,
+            zz + 0.047,
+            w * 0.42,
+            0.063,
+            0.07,
+            "#164c40",
+            null,
+            0,
+            theta,
+          );
+      }
+    }
+    box(x, y, z + 0.19, 0.065, h, 0.09, col);
+    box(x, y + h * 0.22, z + 0.16, w, 0.05, 0.06, col);
+  }
+  function ac(x, y, z) {
+    box(x, y, z, 1.12, 0.78, 0.57, "#ccc9b6", plaster);
+    box(x - 0.16, y, z + 0.29, 0.63, 0.64, 0.04, "#3b4643");
+    for (let j = -4; j <= 4; j++)
+      box(x - 0.16, y + j * 0.07, z + 0.32, 0.66, 0.025, 0.03, "#aea998");
+  }
+  function arcade(w, n, col) {
+    box(0, 0.15, -0.6, w, 0.23, 2.1, "#ffffff", tiles);
+    for (let i = 0; i <= n; i++) {
+      const x = (w - 0.4) * (i / n - 0.5);
+      box(x, 2, -0.14, 0.38, 4, 0.5, col, plaster);
+      box(x, 0.56, -0.14, 0.49, 0.78, 0.59, "#817e69");
+      box(x, 3.7, -0.14, 0.61, 0.33, 0.69, ivory);
+    }
+    box(0, 4, -0.44, w, 0.35, 1.18, col, plaster);
+  }
+  function shop(x, z, w, d, col, trim, levels, style, reverse = false) {
+    ox = x;
+    oz = z;
+    s = reverse ? -1 : 1;
+    const h = 4 + levels * 3.2,
+      n = Math.round(w / 3.2);
+    box(0, h / 2, -d / 2 - 0.8, w, h, d - 1.6, col, plaster);
+    box(0, h / 2 + 2, -0.82, w, h - 4, 1.65, col, plaster);
+    arcade(w, n, col);
+    box(0, 1.85, -1.55, w - 0.54, 3.15, 0.14, glass);
+    for (let i = 0; i <= n * 3; i++)
+      box((w - 0.6) * (i / (n * 3) - 0.5), 1.81, -1.42, 0.07, 3.15, 0.08, trim);
+    box(0, 3.24, -1.34, w - 0.48, 0.66, 0.24, trim);
+    for (let i = 0; i < n; i++) {
+      let xx = w * ((i + 0.5) / n - 0.5);
+      for (let j = 0; j < levels; j++)
+        windowBay(
+          xx,
+          5.64 + j * 3.2,
+          0.02,
+          Math.min((w / n) * 0.64, 2.35),
+          1.94,
+          trim,
+          (style + j) % 3,
+        );
+      if (style !== 1)
+        for (let a = -3; a <= 3; a++)
+          box(
+            xx + (a * w) / n / 7,
+            3.38,
+            0.47,
+            w / n / 7 + 0.01,
+            0.12,
+            1.21,
+            a % 2 ? ivory : trim,
+            null,
+            0.34,
+          );
+      if (style === 0) {
+        rod(xx, 3.1, 0.2, 0.44, 0.57, rust);
+        rod(xx, 2.78, 0.2, 0.14, 0.13, brass);
+      }
+    }
+    for (let j = 0; j < levels; j++)
+      box(0, 4.28 + j * 3.2, 0.11, w, 0.1, 0.26, trim);
+    box(0, h, -0.01, w, 0.33, 0.51, ivory);
+    if (style !== 1) {
+      for (let side of [-1, 1])
+        box(
+          0,
+          h + 1,
+          -d / 2 + (side * d) / 4,
+          w + 0.03,
+          0.23,
+          d * 0.53,
+          "#f3c6ac",
+          roof,
+          side * Math.atan(4 / d),
+        );
+      box(0, h + 2, -d / 2, w, 0.28, 0.35, "#ac5a37");
+      for (let k of [-1, 1])
+        box(k * (w / 2 - 0.1), h + 0.46, -d / 2, 0.23, 1, d, col, plaster);
+    } else {
+      box(0, h + 0.4, -0.22, w, 0.79, 0.37, col, plaster);
+      box(0, h + 0.85, -0.22, w, 0.14, 0.52, trim);
+      for (let k = 0; k < 3; k++) ac(k * 1.4 - 1, h + 0.5, -3);
+    }
+    ox = oz = 0;
+    s = 1;
+  }
+  // No. 150: deep ground-floor recess, folding metal gates, casements and return wall.
+  function hardware() {
+    const sand = "#ffeac0",
+      rail = "#3e4f41";
+    const frontage = 7.78;
+    box(0, 4.64, -13.05, frontage, 9.28, 21.9, sand, plaster);
+    box(0, 6.89, -1.07, frontage, 5, 2.14, sand, plaster);
+    box(6, 4.1, -19.8, 12.3, 8.2, 13.6, "#f3dfb8", plaster);
+    box(0, 9.3, -12, 7.94, 0.28, 24.3, "#bbb99e", plaster);
+    box(0, 10.35, -12, 7.65, 2, 23, ivory, plaster);
+    for (let i = -7; i <= 7; i++)
+      box(i * 0.48, 10.38, -0.4, 0.33, 1.81, 0.12, glass);
+    box(0, 11.4, -12, 8.15, 0.21, 24.2, rail);
+    box(0, 0.14, -1, 7.8, 0.28, 2.2, "#ffffff", tiles);
+    for (let k of [-1, 1]) {
+      box(k * 3.54, 2.3, -0.38, 0.7, 4.6, 0.76, sand, plaster);
+      box(k * 3.54, 0.38, -0.38, 0.75, 0.65, 0.83, "#b3a58c");
+      windowBay(k * 1.52, 7.35, 0, 2, 1.69, jade, 2);
+      for (let j = 0; j < 3; j++)
+        box(k * 1.52, 8.62 + j * 0.13, 0.16, 2.38, 0.058, 0.39, rail);
+      box(k * 2.34, 4.68, 0.24, 0.16, 0.34, 0.24, black);
+    }
+    box(0, 6.27, 0.17, 6.73, 0.2, 0.53, rail);
+    box(0, 9.26, 0.34, 7.03, 0.17, 1, rail);
+    sign(0, 5.68, 0.023, 4.6, 0.85, "再 成 發 五 金", "#24251d", sand);
+    sign(
+      0,
+      5.05,
+      0.024,
+      4.64,
+      0.53,
+      "CHYE SENG HUAT HARDWARE",
+      "#151f18",
+      sand,
+    );
+    box(0, 2, -2.04, 7.3, 3.8, 0.16, "#152725");
+    for (let j = -4; j <= 4; j++) {
+      box(j * 0.75, 1.68, -1.89, 0.069, 2.85, 0.13, "#dacaa6");
+      for (let y = 0.7; y < 3; y += 0.77)
+        for (let r of [-1, 1])
+          box(
+            j * 0.75,
+            y,
+            -1.8,
+            0.025,
+            0.8,
+            0.045,
+            "#dacaa6",
+            null,
+            0,
+            0,
+            r * 0.48,
+          );
+    }
+    for (let j = 0; j < 2; j++)
+      box(0, 3.17 + j * 0.96, -1.83, 7, 0.15, 0.28, ivory);
+    for (let i = -19; i <= 19; i++)
+      box(i * 0.17, 3.65, -1.91, 0.041, 0.87, 0.14, brass);
+    sign(0, 3.63, -1.63, 3.42, 0.85, "再 成 發 五 金", "#efc970", "#352317");
+    // industrial side, visible from alley
+    box(-3.87, 2, -1.12, 0.12, 4.5, 2.18, sand, plaster);
+    for (let j = 0; j < 5; j++) {
+      const z = -4.1 - j * 4.16;
+      box(-3.93, 6.66, z, 0.14, 1.8, 1.32, glass);
+      for (let k of [-1, 1])
+        box(-4.22, 6.66, z + k * 0.77, 0.64, 1.83, 0.12, jade);
+      box(-4.12, 7.67, z, 0.61, 0.12, 1.64, rail);
+      box(-3.94, 1.73, z, 0.13, 3.31, 3.44, j % 2 ? rail : "#c6b699", plaster);
+      for (let i = 0; i < 5; i++)
+        box(-3.99, 1.8, z - 1.4 + i * 0.7, 0.08, 3.31, 0.06, black);
+      box(-3.96, 4, z, 0.12, 8.4, 0.13, "#91795a");
+    }
+    for (let i = 0; i < 5; i++)
+      sign(
+        -3.98,
+        8.4 - i * 0.73,
+        -1.05,
+        0.82,
+        0.78,
+        "再成發五金"[i],
+        black,
+        sand,
+        "bold",
+        -Math.PI / 2,
+      );
+    for (let j = 0; j < 6; j++) {
+      let z = -9 - j * 1.32;
+      box(-4.18, 4.36, z, 0.6, 0.97, 1.18, "#dbd7c9", plaster);
+      box(-4.49, 4.37, z, 0.05, 0.71, 0.77, "#515752");
+      for (let a = -4; a <= 4; a++)
+        box(-4.52, 4.36 + a * 0.08, z, 0.04, 0.033, 0.81, "#d0cec4");
+    }
+    // courtyard
+    box(8, 0.09, -6.4, 8, 0.16, 13, "#c9b79b", plaster);
+    for (let i = 0; i < 21; i++)
+      box(
+        4.1 + i * 0.29,
+        1.5,
+        -0.2,
+        0.26,
+        3,
+        0.22,
+        i % 2 ? "#d5a243" : "#b77628",
+      );
+    for (let i = 0; i < 22; i++)
+      box(4.1 + i * 0.29, 3.14, -0.23, 0.3, 0.14, 0.47, black);
+    for (let i = 0; i < 3; i++) {
+      let z = -3 - i * 3.4;
+      rod(8, 0.54, z, 0.12, 0.94, black);
+      rod(8, 1.02, z, 1.34, 0.1, "#a76d39");
+      for (let k of [-1, 1]) {
+        rod(8 + k, 0.42, z, 0.12, 0.58, black);
+        rod(8 + k, 0.72, z, 0.55, 0.1, "#815434");
+      }
+    }
+  }
+
+  const spray = surface(256, 256, (c) => {
+    for (let i = 0; i < 340; i++) {
+      const a = rand() * Math.PI * 2,
+        r = Math.sqrt(rand()) * 114;
+      c.fillStyle = ["#aab579", "#e5df9f", "#8a9b71", "#bccb99"][i % 4];
+      c.beginPath();
+      c.ellipse(
+        128 + Math.sin(a) * r,
+        128 + Math.cos(a) * r,
+        5 + rand() * 6,
+        3 + rand() * 4,
+        a,
+        0,
+        7,
+      );
+      c.fill();
+    }
+  });
+  const tuft = new T.PlaneGeometry(1, 1);
+  function tree(x, z, h) {
+    rod(x, h * 0.42, z, 0.35, h * 0.84, "#6a523f");
+    for (let j = 0; j < 4; j++) {
+      let a = j * 2.4,
+        xx = Math.cos(a),
+        zz = Math.sin(a);
+      box(
+        x + xx * 0.46,
+        h * 0.76,
+        z + zz * 0.46,
+        0.14,
+        2.1,
+        0.14,
+        "#65543a",
+        null,
+        0,
+        -a,
+        -0.58,
+      );
+      for (let k = 0; k < 5; k++) {
+        let t = rand() * 1.6;
+        const X = x + xx * t + rand() - 0.5,
+          Y = h * 0.9 + rand() * 1.74,
+          Z = z + zz * t + rand() - 0.5;
+        part(leaf, X, Y, Z, 0.64, 0.54, 0.64, "#405e31");
+        for (let p = 0; p < 2; p++)
+          part(
+            tuft,
+            X + rand() - 0.5,
+            Y + 0.4 * rand(),
+            Z + rand() - 0.5,
+            2.45,
+            2.17,
+            1,
+            ["#487438", "#789744", "#6b9548"][k % 3],
+            spray,
+            -rand() * 1.55,
+            rand() * 6,
+          );
+      }
+    }
+  }
+
+  const align = (x, z, a = 0) => {
+    transform.makeRotationY(a);
+    transform.setPosition(x, 0, z);
+  };
+  const elevation = (id, levels) =>
+    Math.min(36, 3.35 * (levels || 2 + (id % 3)) + 0.9);
+  const palettes = [
+    "#e2bc9d",
+    "#ebd2ac",
+    "#a9bdb2",
+    "#e5d8bd",
+    "#dbad95",
+    "#ece1c7",
+    "#c2cdc6",
+  ];
+  const trim = [jade, "#773f2a", "#3f5a62", "#395047"];
+  const used = new Set(stores.map((p) => p.id));
+  box(0, -0.21, 0, 1700, 0.36, 1700, "#b3b199", plaster);
+  for (const { x, z, length, angle, width } of lanes) {
+    align(x, z, angle);
+    box(0, -0.04, 0, length + 1, 0.1, width + 3.8, "#d6cbb8", plaster);
+    box(0, 0.008, 0, length + 0.36, 0.045, width, "#5d6261", asphalt);
+    for (const side of [-1, 1]) {
+      box(0, 0.036, side * (width / 2 - 0.29), length, 0.008, 0.11, "#ffc442");
+      box(0, 0.036, side * (width / 2 - 0.52), length, 0.008, 0.11, "#ffc442");
+      box(0, 0.056, side * (width / 2 + 0.05), length, 0.1, 0.16, "#aea89c");
+    }
+    for (let i = 1; i < length; i += 5)
+      box(i - length / 2, 0.04, 0, 1.75, 0.01, 0.13, "#f9eeda");
+  }
+  const rooftops = [],
+    colors = [];
+  for (const [id, levels, g] of plots) {
+    if (used.has(id)) continue;
+    const h = elevation(id, levels),
+      col = palettes[id % palettes.length],
+      paint = trim[id % 4];
+    const roofColor = new T.Color(
+      h > 13 ? "#afaFA3" : ["#b86643", "#cf8055", "#a55339"][id % 3],
+    );
+    const outline = g.map(([x, z]) => new T.Vector2(x, z));
+    for (const tri of T.ShapeUtils.triangulateShape(outline, []))
+      for (const j of tri) {
+        rooftops.push(g[j][0], h, g[j][1]);
+        colors.push(...roofColor.toArray());
+      }
+    for (let j = 0; j < g.length; j++) {
+      const [x1, z1] = g[j],
+        [x2, z2] = g[(j + 1) % g.length],
+        x = (x1 + x2) / 2,
+        z = (z1 + z2) / 2,
+        w = Math.hypot(x2 - x1, z2 - z1);
+      if (w < 0.05) continue;
+      let angle = Math.atan2(z1 - z2, x2 - x1);
+      const near = nearestLane(lanes, x, z);
+      if ((near.x - x) * Math.sin(angle) + (near.z - z) * Math.cos(angle) < 0)
+        angle += Math.PI;
+      align(x, z, angle);
+      box(0, h / 2, -0.09, w + 0.08, h, 0.19, col, plaster);
+      if (w < 3 || near.dist > 18) continue;
+      box(0, h - 0.2, 0.04, w, 0.32, 0.38, ivory);
+      const detailed = stores.some((p) => Math.hypot(x - p.x, z - p.z) < 47);
+      const count = Math.min(14, Math.max(1, Math.round(w / 3.35)));
+      const step = w / count;
+      box(0, 1.77, 0.04, w - 0.16, 3.2, 0.12, glass);
+      box(0, 3.35, 0.17, w, 0.51, 0.4, paint);
+      for (let k = 0; k < count; k++) {
+        let u = -w / 2 + (k + 0.5) * step;
+        box(u - step / 2 + 0.16, 1.7, 0.18, 0.3, 3.4, 0.57, col);
+        if (detailed) {
+          box(u, 1.65, 0.14, 0.08, 2.8, 0.09, ivory);
+          if (id % 3 !== 1)
+            for (let m = -2; m <= 2; m++)
+              box(
+                u + (m * step) / 5,
+                3.14,
+                0.78,
+                step / 5,
+                0.1,
+                1.28,
+                m % 2 ? ivory : paint,
+                null,
+                0.31,
+              );
+        }
+        for (let l = 5.15; l < h - 0.7; l += 3.34) {
+          if (detailed && l < 10)
+            windowBay(
+              u,
+              l,
+              0.1,
+              Math.min(step * 0.65, 2.14),
+              1.72,
+              paint,
+              id % 3,
+            );
+          else box(u, l, 0.035, step * 0.65, 1.64, 0.14, paint);
+        }
+      }
+      if (detailed && h < 13) {
+        box(0, h + 0.22, -0.91, w, 0.16, 2.8, "#f4ceb5", roof, 0.29);
+        if (w > 8) ac(w * 0.32, 4.22, 0.4);
+      }
+    }
+  }
+  const tops = new T.BufferGeometry();
+  tops.setAttribute("position", new T.Float32BufferAttribute(rooftops, 3));
+  tops.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+  tops.computeVertexNormals();
+  const roofs = new T.Mesh(
+    tops,
+    new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide }),
+  );
+  roofs.castShadow = roofs.receiveShadow = true;
+  scene.add(roofs);
+  for (const p of stores) {
+    const { x, z, a, w, kind } = p;
+    align(x, z, a);
+    box(0, 0.058, 0.85, w, 0.14, 2.3, "#eee5ce", plaster);
+    if (kind === "coffee") {
+      hardware();
+      for (const k of [-1, 1])
+        rod(k * 3.84, 4.66, 0.069, 0.09, 9.13, "#b69876");
+    } else if (kind === "fashion") {
+      // Allenby House follows the curved northern frontage.
+      const g = plots.find((r) => r[0] === p.id)[2];
+      for (let i = 0; i < g.length; i++) {
+        const [u, v] = g[i],
+          [r, t] = g[(i + 1) % g.length],
+          width = Math.hypot(u - r, v - t);
+        align((u + r) / 2, (v + t) / 2, Math.atan2(v - t, r - u) + Math.PI);
+        box(0, 7.8, -0.11, width + 0.12, 15.6, 0.28, "#f8e8c9", plaster);
+        for (let j = 0; j < 4; j++) {
+          box(0, 2.1 + j * 3.8, 0.07, width, 2.2, 0.13, j ? "#40635e" : glass);
+          for (let m = 0; m < width; m += 1.44)
+            box(m - width / 2, 2.1 + j * 3.8, 0.18, 0.13, 2.4, 0.17, ivory);
+          box(0, 3.4 + j * 3.8, 0.23, width + 0.15, 0.25, 0.77, ivory);
+        }
+        box(0, 15.66, 0.07, width, 0.19, 0.48, jade);
+      }
+      const lid = new T.Shape(g.map(([u, v]) => new T.Vector2(u, -v)));
+      const top = new T.Mesh(
+        new T.ShapeGeometry(lid),
+        new T.MeshStandardMaterial({ color: "#d5c4ac", side: T.DoubleSide }),
+      );
+      top.rotation.x = -Math.PI / 2;
+      top.position.y = 15.55;
+      scene.add(top);
+      align(x, z, a);
+      sign(
+        0,
+        4.12,
+        0.48,
+        10.2,
+        1.15,
+        "THE FASHION PULPIT   /   04",
+        "#fff8de",
+        "#843951",
+      );
+      sign(0, 14, 0.42, 7, 0.94, "ALLENBY HOUSE", dark, ivory);
+      for (let k of [-1, 1]) box(k * 4, 2, 0.4, 0.36, 4, 0.51, ivory);
+    } else if (kind === "music") {
+      shop(0, 0, w, 20, "#efca9a", "#244c54", 1, 2);
+      sign(
+        0,
+        4.12,
+        0.39,
+        w - 0.12,
+        0.84,
+        "THE CASSETTE CLUB",
+        "#ffda82",
+        "#1f393f",
+      );
+      sign(0, 2.26, -1.25, 2.2, 1.18, "◉   ▬   ◉", "#29251e", "#f89643");
+      for (let i = -3; i <= 3; i++)
+        box(
+          i * 0.36,
+          7.69,
+          0.29,
+          0.18,
+          0.62 + Math.cos(i * 2) * 0.46,
+          0.12,
+          rust,
+        );
+    } else if (kind === "food") {
+      shop(0, 0, w, 25, "#f4e6c8", "#246653", 2, 0);
+      sign(0, 4.18, 0.52, w, 0.99, "MING CHUNG", "#b52618", "#fff5d7");
+      for (let k of [-1, 1]) {
+        rod(k * 1.75, 2.51, 0.83, 0.54, 0.77, rust);
+        rod(k * 1.75, 2.08, 0.83, 0.13, 0.18, brass);
+        rod(k * 1.21, 0.63, 0.9, 0.1, 1, black);
+        rod(k * 1.21, 1.1, 0.9, 0.98, 0.08, ivory);
+      }
+    } else {
+      shop(0, 0, w, 18, "#c4cabf", "#3f5152", 2, 1);
+      sign(0, 4.16, 0.46, w, 1.14, "SING HUAT HARDWARE", "#fff5d7", "#aa3224");
+      for (let k = 0; k < 12; k++)
+        box(
+          k * 0.51 - 2.8,
+          3.27,
+          0.78,
+          0.51,
+          0.16,
+          1.58,
+          "#486760",
+          null,
+          0.21,
+        );
+      for (let k = 0; k < 9; k++)
+        rod(
+          -2.16 + k * 0.2,
+          1.2,
+          -0.22,
+          0.17,
+          1.8 + rand(),
+          k % 2 ? "#948879" : "#bc8154",
+        );
+    }
+    sign(-w * 0.53, 2.15, 1.52, 1.97, 0.43, p.street, "#fff8e0", "#17554b");
+    rod(-w * 0.53, 1.1, 1.49, 0.062, 2.1, black);
+    for (const k of [-1, 1]) {
+      let u = k * (w / 2 - 0.57);
+      rod(u, 0.4, 1.08, 0.56, 0.65, "#b15e36");
+      for (let j = 0; j < 14; j++)
+        part(
+          leaf,
+          u + 0.21 * Math.sin(j),
+          1.17,
+          1.08 + 0.21 * Math.cos(j),
+          0.1,
+          0.61,
+          0.075,
+          j % 2 ? jade : "#749844",
+          null,
+          0,
+          j,
+          0.71,
+        );
+    }
+  }
+  align(0, 0);
+  for (const p of stores) {
+    align(p.x, p.z, p.a);
+    tree(-p.w / 2 - 2.8, 1.4, 5);
+    tree(p.w / 2 + 2.8, 1.4, 5.6);
+  }
+  for (const l of lanes) {
+    if (
+      l.length < 10 ||
+      !stores.some((p) => Math.hypot(p.x - l.x, p.z - l.z) < 75)
+    )
+      continue;
+    align(l.x, l.z, l.angle);
+    for (let i = 5; i < l.length; i += 16) {
+      const side = rand() > 0.5 ? 1 : -1,
+        x = i - l.length / 2,
+        z = side * (l.width / 2 + 0.96);
+      const point = new T.Vector3(x, 0, z).applyMatrix4(transform);
+      if (stores.some((p) => Math.hypot(p.x - point.x, p.z - point.z) < 9))
+        continue;
+      tree(x, z, 4.8 + rand() * 2);
+      rod(x + 2.4, 3.3, z, 0.12, 6.6, black);
+      box(x + 2.4, 6.51, z - side, 0.11, 0.14, 2, black);
+      box(x + 2.4, 6.42, z - side * 2, 0.52, 0.14, 0.85, black);
+    }
+  }
+  align(0, 0);
+
+  const buildings = [];
+  for (const { geo, tex, parts } of groups.values()) {
+    const mat = new T.MeshStandardMaterial({
+      map: tex || null,
+      roughness: 0.91,
+      alphaTest: tex === spray ? 0.47 : 0,
+      side: tex === spray ? T.DoubleSide : T.FrontSide,
+    });
+    const mesh = new T.InstancedMesh(geo, mat, parts.length);
+    parts.forEach(([m, c], i) => {
+      mesh.setMatrixAt(i, m);
+      mesh.setColorAt(i, c);
+    });
+    mesh.castShadow = mesh.receiveShadow = true;
+    scene.add(mesh);
+    buildings.push(mesh);
+  }
+  return buildings;
+}
+
+function createStage(host) {
+  const T = THREE,
+    { stores, lanes } = geography(),
+    canvas = host.querySelector("canvas");
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true }),
+    scene = new T.Scene(),
+    camera = new T.PerspectiveCamera(55, 1, 0.18, 1100);
+  const clamp = T.MathUtils.clamp,
+    still = matchMedia("(prefers-reduced-motion: reduce)");
+  scene.background = new T.Color("#c8dedb");
+  scene.fog = new T.FogExp2("#f1dfc4", 0.004);
+  scene.add(new T.HemisphereLight(0xfff8ee, 0xe5c9a0, 1.55));
+  const light = new T.DirectionalLight(0xffedcf, 2.32);
+  light.castShadow = true;
+  Object.assign(light.shadow.camera, {
+    left: -68,
+    right: 68,
+    top: 68,
+    bottom: -68,
+    near: 0.5,
+    far: 240,
+  });
+  light.shadow.mapSize.set(2048, 2048);
+  light.shadow.bias = -0.0003;
+  light.shadow.normalBias = 0.042;
+  scene.add(light, light.target);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  buildStreet(scene, stores, lanes);
+  const world = (p, d, y) =>
+    new T.Vector3(p.x + d * Math.sin(p.a), y, p.z + d * Math.cos(p.a));
+  const buttons = stores.map((p) => {
+    const i = p.i,
+      el = document.createElement("button");
+    el.className = "shopPin";
+    el.setAttribute("aria-label", shops[i][0]);
+    el.innerHTML = `<b>${state.stamps.includes(i) ? "✓" : i + 1}</b><span>${shops[i][0]}${sessions.some((a) => a[0] === i) ? "<small>Workshop</small>" : ""}</span>`;
+    el.onclick = () => chooseStop(i);
+    el.onmouseenter = () => highlight(i);
+    el.onmouseleave = () => highlight(-1);
+    $("#markers").append(el);
+    return el;
+  });
+  const planes = stores.map((p) => {
+    const m = new T.Mesh(
+      new T.PlaneGeometry(p.w, p.h),
+      new T.MeshBasicMaterial({
+        color: "#ffcf52",
+        side: T.DoubleSide,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+      }),
+    );
+    m.position.copy(world(p, 0.64, p.h / 2));
+    m.rotation.y = p.a;
+    scene.add(m);
+    return m;
+  });
+  let line;
+  if (filter === 3 && route.length) {
+    line = new T.Line(
+      new T.BufferGeometry().setFromPoints(
+        route.map((i) => world(stores[i], 0, 22)),
+      ),
+      new T.LineDashedMaterial({
+        color: "#b53317",
+        dashSize: 4,
+        gapSize: 2,
+        depthTest: false,
+      }),
+    );
+    line.computeLineDistances();
+    line.renderOrder = 5;
+    scene.add(line);
+  }
+  let pose,
+    raf = 0,
+    lastShadow,
+    active = -1,
+    drag,
+    disposed = false;
+  const narrow = () => host.clientWidth < 600;
+  function overview(i) {
+    const p = stores[i];
+    return {
+      mode: 0,
+      x: p.x,
+      z: p.z,
+      yaw: p.a - 0.44,
+      pitch: 0.7,
+      d: narrow() ? 36 : 29,
+      y: 4,
+    };
+  }
+  function walkPose(i) {
+    const p = stores[i],
+      r = p.road;
+    const yaw = Math.atan2(r.x - p.x, r.z - p.z);
+    const dist = clamp(12, r.dist - r.l.width * 0.33, r.dist + r.l.width * 0.4);
+    return {
+      mode: 1,
+      x: p.x + Math.sin(yaw) * dist,
+      z: p.z + Math.cos(yaw) * dist,
+      y: 1.84,
+      yaw,
+      pitch: -Math.atan((p.h * 0.46 - 1.84) / dist),
+      d: 0,
+    };
+  }
+  function wholeRoute(ids = route) {
+    const pts = ids.map((i) => stores[i]),
+      box = new T.Box3().setFromPoints(pts.map((p) => world(p, 0, 0)));
+    const center = box.getCenter(new T.Vector3()),
+      size = box.getSize(new T.Vector3());
+    return {
+      mode: 0,
+      x: center.x,
+      z: center.z,
+      yaw: 0,
+      pitch: 1.36,
+      d: Math.max(75, size.z * 1.5, (size.x * 1.65) / camera.aspect),
+      y: 5,
+    };
+  }
+  function point(p) {
+    const r = p.d * Math.cos(p.pitch);
+    return new T.Vector3(
+      p.x + r * Math.sin(p.yaw),
+      p.y + p.d * Math.sin(p.pitch),
+      p.z + r * Math.cos(p.yaw),
+    );
+  }
+  function draw() {
+    if (disposed) return;
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight;
+    const top = camera.position.y > 65;
+    if (line) line.visible = top;
+    scene.fog.density = top ? 0.00066 : 0.004;
+    const ids = queryStores(),
+      taken = [];
+    for (const p of stores) {
+      const el = buttons[p.i],
+        v = world(p, 0, pose.mode === 1 ? Math.min(8, p.h - 0.4) : p.h + 1);
+      const distance = camera.position.distanceTo(v);
+      v.project(camera);
+      let x = ((v.x + 1) * w) / 2,
+        y = ((1 - v.y) * h) / 2;
+      el.hidden =
+        (pose.mode === 1 && distance < 24) ||
+        !ids.includes(p.i) ||
+        v.z < 0 ||
+        v.z > 1 ||
+        x < 0 ||
+        x > w ||
+        y < 0 ||
+        y > h ||
+        (!top && distance > 135) ||
+        (pose.mode === 1 && distance > 35);
+      if (el.hidden) continue;
+      const big = distance < 54 && w > 490 && x > 122 && x < w - 122;
+      el.classList.toggle("compact", !big);
+      x = clamp(x, big ? 120 : 24, w - (big ? 120 : 24));
+      y = clamp(y, 99, h - 20);
+      for (
+        let t = 0;
+        t < 6 &&
+        taken.some(
+          (a) =>
+            Math.abs(a.x - x) < (big || a.big ? 150 : 44) &&
+            Math.abs(a.y - y) < 52,
+        );
+        t++
+      )
+        y += 53;
+      if (y > h - 16) {
+        el.hidden = true;
+        continue;
+      }
+      taken.push({ x, y, big });
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+    }
+    renderer.render(scene, camera);
+  }
+  function shadow(p) {
+    if (lastShadow && Math.hypot(p.x - lastShadow.x, p.z - lastShadow.z) < 27)
+      return;
+    lastShadow = { ...p };
+    light.position.set(p.x - 55, 99, p.z + 47);
+    light.target.position.set(p.x, 0, p.z);
+    renderer.shadowMap.needsUpdate = true;
+  }
+  function render() {
+    // Maintain clearance over high roofs during tight orbit gestures.
+    if (pose.mode === 0) {
+      const eye = point(pose);
+      if (eye.y < 41) {
+        let clear = 0;
+        for (const [id, level, g] of plots) {
+          let inside = false;
+          for (let i = 0, j = g.length - 1; i < g.length; j = i++) {
+            const [x, z] = g[i],
+              [X, Z] = g[j];
+            if (
+              z > eye.z !== Z > eye.z &&
+              eye.x < ((X - x) * (eye.z - z)) / (Z - z) + x
+            )
+              inside = !inside;
+          }
+          if (inside)
+            clear = Math.max(
+              clear,
+              Math.min(36, 3.35 * (level || 2 + (id % 3)) + 0.9) + 3,
+            );
+        }
+        pose.y = Math.max(4, clear - pose.d * Math.sin(pose.pitch));
+      }
+    }
+    camera.position.copy(point(pose));
+    camera.rotation.set(-pose.pitch, pose.yaw, 0, "YXZ");
+    camera.updateMatrixWorld();
+    shadow(pose);
+    draw();
+  }
+  function cancel() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  }
+  function labels() {
+    const mode = pose.mode;
+    host.dataset.mode = mode;
+    host
+      .querySelectorAll("#modes button")
+      .forEach((el, i) => el.setAttribute("aria-pressed", i === mode));
+    const keys =
+      mode === 1 ? ["↺", "↑", "↓", "↶", "↷"] : ["↺", "+", "−", "↷", "↕"];
+    const titles = [
+      "Reset view",
+      ...(mode === 1
+        ? ["Forward", "Backward", "Turn left", "Turn right"]
+        : mode === 2
+          ? ["Rise", "Descend", "Rotate", "Tilt"]
+          : ["Zoom in", "Zoom out", "Rotate", "Tilt"]),
+    ];
+    host.querySelectorAll("#tools button").forEach((el, i) => {
+      el.textContent = keys[i];
+      el.title = titles[i];
+      el.setAttribute("aria-label", titles[i]);
+    });
+    $("#help").textContent =
+      mode === 0
+        ? filter === 3
+          ? "Stop order only · Use directions for walking"
+          : "Drag to orbit · Pinch or scroll to zoom"
+        : mode === 1
+          ? "Drag to look · Tap the street to move"
+          : "Drag to look · Tap to fly · + / − altitude";
+  }
+  function travel(next, ms = 750) {
+    cancel();
+    const start = performance.now(),
+      a = camera.position.clone(),
+      b = point(next),
+      q = camera.quaternion.clone(),
+      end = new T.Quaternion().setFromEuler(
+        new T.Euler(-next.pitch, next.yaw, 0, "YXZ"),
+      );
+    const span = a.distanceTo(b),
+      lift = span > 38 ? Math.min(118, span * 0.4 + 24) : span > 12 ? 13 : 0;
+    pose = next;
+    labels();
+    function tick(now) {
+      let u = still.matches ? 1 : clamp((now - start) / ms, 0, 1),
+        t = u * u * (3 - 2 * u);
+      const slide = span > 38 ? clamp((t - 0.21) / 0.58, 0, 1) : t;
+      camera.position.lerpVectors(a, b, slide);
+      camera.position.y += lift * Math.sin(Math.PI * t);
+      camera.quaternion.slerpQuaternions(q, end, t);
+      camera.updateMatrixWorld();
+      if (u < 1) {
+        draw();
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+        render();
+      }
+    }
+    tick(start);
+  }
+  function visit(i) {
+    highlight(-1);
+    travel(walkPose(i), 1100);
+  }
+  function mode(m) {
+    if (!touring) leaveStop();
+    if (m === pose.mode) return;
+    const { x, z, yaw } = pose;
+    if (m === 0) travel({ ...overview(selected), x, z, yaw });
+    if (m === 1) {
+      const r = nearestLane(lanes, x, z);
+      if (Math.hypot(x - stores[selected].x, z - stores[selected].z) < 15)
+        travel(walkPose(selected));
+      else travel({ ...walkPose(selected), x: r.x, z: r.z, yaw });
+    }
+    if (m === 2) travel({ mode: 2, x, z, y: 49, d: 0, yaw, pitch: 0.85 });
+  }
+  function move(x, z) {
+    if (pose.mode === 1) {
+      const r = nearestLane(lanes, x, z);
+      if (r.dist > r.l.width * 0.44) {
+        x = r.x;
+        z = r.z;
+      }
+      if (Math.hypot(x - pose.x, z - pose.z) > 7) return;
+    }
+    pose.x = clamp(x, -190, 205);
+    pose.z = clamp(z, -253, 290);
+  }
+  function delta(dx, dz) {
+    const a = pose.yaw;
+    move(
+      pose.x + dx * Math.cos(a) + dz * Math.sin(a),
+      pose.z - dx * Math.sin(a) + dz * Math.cos(a),
+    );
+  }
+  function zoom(k) {
+    if (pose.mode === 0) pose.d = clamp(pose.d * (1 + k * 0.17), 25, 780);
+    if (pose.mode === 1) delta(0, k * 1.35);
+    if (pose.mode === 2) pose.y = clamp(pose.y - k * 7, 42, 190);
+  }
+  function control(i) {
+    cancel();
+    if (!i) {
+      leaveStop();
+      return travel(
+        filter === 3 && route.length ? wholeRoute() : overview(selected),
+      );
+    }
+    if (i < 3) zoom(i === 1 ? -1 : 1);
+    else if (i === 3 || pose.mode === 1) pose.yaw += i === 3 ? 0.42 : -0.42;
+    else pose.pitch = pose.pitch > 1 ? 0.59 : pose.pitch + 0.2;
+    render();
+  }
+  function highlight(i) {
+    if (active === i) return;
+    active = i;
+    buttons.forEach((e, j) => {
+      e.classList.toggle("hot", i === j);
+      planes[j].material.opacity = i === j ? 0.18 : 0;
+    });
+    host.parentElement
+      .querySelectorAll("[data-stop]")
+      .forEach((e) => e.classList.toggle("lit", +e.dataset.stop === i));
+    draw();
+  }
+  const ray = new T.Raycaster(),
+    floor = new T.Plane(new T.Vector3(0, 1, 0), 0);
+  function hit(e) {
+    const b = canvas.getBoundingClientRect();
+    ray.setFromCamera(
+      {
+        x: (2 * (e.clientX - b.left)) / b.width - 1,
+        y: 1 - (2 * (e.clientY - b.top)) / b.height,
+      },
+      camera,
+    );
+    const hits = ray.intersectObjects(planes);
+    return hits.length && hits[0].distance < 85
+      ? planes.indexOf(hits[0].object)
+      : -1;
+  }
+  const pointers = new Map();
+  let pinch;
+  canvas.onpointerdown = (e) => {
+    cancel();
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, e);
+    drag = false;
+    pinch = 0;
+  };
+  canvas.onpointermove = (e) => {
+    const prev = pointers.get(e.pointerId);
+    if (!prev) {
+      const id = hit(e);
+      highlight(id);
+      canvas.style.cursor = id >= 0 ? "pointer" : "grab";
+      return;
+    }
+    const dx = e.clientX - prev.clientX,
+      dy = e.clientY - prev.clientY;
+    if (!drag && Math.hypot(dx, dy) < 3) return;
+    pointers.set(e.pointerId, e);
+    drag = true;
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()],
+        len = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (pinch) {
+        if (pose.mode === 0)
+          pose.d = clamp((pose.d * pinch) / Math.max(len, 1), 23, 780);
+        else if (pose.mode === 2) pose.y = clamp(pose.y + pinch - len, 42, 190);
+      }
+      pinch = len;
+      delta(-dx * 0.06, -dy * 0.06);
+    } else if (e.shiftKey || e.buttons === 2) delta(-dx * 0.075, -dy * 0.075);
+    else {
+      pose.yaw -= dx * 0.006;
+      pose.pitch = clamp(
+        pose.pitch + dy * 0.005,
+        pose.mode === 0 ? 0.57 : -0.9,
+        1.45,
+      );
+    }
+    render();
+  };
+  canvas.onpointerleave = () => highlight(-1);
+  canvas.onpointercancel = (e) => pointers.delete(e.pointerId);
+  canvas.oncontextmenu = (e) => e.preventDefault();
+  canvas.onpointerup = (e) => {
+    pointers.delete(e.pointerId);
+    if (drag || e.button !== 0) return;
+    const i = hit(e);
+    if (i >= 0 && queryStores().includes(i)) return chooseStop(i);
+    let pt = ray.ray.intersectPlane(floor, new T.Vector3());
+    if (!pt) return;
+    const dx = pt.x - pose.x,
+      dz = pt.z - pose.z,
+      k = Math.min(1, (pose.mode === 1 ? 6 : 60) / Math.hypot(dx, dz));
+    move(pose.x + dx * k, pose.z + dz * k);
+    travel({ ...pose }, 390);
+  };
+  canvas.onwheel = (e) => {
+    e.preventDefault();
+    cancel();
+    zoom(Math.sign(e.deltaY));
+    render();
+  };
+  canvas.onkeydown = (e) => {
+    const d = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1],
+      a: [-1, 0],
+      d: [1, 0],
+      w: [0, -1],
+      s: [0, 1],
+    }[e.key];
+    if (!d && !["+", "=", "-"].includes(e.key)) return;
+    e.preventDefault();
+    cancel();
+    if (!d) zoom(e.key === "-" ? 1 : -1);
+    else if (e.shiftKey) {
+      pose.yaw -= d[0] * 0.14;
+      pose.pitch = clamp(
+        pose.pitch + d[1] * 0.1,
+        pose.mode === 0 ? 0.57 : -0.9,
+        1.45,
+      );
+    } else {
+      const step = pose.mode === 1 ? 0.78 : 3;
+      delta(d[0] * step, d[1] * step);
+    }
+    render();
+  };
+  function resize() {
+    const w = host.clientWidth,
+      h = host.clientHeight;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.4));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.fov = narrow() ? 72 : 60;
+    camera.updateProjectionMatrix();
+    if (!pose)
+      pose =
+        keepCamera ||
+        (filter === 3 && route.length ? wholeRoute() : overview(selected));
+    labels();
+    if (!raf) render();
+  }
+  resize();
+  const observer = new ResizeObserver(resize);
+  observer.observe(host);
+  canvas.onwebglcontextlost = () => {
+    if (!disposed) viewMap(true);
+  };
+  return {
+    fit() {
+      const ids = queryStores();
+      if (ids.length) {
+        leaveStop();
+        travel(ids.length === 1 ? overview(ids[0]) : wholeRoute(ids));
+      }
+    },
+    visit,
+    mode,
+    control,
+    highlight,
+    cancel,
+    draw,
+    dispose() {
+      disposed = true;
+      cancel();
+      observer.disconnect();
+      keepCamera = { ...pose };
+      scene.traverse((o) => {
+        o.geometry?.dispose();
+        o.material?.map?.dispose();
+        o.material?.dispose();
+        if (o.isInstancedMesh) o.dispose();
+      });
+      light.shadow.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
+    },
+  };
+}
+
 const stampCount = () => state.stamps.length;
 function craft(j, product = false) {
-  return `<div class="craft" role="img" aria-label="AI concept · ${sessions[j][1]} ${product ? "creation" : "workshop"}" style="background-position:${j * 50}% ${product ? 100 : 0}%"></div>`;
+  return `<div class="craft" role="img" aria-label="${sessions[j][1]} ${product ? "creation" : "workshop"}" style="background-position:${j * 50}% ${product ? 100 : 0}%"></div>`;
 }
 const show = (i) => {
   phase = i;
@@ -2240,7 +3976,7 @@ function cover() {
     [
       "Five stops",
       "assets/123.webp",
-      `<h3>Meet the makers</h3><p>Five proposed stops, from the coffee counter to the hardware store.</p><div class="actions">${btn("Explore the trail", "go(0)") + btn("Plan a trail", "plan()", "pill")}</div>`,
+      `<h3>Meet the makers</h3><p>Five stops, from the coffee counter to the hardware store.</p><div class="actions">${btn("Explore the trail", "go(0)") + btn("Plan a trail", "plan()", "pill")}</div>`,
       shops.map((_, i) => place(i)).join(""),
     ],
     [
@@ -2259,12 +3995,12 @@ function cover() {
       "Showdown",
       craft(1, true),
       `<h3>Heritage Showdown</h3><p>Reimagine a local trade with a maker. Enter a creation or vote for your favourites.</p>${btn("Discover the competition", "show(0)")}`,
-      `${craft(1, true)}<small>Side A, Jalan Besar · AI concept</small>`,
+      `${craft(1, true)}<small>Side A, Jalan Besar</small>`,
     ],
   ];
   return `<div class="editionCover"><section class="hero"><img class="mural" src="assets/edition.webp" fetchpriority="high" alt="">
  <div class="coverFrame"></div>
- <div class="heroFoot"><small>${season.city}</small>${btn("↓　Walk through time", "jumpTo(0)", "link")}<small>AI campaign artwork</small></div></section>
+ <div class="heroFoot"><small>${season.city}</small>${btn("↓　Walk through time", "jumpTo(0)", "link")}<small>${season.period}</small></div></section>
  <h1 class="mast"><button onclick="jumpTo(-1)" aria-label="A Journey Through Time ? back to cover">${season.title.replace(" Through", "<br>Through<br> ")}</button></h1>
  <div class="directory" role="navigation" aria-label="Season chapters"><div class="dates">${season.period}</div>${contents.map((name, i) => `<button onclick="jumpTo(${i})" aria-controls="story${i}">${name}<span>0${i + 1}</span></button>`).join("")}</div></div>
  ${scenes
@@ -2272,7 +4008,7 @@ function cover() {
      (
        [title, picture, left, right],
        i,
-     ) => `<section class="story" id="story${i}" tabindex="-1"><div class="plate">${i < 3 ? `<img src="${picture}" alt="">` : picture}<small>${i < 2 ? btn("Image credits", "credits()", "link") : "AI concept artwork"}</small></div><h2>${title}</h2>
+     ) => `<section class="story" id="story${i}" tabindex="-1"><div class="plate">${i < 3 ? `<img src="${picture}" alt="">` : picture}<small>${i < 2 ? btn("Image credits", "credits()", "link") : ""}</small></div><h2>${title}</h2>
  <div class="spreadBody"><div>${left}</div><div>${right}</div></div></section>`,
    )
    .join("")}
@@ -2367,7 +4103,7 @@ function preview(j) {
 function journey() {
   return `<h1>My journey</h1><section class="journal"><div><h2>Passport</h2><p>${stampCount()} of 5 collected · ${state.used ? "Sticker pack redeemed" : stampCount() >= 3 ? "Sticker pack unlocked" : 3 - stampCount() + " more for a sticker pack"}</p><div class="imprints">${state.stamps.map((i) => art(i, "seal")).join("")}</div>${btn("View passport", "go(2)")}</div>
  <div><h2>My workshops</h2>${sessions.map((s, j) => (state.books[j] ? `<p class="ticket">${btn(s[1], "book(" + j + ")", "quiet")}<br>${esc(state.books[j])}</p>` : "")).join("")}${btn("Browse workshops", "go(1)", "pill")}</div>
- <div><h2>Heritage Showdown</h2><p>${state.joined ? "Registered" : "Open to all"}</p>${state.entry ? btn("Submitted · " + esc(state.entry.title), "entryDetail(3)", "quiet") : ""}<p>${state.votes.length} votes cast</p>${state.votes.map((i) => btn(esc(entries()[i].title), "entryDetail(" + i + ")", "quiet")).join(" ")}<div class="actions">${btn("View Showdown", "show(0)")}</div></div></section>${btn("Reset demo", "resetDemo()", "quiet")}`;
+ <div><h2>Heritage Showdown</h2><p>${state.joined ? "Registered" : "Open to all"}</p>${state.entry ? btn("Submitted · " + esc(state.entry.title), "entryDetail(3)", "quiet") : ""}<p>${state.votes.length} votes cast</p>${state.votes.map((i) => btn(esc(entries()[i].title), "entryDetail(" + i + ")", "quiet")).join(" ")}<div class="actions">${btn("View Showdown", "show(0)")}</div></div></section>${btn("Reset progress", "resetDemo()", "quiet")}`;
 }
 function go(n = tab) {
   stopEdition?.();
@@ -2377,6 +4113,8 @@ function go(n = tab) {
     map.remove();
     map = null;
   }
+  stage?.dispose();
+  stage = null;
   tab = n;
   document.body.dataset.page = n;
   $("header").innerHTML =
@@ -2395,7 +4133,7 @@ function go(n = tab) {
       .join("") +
     "</nav>" +
     btn(icon(4) + "My journey", "go(4)", "profile");
-  const footer = `<footer>Student prototype · Sample activities saved in this browser ${btn("Photo credits", "credits()", "quiet")}${btn("Seasons", "archive()", "quiet")}</footer>`;
+  const footer = `<footer>Your progress is saved in this browser. ${btn("Photo credits", "credits()", "quiet")}${btn("Seasons", "archive()", "quiet")}</footer>`;
   $("main").innerHTML =
     n === 0
       ? explore()
@@ -2403,7 +4141,7 @@ function go(n = tab) {
           ? cover()
           : `<section class="page"><div class="edition">Season ${season.id}　 /　 ${season.title}　 /　 ${season.period}</div>${[null, workshops, passport, showdown, journey][n]()}</section>`) +
         footer;
-  if (!n) mapEvents();
+  if (!n) mountExplore();
   if (n === 5) {
     frame = 3;
     changeFrame(0);

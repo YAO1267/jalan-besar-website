@@ -1,0 +1,257 @@
+﻿.terrain {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #d2e1d9;
+}
+.terrain canvas,
+.terrain #map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.terrain canvas:focus-visible {
+  outline-offset: -4px;
+}
+.terrain [hidden],
+.explore [hidden] {
+  display: none !important;
+}
+.terrain :is(#modes, #tools, #tour, .mapSwitch, #help, #osm, #focusStop) {
+  position: absolute;
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow: 0 2px 9px #06262723;
+  z-index: 450;
+}
+#modes,
+#tour {
+  top: 15px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+}
+.terrain button {
+  font-size: 14px;
+  padding: 0 14px;
+}
+#modes [aria-pressed="true"],
+.terrain #tour {
+  background: var(--ink);
+  color: var(--paper);
+}
+.mapSwitch {
+  top: 15px;
+  right: 15px;
+}
+.terrain #tools {
+  right: 15px;
+  top: 75px;
+  display: grid;
+}
+#tools button {
+  font-size: 22px;
+  width: 44px;
+}
+#tools button:hover,
+.explore .lit,
+.explore .selected {
+  background: #e9ec9066;
+}
+.terrain #tour {
+  top: 68px;
+}
+#tour button:first-child,
+#tour button:nth-child(3) {
+  font-size: 25px;
+}
+#help {
+  bottom: 25px;
+  left: 15px;
+  padding: 7px 10px;
+  font-size: 13px;
+  pointer-events: none;
+}
+#osm {
+  bottom: 0;
+  right: 0;
+  padding: 2px 7px;
+}
+#osm,
+#osm a {
+  font-size: 11px;
+}
+.terrain .shopPin {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: var(--ink);
+  color: white;
+  line-height: 1.14;
+  max-width: 225px;
+  width: max-content;
+  padding: 6px 10px 6px 6px;
+  box-shadow: 0 3px 10px #0004;
+}
+.shopPin b {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  flex: none;
+}
+.shopPin small {
+  font-size: 11px;
+}
+.shopPin.compact span {
+  display: none;
+}
+.terrain .compact {
+  padding: 6px;
+  border-radius: 50%;
+}
+.shopPin.hot,
+.shopPin:hover {
+  background: var(--red);
+}
+.terrain #focusStop {
+  bottom: 20px;
+  left: 15px;
+  width: min(415px, 80%);
+  max-height: 45%;
+  overflow: auto;
+  padding: 8px 20px 14px;
+}
+#focusStop h2 {
+  font-size: 32px;
+  margin: 0;
+}
+#focusStop p {
+  font-size: 15px;
+  margin: 10px 0;
+}
+#focusStop .actions {
+  margin: 0;
+  gap: 8px;
+}
+#focusStop .row button {
+  padding: 0;
+}
+#focusStop:not([hidden]) ~ #help {
+  display: none;
+}
+.explore input[type="search"] {
+  margin-top: 10px;
+  padding: 10px 12px;
+}
+.explore aside .place {
+  padding: 12px 0;
+}
+.explore aside p {
+  margin: 9px 0;
+}
+.explore [data-stop] > a {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .explore .terrain {
+    order: -1;
+    height: 52svh;
+    min-height: 370px;
+  }
+  .terrain #modes,
+  .terrain #tour {
+    top: 9px;
+    left: 8px;
+  }
+  .terrain #tour {
+    top: 58px;
+  }
+  .terrain #tools {
+    right: 8px;
+    top: 58px;
+  }
+  .terrain .mapSwitch {
+    right: 8px;
+    top: 9px;
+  }
+  .terrain button {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .terrain #focusStop {
+    bottom: 16px;
+    left: 6px;
+    width: calc(100% - 62px);
+    padding: 0 12px 10px;
+    max-height: 42%;
+  }
+  #focusStop h2 {
+    font-size: 23px;
+  }
+  #focusStop p {
+    font-size: 14px;
+  }
+  #help {
+    font-size: 11px;
+    left: 7px;
+    bottom: 21px;
+  }
+  #tools button {
+    height: 40px;
+    min-height: 40px;
+    width: 41px;
+  }
+}
+@media (max-width: 370px) {
+  .terrain button {
+    padding: 0 7px;
+  }
+}
+
+#focusStop {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+#focusStop .row button {
+  min-width: 40px;
+}
+#focusStop .actions button {
+  font-size: 14px;
+}
+.explore #map .resetMap {
+  top: auto;
+  bottom: 34px;
+}
+@media (max-width: 800px) {
+  .explore:has(#focusStop:not([hidden])) .terrain {
+    height: 43svh;
+    min-height: 300px;
+  }
+  #focusStop h2 {
+    font-size: 27px;
+    margin: 0;
+  }
+  #focusStop .actions {
+    gap: 5px;
+  }
+  #focusStop .actions button {
+    padding: 9px;
+    font-size: 13px;
+  }
+}
+.explore .fit {
+  margin-left: 10px;
+  min-height: 24px;
+}
+.terrain .shopPin.hot {
+  background: var(--red);
+}

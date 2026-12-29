@@ -21,17 +21,6 @@ function place(i) {
     "place",
   );
 }
-function explore() {
-  return `<div class="explore"><aside><div class="row"><h1>${filter === 3 ? "Your trail" : "Explore"}</h1>${btn("Plan a trail", "plan()")}</div>
- <p>Jalan Besar · ${state.stamps.length} of 5 stamps</p><div class="actions">${filter === 3 ? btn("Clear", "route=[];filter=0;go(0)", "pill") : ["All stops", "Workshops", "Unvisited"].map((a, i) => btn(a, "filter=" + i + ";go(0)", filter === i ? "primary" : "pill")).join("")}</div>
- ${
-   stops()
-     .map((i, j) => place(i) + (filter === 3 ? walk(i, route[j - 1]) : ""))
-     .join("") || btn("View passport", "go(2)")
- }
- <p>${btn("Street photographs", "streetGallery()", "quiet")}</p><small>Proposed stops · Building locations only. Check entrances and opening hours before travelling.</small></aside>
- <section id="map" aria-label="Jalan Besar street map"></section></div>`;
-}
 function streetGallery() {
   modal(
     `<img id="street" alt=""><p id="caption" aria-live="polite"></p>${photoButtons()}`,
@@ -52,7 +41,7 @@ function mapEvents() {
     zoomAnimation: false,
     fadeAnimation: false,
   });
-  const ids = stops();
+  const ids = queryStores();
   function reset() {
     map.fitBounds(
       (ids.length ? ids : all).map((i) => sites[i]),
@@ -60,6 +49,11 @@ function mapEvents() {
     );
   }
   reset();
+  if (filter === 3 && ids.length > 1)
+    L.polyline(
+      ids.map((i) => sites[i]),
+      { color: "#a7352b", dashArray: "6 8", interactive: false },
+    ).addTo(map);
   map.attributionControl
     .setPrefix(false)
     .addAttribution(
@@ -177,6 +171,7 @@ function makeTrail() {
       .sort((a, b) => dist(a) - dist(b))[0];
     route.push(i);
   }
+  resetTour();
   filter = 3;
   go(0);
 }

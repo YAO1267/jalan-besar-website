@@ -14,7 +14,7 @@ function join() {
   save();
   go(3);
   modal(
-    '<div class="eyebrow">Heritage Showdown · Entry pass</div><h2>You’re registered</h2><p>Show this pass to the maker before you start. Demo registration only.</p>' +
+    '<div class="eyebrow">Heritage Showdown · Entry pass</div><h2>Your entry pass</h2><p>Your pass is saved in this browser.</p>' +
       btn("Browse workshops", "go(1)"),
   );
 }
@@ -38,7 +38,7 @@ function entryDetail(i) {
   modal(
     photo(e) +
       '<div class="eyebrow">Heritage Showdown · ' +
-      (e.img ? "Your submission" : "Sample entry · AI concept") +
+      (e.img ? "Your submission" : "Season 01 creation") +
       "</div><h2>" +
       esc(e.title) +
       "</h2><h3>" +
@@ -114,7 +114,7 @@ function showdown() {
       btn(label, "show(" + i + ")", phase === i ? "primary" : "pill"),
     )
     .join("");
-  const head = `<div class="banner"><h1>Heritage Showdown</h1><p>${status}　 /　 Demo preview of all stages</p></div><div class="actions tabs">${tabs}</div>`;
+  const head = `<div class="banner"><h1>Heritage Showdown</h1><p>${status}</p></div><div class="actions tabs">${tabs}</div>`;
   if (!phase) {
     const target = stage < 3 ? 1 : stage < 5 ? 2 : 3;
     return (
@@ -140,11 +140,11 @@ function showdown() {
   if (phase === 3)
     return (
       head +
-      `<div class="split">${photo(samples[1])}<div><p>Sample winner · People’s choice</p><h2>${samples[1].title}</h2><p>Kai × ${shops[2][0]}</p><p>Results on 31 March 2027. This preview is independent of demo votes.</p>${btn("Read the story", "entryDetail(1)")}<p>${btn("Back to gallery", "show(2)", "quiet")}</p><small>Season 01 has no previous winners.</small></div></div>`
+      `<div class="split">${photo(samples[1])}<div><p>People’s choice preview</p><h2>${samples[1].title}</h2><p>Kai × ${shops[2][0]}</p><p>Results on 31 March 2027. This preview is independent of your votes.</p>${btn("Read the story", "entryDetail(1)")}<p>${btn("Back to gallery", "show(2)", "quiet")}</p><small>Season 01 has no previous winners.</small></div></div>`
     );
   return (
     head +
-    `<p role="status">${3 - state.votes.length} votes left · One per creation. Sample entries use AI concept images.</p><div class="gallery">${entries()
+    `<p role="status">${3 - state.votes.length} votes left · One per creation.</p><div class="gallery">${entries()
       .map(
         (e, i) =>
           `<article>${photo(e)}<h2>${esc(e.title)}</h2><small>${esc(e.name)} × ${shops[e.id][0]}</small><p>${esc(e.story)}</p><div class="actions">${btn(state.votes.includes(i) ? "✓ Voted" : "Vote", "vote(" + i + ")", state.votes.includes(i) ? "primary" : "pill")}${btn("View", "entryDetail(" + i + ")", "quiet")}</div></article>`,

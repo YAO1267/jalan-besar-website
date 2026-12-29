@@ -27,9 +27,9 @@ await check('state.used&&state.stamps.length===5')
 await p.locator('nav button').nth(1).click()
 for(let i=0;i<3;i++){
  await p.locator('article button').nth(i).click()
- await click('Book demo session');await click('Close')
+ await click('Save session');await click('Close')
 }
-await click('My journey');await click('Make a mixtape');await click('Cancel booking')
+await click('My journey');await click('Make a mixtape');await click('Remove session')
 await check('!state.books[1]')
 await click('View Showdown');await click('Participate');await click('Register for free');await click('Close');await click('Submit a creation')
 for(let k of ['title','maker','story'])await p.fill('[name='+k+']','Example '+k)
@@ -38,11 +38,12 @@ for(let i=0;i<4;i++)await p.locator('article .actions button:first-child').nth(i
 await click('Close');await check('state.votes.length===3')
 await click('✓ Voted');await click('Results');await click('Read the story');await click('Visit shop');await click('Close')
 await p.reload();await check('state.entry&&state.joined&&state.used&&state.books[0]&&state.votes.length===2')
-await click('My journey');p.once('dialog',d=>d.accept());await click('Reset demo');await p.waitForLoadState();await p.waitForSelector('.hero')
+await click('My journey');p.once('dialog',d=>d.accept());await click('Reset progress');await p.waitForLoadState();await p.waitForSelector('.hero')
 await check('!state.joined')
 console.log(width,'passed')
 await p.close()
 }
 }finally{await browser.close()}
 })()
+
 

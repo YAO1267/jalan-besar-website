@@ -1,6 +1,6 @@
 const stampCount = () => state.stamps.length;
 function craft(j, product = false) {
-  return `<div class="craft" role="img" aria-label="AI concept · ${sessions[j][1]} ${product ? "creation" : "workshop"}" style="background-position:${j * 50}% ${product ? 100 : 0}%"></div>`;
+  return `<div class="craft" role="img" aria-label="${sessions[j][1]} ${product ? "creation" : "workshop"}" style="background-position:${j * 50}% ${product ? 100 : 0}%"></div>`;
 }
 const show = (i) => {
   phase = i;
@@ -33,7 +33,7 @@ function cover() {
     [
       "Five stops",
       "assets/123.webp",
-      `<h3>Meet the makers</h3><p>Five proposed stops, from the coffee counter to the hardware store.</p><div class="actions">${btn("Explore the trail", "go(0)") + btn("Plan a trail", "plan()", "pill")}</div>`,
+      `<h3>Meet the makers</h3><p>Five stops, from the coffee counter to the hardware store.</p><div class="actions">${btn("Explore the trail", "go(0)") + btn("Plan a trail", "plan()", "pill")}</div>`,
       shops.map((_, i) => place(i)).join(""),
     ],
     [
@@ -52,12 +52,12 @@ function cover() {
       "Showdown",
       craft(1, true),
       `<h3>Heritage Showdown</h3><p>Reimagine a local trade with a maker. Enter a creation or vote for your favourites.</p>${btn("Discover the competition", "show(0)")}`,
-      `${craft(1, true)}<small>Side A, Jalan Besar · AI concept</small>`,
+      `${craft(1, true)}<small>Side A, Jalan Besar</small>`,
     ],
   ];
   return `<div class="editionCover"><section class="hero"><img class="mural" src="assets/edition.webp" fetchpriority="high" alt="">
  <div class="coverFrame"></div>
- <div class="heroFoot"><small>${season.city}</small>${btn("↓　Walk through time", "jumpTo(0)", "link")}<small>AI campaign artwork</small></div></section>
+ <div class="heroFoot"><small>${season.city}</small>${btn("↓　Walk through time", "jumpTo(0)", "link")}<small>${season.period}</small></div></section>
  <h1 class="mast"><button onclick="jumpTo(-1)" aria-label="A Journey Through Time ? back to cover">${season.title.replace(" Through", "<br>Through<br> ")}</button></h1>
  <div class="directory" role="navigation" aria-label="Season chapters"><div class="dates">${season.period}</div>${contents.map((name, i) => `<button onclick="jumpTo(${i})" aria-controls="story${i}">${name}<span>0${i + 1}</span></button>`).join("")}</div></div>
  ${scenes
@@ -65,7 +65,7 @@ function cover() {
      (
        [title, picture, left, right],
        i,
-     ) => `<section class="story" id="story${i}" tabindex="-1"><div class="plate">${i < 3 ? `<img src="${picture}" alt="">` : picture}<small>${i < 2 ? btn("Image credits", "credits()", "link") : "AI concept artwork"}</small></div><h2>${title}</h2>
+     ) => `<section class="story" id="story${i}" tabindex="-1"><div class="plate">${i < 3 ? `<img src="${picture}" alt="">` : picture}<small>${i < 2 ? btn("Image credits", "credits()", "link") : ""}</small></div><h2>${title}</h2>
  <div class="spreadBody"><div>${left}</div><div>${right}</div></div></section>`,
    )
    .join("")}
@@ -160,7 +160,7 @@ function preview(j) {
 function journey() {
   return `<h1>My journey</h1><section class="journal"><div><h2>Passport</h2><p>${stampCount()} of 5 collected · ${state.used ? "Sticker pack redeemed" : stampCount() >= 3 ? "Sticker pack unlocked" : 3 - stampCount() + " more for a sticker pack"}</p><div class="imprints">${state.stamps.map((i) => art(i, "seal")).join("")}</div>${btn("View passport", "go(2)")}</div>
  <div><h2>My workshops</h2>${sessions.map((s, j) => (state.books[j] ? `<p class="ticket">${btn(s[1], "book(" + j + ")", "quiet")}<br>${esc(state.books[j])}</p>` : "")).join("")}${btn("Browse workshops", "go(1)", "pill")}</div>
- <div><h2>Heritage Showdown</h2><p>${state.joined ? "Registered" : "Open to all"}</p>${state.entry ? btn("Submitted · " + esc(state.entry.title), "entryDetail(3)", "quiet") : ""}<p>${state.votes.length} votes cast</p>${state.votes.map((i) => btn(esc(entries()[i].title), "entryDetail(" + i + ")", "quiet")).join(" ")}<div class="actions">${btn("View Showdown", "show(0)")}</div></div></section>${btn("Reset demo", "resetDemo()", "quiet")}`;
+ <div><h2>Heritage Showdown</h2><p>${state.joined ? "Registered" : "Open to all"}</p>${state.entry ? btn("Submitted · " + esc(state.entry.title), "entryDetail(3)", "quiet") : ""}<p>${state.votes.length} votes cast</p>${state.votes.map((i) => btn(esc(entries()[i].title), "entryDetail(" + i + ")", "quiet")).join(" ")}<div class="actions">${btn("View Showdown", "show(0)")}</div></div></section>${btn("Reset progress", "resetDemo()", "quiet")}`;
 }
 function go(n = tab) {
   stopEdition?.();
@@ -170,6 +170,8 @@ function go(n = tab) {
     map.remove();
     map = null;
   }
+  stage?.dispose();
+  stage = null;
   tab = n;
   document.body.dataset.page = n;
   $("header").innerHTML =
@@ -188,7 +190,7 @@ function go(n = tab) {
       .join("") +
     "</nav>" +
     btn(icon(4) + "My journey", "go(4)", "profile");
-  const footer = `<footer>Student prototype · Sample activities saved in this browser ${btn("Photo credits", "credits()", "quiet")}${btn("Seasons", "archive()", "quiet")}</footer>`;
+  const footer = `<footer>Your progress is saved in this browser. ${btn("Photo credits", "credits()", "quiet")}${btn("Seasons", "archive()", "quiet")}</footer>`;
   $("main").innerHTML =
     n === 0
       ? explore()
@@ -196,7 +198,7 @@ function go(n = tab) {
           ? cover()
           : `<section class="page"><div class="edition">Season ${season.id}　 /　 ${season.title}　 /　 ${season.period}</div>${[null, workshops, passport, showdown, journey][n]()}</section>`) +
         footer;
-  if (!n) mapEvents();
+  if (!n) mountExplore();
   if (n === 5) {
     frame = 3;
     changeFrame(0);

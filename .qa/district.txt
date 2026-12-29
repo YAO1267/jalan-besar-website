@@ -1,0 +1,135 @@
+﻿const align=(x,z,a=0)=>{transform.makeRotationY(a);transform.setPosition(x,0,z)}
+const elevation=(id,levels)=>Math.min(36,3.35*(levels||2+id%3)+.9)
+const palettes=['#e2bc9d','#ebd2ac','#a9bdb2','#e5d8bd','#dbad95','#ece1c7','#c2cdc6']
+const trim=[jade,'#773f2a','#3f5a62','#395047']
+const used=new Set(stores.map(p=>p.id))
+box(0,-.21,0,1700,.36,1700,'#b3b199',plaster)
+for(const {x,z,length,angle,width} of lanes){
+ align(x,z,angle)
+ box(0,-.04,0,length+1,.1,width+3.8,'#d6cbb8',plaster)
+ box(0,.008,0,length+.36,.045,width,'#5d6261',asphalt)
+ for(const side of [-1,1]){
+ box(0,.036,side*(width/2-.29),length,.008,.11,'#ffc442')
+ box(0,.036,side*(width/2-.52),length,.008,.11,'#ffc442')
+ box(0,.056,side*(width/2+.05),length,.1,.16,'#aea89c')
+ }
+ for(let i=1;i<length;i+=5)box(i-length/2,.04,0,1.75,.01,.13,'#f9eeda')
+}
+const rooftops=[],colors=[]
+for(const [id,levels,g] of plots){
+ if(used.has(id))continue
+ const h=elevation(id,levels),col=palettes[id%palettes.length],paint=trim[id%4]
+ const roofColor=new T.Color(h>13?'#afaFA3':['#b86643','#cf8055','#a55339'][id%3])
+ const outline=g.map(([x,z])=>new T.Vector2(x,z))
+ for(const tri of T.ShapeUtils.triangulateShape(outline,[]))for(const j of tri){
+ rooftops.push(g[j][0],h,g[j][1]);colors.push(...roofColor.toArray())
+ }
+ for(let j=0;j<g.length;j++){
+ const [x1,z1]=g[j],[x2,z2]=g[(j+1)%g.length],x=(x1+x2)/2,z=(z1+z2)/2,w=Math.hypot(x2-x1,z2-z1)
+ if(w<.05)continue
+ let angle=Math.atan2(z1-z2,x2-x1)
+ const near=nearestLane(lanes,x,z)
+ if((near.x-x)*Math.sin(angle)+(near.z-z)*Math.cos(angle)<0)angle+=Math.PI
+ align(x,z,angle)
+ box(0,h/2,-.09,w+.08,h,.19,col,plaster)
+ if(w<3||near.dist>18)continue
+ box(0,h-.2,.04,w,.32,.38,ivory)
+ const detailed=stores.some(p=>Math.hypot(x-p.x,z-p.z)<47)
+ const count=Math.min(14,Math.max(1,Math.round(w/3.35)))
+ const step=w/count
+ box(0,1.77,.04,w-.16,3.2,.12,glass)
+ box(0,3.35,.17,w,.51,.4,paint)
+ for(let k=0;k<count;k++){
+ let u=-w/2+(k+.5)*step
+ box(u-step/2+.16,1.7,.18,.3,3.4,.57,col)
+ if(detailed){
+ box(u,1.65,.14,.08,2.8,.09,ivory)
+ if(id%3!==1)for(let m=-2;m<=2;m++)box(u+m*step/5,3.14,.78,step/5,.1,1.28,m%2?ivory:paint,null,.31)
+ }
+ for(let l=5.15;l<h-.7;l+=3.34){
+ if(detailed&&l<10)windowBay(u,l,.1,Math.min(step*.65,2.14),1.72,paint,id%3)
+ else box(u,l,.035,step*.65,1.64,.14,paint)
+ }
+ }
+ if(detailed&&h<13){
+ box(0,h+.22,-.91,w,.16,2.8,'#f4ceb5',roof,.29)
+ if(w>8)ac(w*.32,4.22,.4)
+ }
+ }
+}
+const tops=new T.BufferGeometry()
+tops.setAttribute('position',new T.Float32BufferAttribute(rooftops,3))
+tops.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+tops.computeVertexNormals()
+const roofs=new T.Mesh(tops,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide}))
+roofs.castShadow=roofs.receiveShadow=true;scene.add(roofs)
+for(const p of stores){
+ const {x,z,a,w,kind}=p
+ align(x,z,a)
+ box(0,.058,.85,w,.14,2.3,'#eee5ce',plaster)
+ if(kind==='coffee'){
+ hardware()
+ for(const k of [-1,1])rod(k*3.84,4.66,.069,.09,9.13,'#b69876')
+ }else if(kind==='fashion'){
+ // Allenby House follows the curved northern frontage.
+ const g=plots.find(r=>r[0]===p.id)[2]
+ for(let i=0;i<g.length;i++){
+ const [u,v]=g[i],[r,t]=g[(i+1)%g.length],width=Math.hypot(u-r,v-t)
+ align((u+r)/2,(v+t)/2,Math.atan2(v-t,r-u)+Math.PI)
+ box(0,7.8,-.11,width+.12,15.6,.28,'#f8e8c9',plaster)
+ for(let j=0;j<4;j++){
+ box(0,2.1+j*3.8,.07,width,2.2,.13,j?'#40635e':glass)
+ for(let m=0;m<width;m+=1.44)box(m-width/2,2.1+j*3.8,.18,.13,2.4,.17,ivory)
+ box(0,3.4+j*3.8,.23,width+.15,.25,.77,ivory)
+ }
+ box(0,15.66,.07,width,.19,.48,jade)
+ }
+ const lid=new T.Shape(g.map(([u,v])=>new T.Vector2(u,-v)))
+ const top=new T.Mesh(new T.ShapeGeometry(lid),new T.MeshStandardMaterial({color:'#d5c4ac',side:T.DoubleSide}))
+ top.rotation.x=-Math.PI/2;top.position.y=15.55;scene.add(top)
+ align(x,z,a)
+ sign(0,4.12,.48,10.2,1.15,'THE FASHION PULPIT   /   04','#fff8de','#843951')
+ sign(0,14,.42,7,.94,'ALLENBY HOUSE',dark,ivory)
+ for(let k of [-1,1])box(k*4,2,.4,.36,4,.51,ivory)
+ }else if(kind==='music'){
+ shop(0,0,w,20,'#efca9a','#244c54',1,2)
+ sign(0,4.12,.39,w-.12,.84,'THE CASSETTE CLUB','#ffda82','#1f393f')
+ sign(0,2.26,-1.25,2.2,1.18,'◉   ▬   ◉','#29251e','#f89643')
+ for(let i=-3;i<=3;i++)box(i*.36,7.69,.29,.18,.62+Math.cos(i*2)*.46,.12,rust)
+ }else if(kind==='food'){
+ shop(0,0,w,25,'#f4e6c8','#246653',2,0)
+ sign(0,4.18,.52,w,.99,'MING CHUNG','#b52618','#fff5d7')
+ for(let k of [-1,1]){
+ rod(k*1.75,2.51,.83,.54,.77,rust)
+ rod(k*1.75,2.08,.83,.13,.18,brass)
+ rod(k*1.21,.63,.9,.1,1,black);rod(k*1.21,1.1,.9,.98,.08,ivory)
+ }
+ }else{
+ shop(0,0,w,18,'#c4cabf','#3f5152',2,1)
+ sign(0,4.16,.46,w,1.14,'SING HUAT HARDWARE','#fff5d7','#aa3224')
+ for(let k=0;k<12;k++)box(k*.51-2.8,3.27,.78,.51,.16,1.58,'#486760',null,.21)
+ for(let k=0;k<9;k++)rod(-2.16+k*.2,1.2,-.22,.17,1.8+rand(),k%2?'#948879':'#bc8154')
+ }
+ sign(0,1.42,1.52,1.97,.43,p.street,'#fff8e0','#17554b')
+ rod(0,.76,1.49,.062,1.3,black)
+ for(const k of [-1,1]){
+ let u=k*(w/2-.57)
+ rod(u,.4,1.08,.56,.65,'#b15e36')
+ for(let j=0;j<14;j++)part(leaf,u+.21*Math.sin(j),1.17,1.08+.21*Math.cos(j),.1,.61,.075,j%2?jade:'#749844',null,0,j,.71)
+ }
+}
+align(0,0)
+for(const l of lanes){
+ if(l.length<10||!stores.some(p=>Math.hypot(p.x-l.x,p.z-l.z)<75))continue
+ align(l.x,l.z,l.angle)
+ for(let i=5;i<l.length;i+=16){
+ const side=rand()>.5?1:-1,x=i-l.length/2,z=side*(l.width/2+.96)
+ const point=new T.Vector3(x,0,z).applyMatrix4(transform)
+ if(stores.some(p=>Math.hypot(p.x-point.x,p.z-point.z)<9))continue
+ tree(x,z,4.8+rand()*2)
+ rod(x+2.4,3.3,z,.12,6.6,black)
+ box(x+2.4,6.51,z-side,.11,.14,2,black)
+ box(x+2.4,6.42,z-side*2,.52,.14,.85,black)
+ }
+}
+align(0,0)
