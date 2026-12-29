@@ -1,5 +1,16 @@
 ﻿# Besar Trails / 2026–27
 
+## GitHub Pages
+
+1. In [Settings → Pages](https://github.com/YAO1267/jalan-besar-website/settings/pages), set **Build and deployment → Source** to **GitHub Actions**.
+2. Push `.github/workflows/pages.yml` to `main`. Each push to `main` rebuilds the site with Node 22 and publishes only the fresh `dist` output. No dependency installation or custom secrets are needed.
+3. Check [Deploy Besar Trails to GitHub Pages](https://github.com/YAO1267/jalan-besar-website/actions/workflows/pages.yml). To retry after enabling Pages, select **Run workflow** on `main`.
+4. After deployment, open [Besar Trails](https://yao1267.github.io/jalan-besar-website/). Keep assets and internal links relative so they resolve under the repository path.
+
+Pages serves static files. Browser progress and votes on localhost do not transfer to the published site, and votes are not aggregated across visitors.
+
+## Local development
+
 Season 03 is the configured ongoing edition. Seasons 01 and 02 are archives and 04 is a preview. The default is controlled by currentEdition in season.js (zero-based). Dates are editorial and do not automatically advance the season or gate individual phases.
 
 Open dist/index.html directly in Chrome or Edge. Run node build.cjs after editing the sources. For localhost use python -m http.server 8000 --bind 127.0.0.1 --directory dist and open http://127.0.0.1:8000/. Publish only dist including assets. No runtime installation or API key required.
